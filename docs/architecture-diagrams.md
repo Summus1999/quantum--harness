@@ -26,6 +26,12 @@ Electron 负责交互，Rust 负责任务和实验判断。左侧执行新任务
 
 [M04 执行引擎](design/modules/M04.md) · [M05 模型适配](design/modules/M05.md) · [M06 权限](design/modules/M06.md) · [M07 工作区](design/modules/M07.md)
 
+### M06 内部 · 一次调用获得哪些权限
+
+批准复算只覆盖选定数据。另存报告由 M07 单独执行，外部代码要先通过隔离能力核对。详见[专题 05](design/05-tools-approvals-and-sandbox.md)、[执行沙箱接口](design/modules/M06-sandbox.md)和[决策样例](design/examples/sandbox.json)。
+
+[![三条执行路径及结果检查边界](design/modules/figures/M06-sandbox.svg)](design/modules/figures/M06-sandbox.svg)
+
 ## 04　量子实验 · M08 的七个子模块
 
 先核实器件和链路，再计算数值、判定证据范围。虚线标出 P2 才加入的校准依赖与实验记忆。

@@ -53,6 +53,17 @@
 
 **带回 Quantum**　先允许替换模型、工具、上下文来源和验证器。重要变更及验证摘要需要跨进程重启保留。失败的模型尝试计入耗时和已知用量，不能当成一条成功答复放回上下文。
 
+## 沙箱如何保护一次科学计算
+
+下表对应前述两个固定提交。比较范围限定在本地工具执行。模型服务、远程工具和设备适配器另行授权。
+
+| 参考实现 | 可核实的实现边界 | Quantum 的取舍 |
+| --- | --- | --- |
+| Codex | [沙箱管理器](https://github.com/Summus1999/codex-summus/blob/cc02805fc5bdf6690c3aae14678d5785c55909f8/codex-rs/sandboxing/src/manager.rs#L432-L458)根据文件和网络策略判断隔离需求。[工作区可写配置](https://github.com/Summus1999/codex-summus/blob/cc02805fc5bdf6690c3aae14678d5785c55909f8/codex-rs/protocol/src/models.rs#L526-L537)默认限制网络 | 分开判断文件读、文件写、网络与设备访问，授权范围与实际平台能力都要核对 |
+| DeepSeek Harness | [共享会话策略](https://github.com/Summus1999/deepseek-harness-summus/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/packages/sandbox/sandbox-policy/src/session-mode.ts#L1-L16)供多个工具使用。[沙箱约定](https://github.com/Summus1999/deepseek-harness-summus/blob/741a7ae1a55f760398cf93ae3fd9dbd97cb07e90/docs/subsystems/sandbox.zh.md#L11)明确文件模式不保证网络隔离 | 共享策略和可替换后端，按单次调用记录能力。要求离线的分析仅在禁网和读取范围均有保证时放行 |
+
+[专题 05](design/05-tools-approvals-and-sandbox.md)将分析输入、报告另存和模型外发分别授权。[M06 沙箱详细设计](design/modules/M06-sandbox.md)给出后端候选和验证条件。P0 不提供切换到无限制宿主执行的选项。
+
 ## 合起来之后，哪些决定由 Quantum 自己做
 
 | 现实冲突 | 选择 | 代价 |

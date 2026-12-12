@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1600" viewBox="0 0 1080 800" role="img" aria-labelledby="title desc">
+  <title id="title">M06 执行沙箱 · 一次工具调用的权限边界</title>
+  <desc id="desc">M04 提交固定版本的工具请求，M06 核对授权、对象和必要能力。条件不满足时拒绝。内置复算、文件代理及后续外部进程分别执行。外部写入和外部进程须经 M09 登记意图并放行。效果不明时隔离核查，结果明确时交给可信模块核验。</desc>
+  <rect width="1080" height="800" fill="#fff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152f47">
+    <rect x="28" y="24" width="1024" height="68" rx="13" fill="#152f47"/>
+    <text x="52" y="67" font-size="27" font-weight="600" fill="#fff">M06　一次工具调用能访问什么？</text>
+    <text x="1028" y="65" text-anchor="end" font-size="18" fill="#d2e7fa">读出扫频复盘　·　执行沙箱</text>
+    <g fill="none" stroke="#52728b" stroke-width="2.5">
+      <path d="M287 180H333 M745 180H791"/>
+      <path d="M540 240V293 M190 320V293H890V320 M540 293V320"/>
+      <path d="M190 530V560H890V530 M540 530V586"/>
+    </g>
+    <path d="M344 180l-13 -6v12z M802 180l-13 -6v12z M190 331l-6 -13h12z M540 331l-6 -13h12z M890 331l-6 -13h12z M540 598l-6 -14h12z" fill="#52728b"/>
+    <rect x="28" y="121" width="259" height="119" rx="13" fill="#eef4fd"/>
+    <rect x="346" y="121" width="399" height="119" rx="13" fill="#fff4df"/>
+    <rect x="804" y="121" width="248" height="119" rx="13" fill="#fff0ed"/>
+    <g text-anchor="middle" font-size="21" font-weight="600">
+      <text x="158" y="155" fill="#235492">M04　提出调用</text>
+      <text x="545" y="155" fill="#865108">M06　核对执行计划</text>
+      <text x="928" y="155" fill="#9e4034">拒绝启动</text>
+    </g>
+    <g text-anchor="middle" font-size="18" fill="#334e65">
+      <text x="158" y="190">工具、版本与用途</text>
+      <text x="158" y="218">绑定输入对象</text>
+      <text x="545" y="190">读写对象、网络、设备、资源预算</text>
+      <text x="545" y="218">取得必要批准后，复核实际能力</text>
+      <text x="928" y="190">越权、撤销或能力不明</text>
+      <text x="928" y="218">说明原因，不自动提权</text>
+    </g>
+    <text x="556" y="275" font-size="17" fill="#456079">通过　·　按登记的工具选择一条路径</text>
+    <rect x="28" y="334" width="324" height="196" rx="15" fill="#e5f6f1"/>
+    <rect x="378" y="334" width="324" height="196" rx="15" fill="#edf4fd"/>
+    <rect x="728" y="334" width="324" height="196" rx="15" fill="#f6f4fc" stroke="#8574ad" stroke-width="1.8" stroke-dasharray="7 5"/>
+    <g font-size="17" font-weight="600">
+      <text x="50" y="367" fill="#007365">P0　内置计算</text>
+      <text x="400" y="367" fill="#235492">P0　文件代理</text>
+      <text x="750" y="367" fill="#61498a">后续　·　外部进程待验收</text>
+    </g>
+    <g font-size="22" font-weight="600">
+      <text x="50" y="407">M08.4　提取 R2 谷底</text>
+      <text x="400" y="407">M07　另存报告 V2</text>
+      <text x="750" y="407">登记的 Python 拟合</text>
+    </g>
+    <g font-size="18" fill="#354f65">
+      <text x="50" y="443">只接收 A、B 的选定样本</text>
+      <text x="50" y="474">返回数值和质量标记</text>
+      <text x="50" y="505">与 Rust 引擎共享进程</text>
+      <text x="400" y="443">一次批准只绑定一个目标</text>
+      <text x="400" y="474">实际写入前核实对象</text>
+      <text x="400" y="505">不向计算方开放用户目录</text>
+      <text x="750" y="443">只读切片与私有暂存区</text>
+      <text x="750" y="474">禁网，禁止访问设备</text>
+      <text x="750" y="505">限制资源并监督进程树</text>
+    </g>
+    <rect x="28" y="600" width="1024" height="95" rx="13" fill="#f0f4f8"/>
+    <text x="52" y="637" font-size="21" font-weight="600">结果交接</text>
+    <text x="52" y="670" font-size="17" fill="#476277">分别确认停止与效果</text>
+    <path d="M280 618V678 M691 618V678" stroke="#b8c9d8" stroke-width="1.5"/>
+    <text x="306" y="637" font-size="20" font-weight="600" fill="#007365">结果明确</text>
+    <text x="306" y="670" font-size="18">核验结果并记账，候选报告另行审查</text>
+    <text x="719" y="637" font-size="20" font-weight="600" fill="#9e4034">效果未知</text>
+    <text x="719" y="670" font-size="18">保留资源限制，进入独立核查</text>
+    <rect x="28" y="718" width="1024" height="60" rx="12" fill="#fff4df"/>
+    <text x="540" y="756" text-anchor="middle" font-size="19" font-weight="600" fill="#83500a">外部写入和外部进程启动前，M09 先登记意图，再裁决放行。历史回放不能重新获得许可。</text>
+  </g>
+</svg>

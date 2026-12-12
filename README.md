@@ -6,6 +6,7 @@
 
 首个建议场景是复盘两批读出扫频数据。实验人员可以从一条异常结论回查器件、链路、原始采集和分析版本，判断哪些变化值得复测。
 
+- **[工具执行、审批与沙箱](docs/design/05-tools-approvals-and-sandbox.md)** · 从 R2 复算到另存报告，核对数据范围、启动许可和异常恢复。[M06 沙箱详细设计](docs/design/modules/M06-sandbox.md) · [结构图](docs/design/modules/figures/M06-sandbox.svg) · [决策样例](docs/design/examples/sandbox.json)
 - **[v0.3 四项架构联审](docs/design/v0.3-review.md)** · 用本振补录、窗口更正和中断恢复核对报告发布、缓存、资源隔离与同步。
 - **[架构图解](docs/architecture-diagrams.md)** · 六张总览图和一张射频窗口选点图。
 - **[16 篇模块详细设计](docs/design/modules/README.md)** · 每篇有独立结构图、流程或时序图、模块接口、运行约束和验收场景。

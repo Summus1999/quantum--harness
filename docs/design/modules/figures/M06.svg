@@ -19,11 +19,11 @@
 <text x="663" y="242" font-size="16" fill="#00796c">批准</text>
 <rect x="719" y="98" width="221" height="113" rx="12" fill="#e3f5ef"/>
 <text x="829" y="135" font-weight="600" fill="#00796c">执行前再次核实</text>
-<text x="829" y="177">登记意图再启动</text>
+<text x="829" y="177">核对隔离与放行</text>
 <path d="M613 310H706 M829 211V267" fill="none" stroke="#b24e38" stroke-width="2.5"/>
 <path d="M716 310l-12 -6v12z M829 277l-6 -12h12z" fill="#b24e38"/>
 <text x="775" y="251" font-size="16" fill="#a54132">已失效</text>
 <rect x="719" y="280" width="221" height="60" rx="12" fill="#ffefed"/>
 <text x="829" y="317" fill="#a54132" font-weight="600">停止 · 留下原因</text>
-<text x="480" y="380" fill="#526d89">P0 仅登记离线工具　·　用户拒绝或取消同样终止调用　·　设备写入始终禁用</text>
+<text x="480" y="380" fill="#526d89">P0 内置分析与文件代理　·　外部写入先登记意图再裁决启动　·　设备访问禁用</text>
 </g></svg>
