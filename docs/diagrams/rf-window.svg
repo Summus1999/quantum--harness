@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="880" viewBox="0 0 960 440" role="img" aria-label="固定射频窗口时，本振由6450更正为6452兆赫，中频选点由索引60到99变为20到59。索引47只在更正后的窗口内。">
+<rect width="960" height="440" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#152f47" font-size="19">
+<rect x="20" y="16" width="920" height="60" rx="12" fill="#006e60"/>
+<text x="42" y="54" font-size="23" font-weight="600" fill="#fff">固定射频窗口，实际取点却变了</text>
+<text x="916" y="53" text-anchor="end" fill="#e3f5ef">批次 B · 单级上边带</text>
+<text x="42" y="111">RF 窗口 6499 至 6501 MHz，含左端、不含右端</text>
+<text x="912" y="111" text-anchor="end" fill="#526d89">原始步长 0.05 MHz</text>
+<rect x="20" y="132" width="920" height="226" rx="12" fill="#f2f6fa"/>
+<text x="42" y="170" font-size="18" fill="#526d89">中频 MHz</text>
+<g text-anchor="middle" fill="#526d89">
+<text x="204" y="170">46</text><text x="316" y="170">47</text><text x="428" y="170">48</text><text x="540" y="170">49</text><text x="652" y="170">50</text><text x="764" y="170">51</text><text x="876" y="170">52</text>
+</g>
+<path d="M204 182V337 M316 182V337 M428 182V337 M540 182V337 M652 182V337 M764 182V337 M876 182V337" stroke="#c3d2df" stroke-width="1.5"/>
+<text x="42" y="228" fill="#235492" font-weight="600">LO 6450</text>
+<text x="42" y="315" fill="#006e60" font-weight="600">LO 6452</text>
+<rect x="540" y="197" width="224" height="48" rx="5" fill="#235492"/>
+<rect x="316" y="284" width="224" height="48" rx="5" fill="#006e60"/>
+<g text-anchor="middle" fill="#fff" font-size="20" font-weight="600">
+<text x="652" y="228">索引 60–99</text>
+<text x="428" y="315">索引 20–59</text>
+</g>
+<path d="M467.2 188V284" stroke="#af590d" stroke-width="2.5" stroke-dasharray="5 5"/>
+<circle cx="467.2" cy="284" r="6" fill="#af590d" stroke="#fff" stroke-width="2"/>
+<text x="451" y="230" fill="#874408" text-anchor="end">48.35 MHz</text>
+<text x="482" y="274" fill="#874408">第 47 号采样点</text>
+<text x="480" y="408" text-anchor="middle" font-size="21" font-weight="600">两次都选 40 个点，只有更正后的窗口包含 48.35 MHz。</text>
+</g></svg>

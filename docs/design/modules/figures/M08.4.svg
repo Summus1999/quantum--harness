@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="840" viewBox="0 0 960 420" role="img" aria-label="原始样本提取中频谷底，按本振换算单路射频或按共同参照计算频差。补交本振只影响单路换算">
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="840" viewBox="0 0 960 420" role="img" aria-label="固定中频取点且上游依赖相同的例子。补交本振后复用中频特征，重算射频，保留公共本振抵消后的频差。">
 <rect width="960" height="420" fill="#fff"/>
 <g font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" font-size="19" fill="#152f47">
 <rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
-<text x="42" y="54" text-anchor="start" font-size="23" fill="#fff" font-weight="600">M08.4　只复算依赖本振值的结果</text>
+<text x="42" y="54" text-anchor="start" font-size="23" fill="#fff" font-weight="600">M08.4　固定中频窗口时，哪些结果可以复用？</text>
 <rect x="20" y="130" width="193" height="148" rx="12" fill="#eef2f6"/>
 <text x="116" y="170" font-weight="600">原始样本</text>
 <text x="116" y="210">全精度 I/Q</text><text x="116" y="245">窗口与算法版本</text>
@@ -20,5 +20,5 @@
 <text x="588" y="147" fill="#895109" font-size="17">补录 LO</text>
 <text x="588" y="242" fill="#006e60" font-size="17">同参照</text>
 <rect x="20" y="350" width="920" height="51" rx="10" fill="#eef4fd"/>
-<text x="480" y="382" fill="#235492">复用前提　·　原始数据、分析窗口、算法版本、通道映射与边带均未改变</text>
+<text x="480" y="382" fill="#235492">复用前提　·　实际采样点与特征依赖不变，批内共用固定本振，边带一致</text>
 </g></svg>

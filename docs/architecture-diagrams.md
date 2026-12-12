@@ -2,7 +2,7 @@
 
 [架构总纲](architecture.md) · [模块职责](system-modules.md) · [超导量子实验室场景](design/00-superconducting-lab.md)
 
-设计稿 v0.2 · 首版只读复盘历史实验。点击任一图可单独放大，或进入[16 篇模块详细设计](design/modules/README.md)。
+设计稿 v0.3 · 首版只读复盘历史实验。点击任一图可单独放大，或进入[16 篇模块详细设计](design/modules/README.md)和[四项联审](design/v0.3-review.md)。
 
 ## 01　系统全景
 
@@ -12,7 +12,7 @@ Electron 负责交互，Rust 负责任务和实验判断。左侧执行新任务
 
 ## 02　桌面与通信 · M01–M03
 
-窗口重载时，桌面取回快照和后续事件。回执只证明命令已受理，分析结果单独返回。
+窗口重载时，桌面取回快照和后续事件。正常连接时也定期核对持久提交序号，最后一条通知丢失仍能补读。
 
 [![用户提交补录并在窗口重载后恢复报告的时序](diagrams/02-desktop.svg)](diagrams/02-desktop.svg)
 
@@ -20,7 +20,7 @@ Electron 负责交互，Rust 负责任务和实验判断。左侧执行新任务
 
 ## 03　Agent 与工具 · M04–M07
 
-模型提出建议，引擎安排执行。权限模块核对目标和授权，工作区保留原始输入，另存分析结果。
+模型提出建议，引擎安排执行。另存中断且效果不明时隔离冲突资源，保留独立的人工核查入口。
 
 [![执行引擎、模型适配、权限判断和工作区协作](diagrams/03-execution.svg)](diagrams/03-execution.svg)
 
@@ -44,6 +44,12 @@ Electron 负责交互，Rust 负责任务和实验判断。左侧执行新任务
 
 ## 06　案例 · 补交本振记录
 
-在[合成扫频样例](design/00-superconducting-lab.md)中，补录前能确认两路之间的频差变化。补录后还可以确认单路射频谷底的变化。两版结论分别保留。
+在[合成扫频样例](design/00-superconducting-lab.md)中，用户固定中频窗口。补录前能确认两路之间的频差变化，补录后还可以确认单路射频谷底的变化。仅最新受理且仍有效的分析可以更新当前报告。
 
 [![同样的 350 kHz 分别对应相对频差变化和单路射频谷底变化](diagrams/06-readout.svg)](diagrams/06-readout.svg)
+
+### 反例 · 固定的是射频窗口
+
+更正本振后，原始取点变了。两窗各有 40 个点，旧谷底不能直接复用。[查看完整判定规则](design/modules/M08.4.md)
+
+[![本振更正改变实际选中的中频样本](diagrams/rf-window.svg)](diagrams/rf-window.svg)
