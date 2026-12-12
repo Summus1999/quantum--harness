@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 0 960 400" role="img" aria-label="校准依赖示例，绑定旧读出设置的分类器进入复验，共用同一本振的相邻通道只列为调查线索">
+<rect width="960" height="400" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
+<text x="42" y="54" text-anchor="start" font-size="23" font-weight="600" fill="#fff">M08.5　校准变更影响哪些对象？</text>
+<text x="917" y="54" text-anchor="end" fill="#e3f5ef">P2 · 假设依赖示例</text>
+<rect x="20" y="152" width="232" height="127" rx="14" fill="#eef4fd"/>
+<text x="136" y="191" font-size="22" font-weight="600" fill="#235492">R2 读出配置</text>
+<text x="136" y="226">旧版本与候选版本</text><text x="136" y="257">仅做影响预览</text>
+<rect x="363" y="100" width="260" height="105" rx="12" fill="#fff4df"/>
+<rect x="699" y="100" width="241" height="105" rx="12" fill="#fff4df"/>
+<text x="493" y="140" fill="#875409" font-weight="600">分类器训练数据</text>
+<text x="493" y="176">明确使用旧读出配置</text>
+<text x="820" y="140" fill="#875409" font-weight="600">R2 判别阈值</text>
+<text x="820" y="176">列入复验清单</text>
+<rect x="363" y="249" width="260" height="96" rx="12" fill="#f1f4f7"/>
+<rect x="699" y="249" width="241" height="96" rx="12" fill="#f1f4f7"/>
+<text x="493" y="286" font-weight="600">读出线上的 R1 与 R3</text>
+<text x="493" y="318">仅确认共享本振</text>
+<text x="820" y="286" font-weight="600">列为调查线索</text>
+<text x="820" y="318">不自动判定失效</text>
+<path d="M252 185H299V152H350 M623 152H686" stroke="#ac741d" fill="none" stroke-width="2.5"/>
+<path d="M360 152l-12 -6v12z M696 152l-12 -6v12z" fill="#ac741d"/>
+<path d="M252 242H299V297H350 M623 297H686" stroke="#6b8296" fill="none" stroke-width="2.5" stroke-dasharray="7 5"/>
+<path d="M360 297l-12 -6v12z M696 297l-12 -6v12z" fill="#6b8296"/>
+<text x="480" y="382" fill="#526d89">实线表示结果依赖　·　虚线表示共享资源　·　审批提案不会写入设备</text>
+</g></svg>

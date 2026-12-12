@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="838" viewBox="0 0 960 419" role="img" aria-label="M09 命令受理和结果发布是两个事务，大文件在两者之间先完整发布后登记引用">
+<rect width="960" height="419" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M09　受理命令与发布结果分开提交</text>
+<rect x="20" y="105" width="274" height="187" rx="15" fill="#eef4fd"/>
+<rect x="343" y="105" width="274" height="187" rx="15" fill="#f0f4f8"/>
+<rect x="666" y="105" width="274" height="187" rx="15" fill="#e3f5ef"/>
+<g font-size="21" font-weight="600">
+<text x="157" y="144" fill="#235492">事务 A · 受理</text>
+<text x="480" y="144">事务外 · 完成工作</text>
+<text x="803" y="144" fill="#006e60">事务 B · 发布</text>
+</g>
+<text x="157" y="187">核对命令与输入版本</text><text x="157" y="226">登记回执和待办</text><text x="157" y="264">追加受理事件</text>
+<text x="480" y="187">分块暂存与核对摘要</text><text x="480" y="226">发布完整内容文件</text><text x="480" y="264">保留文件引用</text>
+<text x="803" y="187">核对修订与工作归属</text><text x="803" y="226">记录结果和事件序号</text><text x="803" y="264">更新索引与工作状态</text>
+<path d="M294 198H330 M617 198H653 M157 292V327 M480 292V327 M803 292V327" stroke="#526d89" stroke-width="2.5"/>
+<path d="M340 198l-11 -6v12z M663 198l-11 -6v12z M157 337l-6 -11h12z M480 337l-6 -11h12z M803 337l-6 -11h12z" fill="#526d89"/>
+<g font-size="18" font-weight="600">
+<text x="157" y="366" fill="#235492">回执丢失可查原命令</text><text x="480" y="366" fill="#875409">无引用文件延迟回收</text><text x="803" y="366" fill="#006e60">提交后通知 M10</text>
+</g>
+<text x="480" y="399" fill="#526d89" font-size="17">崩溃恢复先核对已提交记录与文件，不能从历史事件直接重启外部操作。</text>
+</g></svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 0 960 400" role="img" aria-label="M07 将只读实验输入、分析结果和可选的 Git 工作区分开">
+<rect width="960" height="400" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M07　隔离原始输入、分析产物和代码变更</text>
+<g fill="#eef4fd">
+<rect x="20" y="98" width="243" height="127" rx="12"/><rect x="356" y="98" width="248" height="127" rx="12"/>
+</g>
+<rect x="697" y="98" width="243" height="127" rx="12" fill="#e3f5ef"/>
+<g font-weight="600" font-size="22">
+<text x="141" y="135" fill="#235492">实验源文件</text><text x="480" y="135" fill="#235492">受限导入</text><text x="818" y="135" fill="#00796c">本地内容库</text>
+</g>
+<text x="141" y="173">授权对象 · 只读</text><text x="141" y="203">保留原目录</text>
+<text x="480" y="173">分块读取 · 内容摘要</text><text x="480" y="203">核对前后文件身份</text>
+<text x="818" y="173">M09 发布完整内容</text><text x="818" y="203">M08.3 绑定采集</text>
+<path d="M263 162H343 M604 162H684" stroke="#526d89" stroke-width="2.5"/>
+<path d="M354 162l-12 -6v12z M695 162l-12 -6v12z" fill="#526d89"/>
+<text x="309" y="149" font-size="17">复制</text><text x="650" y="149" font-size="17">核实</text>
+<rect x="20" y="255" width="445" height="121" rx="12" fill="#e3f5ef"/>
+<rect x="495" y="255" width="445" height="121" rx="12" fill="#f5f7fa" stroke="#98a8bc" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="242" y="296" fill="#00796c" font-weight="600">任务输出目录</text>
+<text x="242" y="342">分析产物　→　复核目标　→　另存报告</text>
+<text x="717" y="296" font-weight="600">可选 · 修改分析脚本时</text>
+<text x="717" y="342">独立 Git 工作区　→　差异审查　→　补丁</text>
+</g></svg>

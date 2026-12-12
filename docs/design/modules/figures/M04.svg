@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="812" viewBox="0 0 960 406" role="img" aria-label="M04 调度模型步骤和人工复算两条路径，工具结果可进入下一步，取消先停止派发">
+<rect width="960" height="406" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" text-anchor="start" font-weight="600" font-size="23" fill="#fff">M04　任务调度与执行循环</text>
+<text x="918" y="54" fill="#dcebf9" text-anchor="end">同一任务串行受理</text>
+<rect x="20" y="111" width="195" height="168" rx="12" fill="#eef4fd"/>
+<text x="117" y="151" font-weight="600" fill="#235492">任务队列</text>
+<text x="117" y="194">去重 · 版本核对</text><text x="117" y="239">时间与步数预算</text>
+<rect x="291" y="96" width="366" height="109" rx="12" fill="#eef4fd"/>
+<text x="474" y="132" font-weight="600" fill="#235492">Agent 运行 · 每个步骤</text>
+<text x="474" y="173">固定输入　→　M05 尝试　→　提议</text>
+<rect x="291" y="256" width="366" height="58" rx="10" fill="#eef2f6"/>
+<text x="474" y="292">手动复算 · 无需模型请求</text>
+<rect x="729" y="112" width="211" height="197" rx="12" fill="#e3f5ef"/>
+<text x="835" y="155" font-weight="600" fill="#00796c">M06 受控工具</text>
+<text x="835" y="199">等待授权</text><text x="835" y="236">收集结果</text><text x="835" y="272">提交至 M09</text>
+<path d="M215 150H279 M215 240H250V285H279 M657 150H717 M657 285H717" fill="none" stroke="#526d89" stroke-width="2.5"/>
+<path d="M289 150l-11 -6v12z M289 285l-11 -6v12z M727 150l-11 -6v12z M727 285l-11 -6v12z" fill="#526d89"/>
+<path d="M729 219H640V233H308V217" fill="none" stroke="#00796c" stroke-width="2.5"/>
+<path d="M308 207l-6 11h12z" fill="#00796c"/>
+<rect x="378" y="215" width="192" height="31" fill="#fff"/><text x="474" y="239" fill="#006e60">有后续工作再继续</text>
+<rect x="20" y="337" width="920" height="52" rx="11" fill="#fff4df"/>
+<text x="480" y="370" fill="#875409">收到取消　→　停止派发　→　等待在途操作收尾　→　记录终态或待确认项</text>
+</g></svg>

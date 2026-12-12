@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="804" viewBox="0 0 960 402" role="img" aria-label="M06 权限判断有直接允许、需要审批和拒绝三种分支，通过后仍须核实目标与权限">
+<rect width="960" height="402" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M06　一次批准只覆盖一次确定的调用</text>
+<rect x="20" y="145" width="217" height="147" rx="14" fill="#eef4fd"/>
+<text x="128" y="184" fill="#235492" font-size="22" font-weight="600">核对调用</text>
+<text x="128" y="224">工具与参数摘要</text><text x="128" y="261">输入版本与权限</text>
+<g stroke="#526d89" stroke-width="2.5" fill="none"><path d="M237 219H278V128H310 M278 219H310 M278 219V310H310"/></g>
+<path d="M320 128l-12 -6v12z M320 219l-12 -6v12z M320 310l-12 -6v12z" fill="#526d89"/>
+<rect x="323" y="98" width="290" height="60" rx="12" fill="#e3f5ef"/>
+<rect x="323" y="189" width="290" height="60" rx="12" fill="#fff4df"/>
+<rect x="323" y="280" width="290" height="60" rx="12" fill="#ffefed"/>
+<text x="468" y="135" fill="#00796c">策略允许 · 限定范围读取</text>
+<text x="468" y="226" fill="#875409">需经审批 · 等待人工决定</text>
+<text x="468" y="317" fill="#a54132">超出范围 · 直接拒绝</text>
+<path d="M613 128H706 M613 219H660V159H706" fill="none" stroke="#00796c" stroke-width="2.5"/>
+<path d="M716 128l-12 -6v12z M716 159l-12 -6v12z" fill="#00796c"/>
+<text x="663" y="242" font-size="16" fill="#00796c">批准</text>
+<rect x="719" y="98" width="221" height="113" rx="12" fill="#e3f5ef"/>
+<text x="829" y="135" font-weight="600" fill="#00796c">执行前再次核实</text>
+<text x="829" y="177">登记意图再启动</text>
+<path d="M613 310H706 M829 211V267" fill="none" stroke="#b24e38" stroke-width="2.5"/>
+<path d="M716 310l-12 -6v12z M829 277l-6 -12h12z" fill="#b24e38"/>
+<text x="775" y="251" font-size="16" fill="#a54132">已失效</text>
+<rect x="719" y="280" width="221" height="60" rx="12" fill="#ffefed"/>
+<text x="829" y="317" fill="#a54132" font-weight="600">停止 · 留下原因</text>
+<text x="480" y="380" fill="#526d89">P0 仅登记离线工具　·　用户拒绝或取消同样终止调用　·　设备写入始终禁用</text>
+</g></svg>

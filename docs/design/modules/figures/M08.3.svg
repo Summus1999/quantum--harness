@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="814" viewBox="0 0 960 407" role="img" aria-label="采集 A 与 B 的数据固定。补录 B 的本振会形成新配置、比较与报告，不覆盖第一版">
+<rect width="960" height="407" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" font-size="19" fill="#152f47">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
+<text x="42" y="54" text-anchor="start" font-size="23" fill="#fff" font-weight="600">M08.3　两次采集，两个报告版本</text>
+<g fill="#eef2f6">
+<rect x="20" y="108" width="180" height="222" rx="12"/>
+<rect x="259" y="108" width="200" height="80" rx="12"/>
+<rect x="517" y="108" width="178" height="80" rx="12"/>
+<rect x="753" y="108" width="187" height="80" rx="12"/>
+</g>
+<g fill="#e3f5ef">
+<rect x="259" y="250" width="200" height="80" rx="12"/>
+<rect x="517" y="250" width="178" height="80" rx="12"/>
+<rect x="753" y="250" width="187" height="80" rx="12"/>
+</g>
+<text x="110" y="161" font-weight="600">原始采集</text>
+<text x="110" y="201">A 与 B</text><text x="110" y="245">内容不变</text><text x="110" y="284" fill="#526d89">两版共用</text>
+<g fill="#526d89">
+<text x="359" y="140">配置 B · 第 1 版</text><text x="359" y="169">本振值缺失</text>
+<text x="606" y="140">比较 1</text><text x="606" y="169">A1 与 B1</text>
+<text x="846" y="140">报告 V1</text><text x="846" y="169">仅相对频差</text>
+</g>
+<g fill="#006e60" font-weight="600">
+<text x="359" y="282">配置 B · 第 2 版</text><text x="359" y="311">读回 6452 MHz</text>
+<text x="606" y="282">比较 2</text><text x="606" y="311">A1 与 B2</text>
+<text x="846" y="282">报告 V2</text><text x="846" y="311">增加单路射频</text>
+</g>
+<g fill="none" stroke="#526d89" stroke-width="2.5"><path d="M200 148H246 M459 148H504 M695 148H740 M200 290H246 M459 290H504 M695 290H740"/></g>
+<path d="M257 148l-12 -6v12z M515 148l-12 -6v12z M751 148l-12 -6v12z M257 290l-12 -6v12z M515 290l-12 -6v12z M751 290l-12 -6v12z" fill="#526d89"/>
+<path d="M359 188V237" stroke="#00796c" stroke-width="2.5"/><path d="M359 248l-6 -12h12z" fill="#00796c"/>
+<text x="380" y="225" text-anchor="start" fill="#006e60">补交仪器记录，核对采集归属</text>
+<text x="480" y="377" fill="#526d89">旧报告保留原配置引用　·　新版本提交后再切换当前报告</text>
+</g></svg>

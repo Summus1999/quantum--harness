@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="756" viewBox="0 0 960 378" role="img" aria-label="M02 校验桌面请求并管理引擎，窗口生命周期与引擎独立">
+<rect width="960" height="378" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" text-anchor="middle" font-size="20" fill="#152f47">
+<rect x="20" y="20" width="920" height="54" rx="12" fill="#152f47"/>
+<text x="42" y="55" text-anchor="start" font-size="23" font-weight="600" fill="#fff">M02　窗口与引擎分开管理</text>
+<rect x="20" y="114" width="193" height="175" rx="13" fill="#eef4fd"/>
+<text x="116" y="151" font-weight="600" fill="#235492">M01 · 窗口</text>
+<text x="116" y="198">用户选择文件</text><text x="116" y="248">重新打开任务</text>
+<rect x="283" y="96" width="394" height="210" rx="14" fill="#eef2f7"/>
+<text x="480" y="130" font-weight="600">Electron 主进程</text>
+<g fill="#fff"><rect x="300" y="146" width="360" height="42" rx="8"/><rect x="300" y="197" width="360" height="42" rx="8"/><rect x="300" y="248" width="360" height="42" rx="8"/></g>
+<text x="480" y="174">来源校验 · 限定业务操作</text><text x="480" y="225">文件选择 · 任务访问凭据</text><text x="480" y="276">引擎启动 · 握手 · 退出</text>
+<rect x="747" y="114" width="193" height="175" rx="13" fill="#e3f5ef"/>
+<text x="843" y="151" fill="#006e60" font-weight="600">Rust 子进程</text>
+<text x="843" y="198">M03 协议入口</text><text x="843" y="248">M06 操作授权</text>
+<path d="M213 183H271 M283 229H225 M677 183H735 M747 229H689" fill="none" stroke="#486888" stroke-width="2.5"/>
+<path d="M281 183l-12 -6v12z M215 229l12 -6v12z M745 183l-12 -6v12z M679 229l12 -6v12z" fill="#486888"/>
+<text x="480" y="349" fill="#235492">窗口重载保留引擎　·　引擎退出后先核对任务　·　完整退出等待收尾</text>
+</g></svg>

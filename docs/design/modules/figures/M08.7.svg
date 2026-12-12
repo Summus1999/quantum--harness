@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="888" viewBox="0 0 960 444" role="img" aria-label="本振数值、共享关系和边带证据决定可以报告单路射频、相对频差还是只有中频观测">
+<rect width="960" height="444" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
+<text x="42" y="54" font-size="23" font-weight="600" fill="#fff">M08.7　证据决定结论范围</text>
+<text x="916" y="54" text-anchor="end" fill="#e3f5ef">三路读出扫频 · 合成示例</text>
+<text x="36" y="115" fill="#50667b">可核实的记录</text><text x="475" y="115" fill="#50667b">质量检查通过后允许报告的内容</text>
+<g fill="#f0f4f8">
+<rect x="20" y="131" width="364" height="67" rx="10"/><rect x="20" y="213" width="364" height="67" rx="10"/><rect x="20" y="295" width="364" height="67" rx="10"/>
+</g>
+<text x="40" y="172">两批本振与上边带映射齐全</text>
+<text x="40" y="240">缺 B 的本振数值，但能确认</text><text x="40" y="265">批内共用固定本振与上边带</text>
+<text x="40" y="336">只有中频轴，频率映射不明</text>
+<path d="M384 164H445 M384 246H445 M384 328H445" stroke="#526d89" stroke-width="2.5"/>
+<path d="M455 164l-12 -6v12z M455 246l-12 -6v12z M455 328l-12 -6v12z" fill="#526d89"/>
+<rect x="458" y="131" width="482" height="67" rx="10" fill="#e3f5ef"/>
+<rect x="458" y="213" width="482" height="67" rx="10" fill="#eef4fd"/>
+<rect x="458" y="295" width="482" height="67" rx="10" fill="#fff4df"/>
+<text x="478" y="172" font-weight="600" fill="#006e60">单路与相对量　·　R2 射频谷底 +350 kHz</text>
+<text x="478" y="254" font-weight="600" fill="#235492">仅相对量　·　R2−R1 频差增加 350 kHz</text>
+<text x="478" y="336" font-weight="600" fill="#895109">仅中频观测　·　R2 中频谷底 −1.65 MHz</text>
+<text x="480" y="410" text-anchor="middle" fill="#526d89">两份证据都出现 350 kHz，比较对象不同。三种情况均不能确认器件漂移原因。</text>
+</g></svg>

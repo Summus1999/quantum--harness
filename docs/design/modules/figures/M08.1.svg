@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="810" viewBox="0 0 960 405" role="img" aria-label="器件的稳定身份与具体降温周期和临时别名分开，两条 R2 记录不能直接合并">
+<rect width="960" height="405" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M08.1　先核实两次记录中的 R2 指向谁</text>
+<rect x="249" y="99" width="462" height="62" rx="12" fill="#e3f5ef"/>
+<text x="480" y="138" font-weight="600">器件档案　·　芯片 A　/　谐振器 02</text>
+<path d="M480 161V184H243V199 M480 184H717V199" stroke="#526d89" fill="none" stroke-width="2.5"/>
+<path d="M243 209l-6 -12h12z M717 209l-6 -12h12z" fill="#526d89"/>
+<rect x="20" y="212" width="445" height="108" rx="12" fill="#eef4fd"/>
+<rect x="495" y="212" width="445" height="108" rx="12" fill="#fff4df"/>
+<text x="243" y="247" font-weight="600" font-size="22" fill="#235492">降温 CD-07</text>
+<text x="243" y="280">批次 A 与 B · 别名 R2</text>
+<text x="243" y="307" font-size="17" fill="#235492">同一身份和有效区间</text>
+<text x="717" y="247" font-weight="600" font-size="22" fill="#895109">降温 CD-08</text>
+<text x="717" y="280">批次 C · 别名仍为 R2</text>
+<text x="717" y="307" font-size="17" fill="#895109">独立实验上下文，重新核实接线</text>
+<path d="M243 320V344 M717 320V344" stroke="#526d89" stroke-width="2"/>
+<path d="M243 351l-5 -10h10z M717 351l-5 -10h10z" fill="#526d89"/>
+<text x="243" y="380" fill="#006e60">交给 M08.2 核对链路</text><text x="717" y="380" fill="#895109">不沿用旧周期的校准结论</text>
+</g></svg>

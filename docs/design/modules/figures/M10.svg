@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="850" viewBox="0 0 960 425" role="img" aria-label="M10 分别消费业务事件、临时进度与诊断，支持从物理数值反查原始采集及配置">
+<rect width="960" height="425" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M10　从一条结论回到两次采集</text>
+<g fill="#e3f5ef">
+<rect x="20" y="99" width="225" height="96" rx="12"/>
+<rect x="312" y="99" width="308" height="96" rx="12"/>
+<rect x="687" y="99" width="253" height="96" rx="12"/>
+</g>
+<g font-weight="600" fill="#006e60">
+<text x="132" y="134">报告 V2</text><text x="466" y="134">分析版本与量的定义</text><text x="813" y="134">原始证据</text>
+</g>
+<text x="132" y="171">R2　+350 kHz</text><text x="466" y="171">射频谷底 · 批次 B 减 A</text><text x="813" y="171">两段采样与对应配置</text>
+<path d="M245 147H299 M620 147H674" stroke="#00796c" stroke-width="2.5"/>
+<path d="M309 147l-12 -6v12z M684 147l-12 -6v12z" fill="#00796c"/>
+<g fill="#eef4fd">
+<rect x="20" y="215" width="920" height="53" rx="9"/>
+<rect x="20" y="278" width="920" height="53" rx="9"/>
+<rect x="20" y="341" width="920" height="53" rx="9"/>
+</g>
+<g font-weight="600" fill="#235492">
+<text x="132" y="249">已提交事件</text><text x="132" y="312">实时进度</text><text x="132" y="375">工程诊断</text>
+</g>
+<text x="466" y="249">采集时间与任务序号分别排序</text>
+<text x="466" y="312">按尝试和调用合并最新值</text>
+<text x="466" y="375">拆分排队、计算、提交和绘制</text>
+<text x="813" y="249">恢复报告与时间线</text><text x="813" y="312">仅供当前窗口显示</text><text x="813" y="375">定位慢步骤或错误</text>
+<path d="M245 242H299 M620 242H674 M245 305H299 M620 305H674 M245 368H299 M620 368H674" stroke="#527499" stroke-width="2"/>
+<path d="M309 242l-11 -5v10z M684 242l-11 -5v10z M309 305l-11 -5v10z M684 305l-11 -5v10z M309 368l-11 -5v10z M684 368l-11 -5v10z" fill="#527499"/>
+</g></svg>
