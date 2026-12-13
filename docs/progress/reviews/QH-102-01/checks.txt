@@ -1,0 +1,391 @@
+independent clone, clean Git checkout, no target or .tools, CARGO_NET_OFFLINE=true
+
+$ git rev-parse HEAD
+e263660f25fabfc401280c21872e63437e4466da
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B7131
+
+$ uname -m
+arm64
+
+$ node -v
+v24.22.3
+
+$ rustc -Vv
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+
+$ cargo -V
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+$ cargo fmt --version
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+
+$ cargo clippy --version
+clippy 0.1.100 (20ddd01716 2026-11-25)
+
+$ shasum -a 256 Cargo.lock src/science/method.rs docs/design/examples/mixed-evidence.json docs/design/examples/readout-comparison.json
+0f65ca0a6f9eeec4afac388144c86ce36585574740d56dc838882dc71ad37096  Cargo.lock
+d466bfa5ccf2dde0613380bcff3b34dd41f9bfd4ed620b2c3de73af2b607c49d  src/science/method.rs
+2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7  docs/design/examples/mixed-evidence.json
+36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055  docs/design/examples/readout-comparison.json
+
+$ cargo fmt --all -- --check
+
+$ cargo tree --locked --edges normal
+quantum-engine v0.1.0 (<checkout>)
+└── sha2 v0.11.3
+    ├── cfg-if v1.0.5
+    ├── cpufeatures v0.3.2
+    │   └── libc v0.2.191
+    └── digest v0.11.3
+        ├── block-buffer v0.12.2
+        │   └── hybrid-array v0.4.16
+        │       └── typenum v1.20.1
+        └── crypto-common v0.2.2
+            └── hybrid-array v0.4.16 (*)
+
+$ cargo test --locked
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling cpufeatures v0.3.2
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling hybrid-array v0.4.16
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling syn v3.0.10
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<checkout>)
+   Compiling serde_derive v1.0.230
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.94s
+     Running unittests src/lib.rs (target/debug/build/quantum-engine/11144d227fd1d74a/out/quantum_engine-11144d227fd1d74a)
+
+running 1 test
+test science::canonical::tests::every_rule_version_participates_in_the_spec_digest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/00ccd2293f2e51df/out/analysis_spec-00ccd2293f2e51df)
+
+running 16 tests
+test both_directions_can_coexist_and_permutation_is_significant ... ok
+test five_ordered_questions_and_ambiguous_evidence_survive_freezing ... ok
+test half_open_windows_use_only_the_exact_override_even_without_lo ... ok
+test grants_are_per_capture_and_also_cover_materialized_traces ... ok
+test duplicate_out_of_scope_and_untyped_overrides_are_rejected ... ok
+test batches_must_be_distinct_and_rebound_before_swapping ... ok
+test authorized_but_missing_observations_do_not_shift_subsequent_requests ... ok
+test empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot ... ok
+test malformed_traces_and_ambiguous_channel_keys_are_rejected ... ok
+test frozen_input_owns_its_data_and_binds_float_bits ... ok
+test invalid_coordinates_ranges_and_effective_index_bounds ... ok
+test reversed_pair_changes_only_the_requested_direction_and_digests ... ok
+test missing_is_distinct_from_zero_for_bias_lo_and_shared_reference ... ok
+test method_parameter_and_all_rule_versions_fail_closed ... ok
+test rereading_and_changing_work_ids_or_answers_does_not_change_science ... ok
+test changing_one_input_or_revision_affects_only_manifest_identity ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sweep_inputs.rs (target/debug/build/quantum-engine/fc13744362c4521b/out/sweep_inputs-fc13744362c4521b)
+
+running 10 tests
+test mixed_42_points_keep_integer_codes_and_ambiguous_identity ... ok
+test readout_966_points_follow_the_axis_and_complex_response_on_both_sides ... ok
+test empty_captures_and_short_complex_data_identify_the_failing_trace ... ok
+test invalid_replacement_cannot_invent_an_input_field - should panic ... ok
+test readout_missing_metadata_does_not_change_samples_or_other_cases ... ok
+test generator_centers_affect_only_generated_samples ... ok
+test all_four_replacements_are_independent_from_the_original_and_each_other ... ok
+test changing_all_readout_answers_leaves_each_analysis_input_identical ... ok
+test changing_mixed_answers_has_no_effect_but_changing_a_sample_does ... ok
+test inconsistent_iq_axis_or_mask_is_rejected_without_truncation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests quantum_engine
+
+running 2 tests
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 76) - compile fail ... ok
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 82) - compile fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+$ cargo test --locked --test analysis_spec -- --show-output --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/00ccd2293f2e51df/out/analysis_spec-00ccd2293f2e51df)
+
+running 16 tests
+test authorized_but_missing_observations_do_not_shift_subsequent_requests ... ok
+test batches_must_be_distinct_and_rebound_before_swapping ... ok
+test both_directions_can_coexist_and_permutation_is_significant ... ok
+test changing_one_input_or_revision_affects_only_manifest_identity ... ok
+test duplicate_out_of_scope_and_untyped_overrides_are_rejected ... ok
+test empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot ... ok
+test five_ordered_questions_and_ambiguous_evidence_survive_freezing ... ok
+test frozen_input_owns_its_data_and_binds_float_bits ... ok
+test grants_are_per_capture_and_also_cover_materialized_traces ... ok
+test half_open_windows_use_only_the_exact_override_even_without_lo ... ok
+test invalid_coordinates_ranges_and_effective_index_bounds ... ok
+test malformed_traces_and_ambiguous_channel_keys_are_rejected ... ok
+test method_parameter_and_all_rule_versions_fail_closed ... ok
+test missing_is_distinct_from_zero_for_bias_lo_and_shared_reference ... ok
+test rereading_and_changing_work_ids_or_answers_does_not_change_science ... ok
+test reversed_pair_changes_only_the_requested_direction_and_digests ... ok
+
+successes:
+
+---- batches_must_be_distinct_and_rebound_before_swapping stdout ----
+rejected /analysis_spec/batch_order BatchOrder
+rejected /analysis_spec/batch_order BatchOrder
+rejected /analysis_spec/difference Difference("A-B")
+
+---- duplicate_out_of_scope_and_untyped_overrides_are_rejected stdout ----
+rejected window_overrides[1] Duplicate { first: 0 }
+rejected window_overrides[1] Duplicate { first: 0 }
+rejected window_overrides[1] OutsideRequest
+rejected window_overrides[1] OutsideRequest
+rejected window_overrides[1] Coordinate(None)
+rejected window_overrides[1] EmptyOrReversed
+
+---- empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot stdout ----
+rejected /analysis_spec/requested_quantities EmptyRequests
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] Unknown("drift")
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 1, actual: 0 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 1, actual: 2 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 2, actual: 1 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 2, actual: 3 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] SameChannel
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] EmptyChannel
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] Duplicate { first: 2 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] Duplicate { first: 3 }
+
+---- five_ordered_questions_and_ambiguous_evidence_survive_freezing stdout ----
+AnalysisSpec { batch_order: ["A", "B"], difference: "B-A", requested_quantities: [RfDipChange("R1"), RfDipChange("R2"), RfDipChange("R3"), RfSpacingChange(["R2", "R1"]), RfSpacingChange(["R2", "R3"])], window: Window { coordinate: Index, range: 0..7 }, window_overrides: [], algorithm_version: "grid-min-v1", parameters: {}, numeric_policy_version: "iq-order-v2", quality_version: "single-dip-v1", condition_rule_version: "readout-conditions-v1", evidence_rule_version: "pairwise-v2" }
+manifest-v1-hex 73000000000000000e71682f6d616e69666573742f76316200000000000001d773000000000000000a71682f737065632f76316100000000000000027300000000000000014173000000000000000142730000000000000003422d4161000000000000000573000000000000000d72665f6469705f6368616e6765610000000000000001730000000000000002523173000000000000000d72665f6469705f6368616e6765610000000000000001730000000000000002523273000000000000000d72665f6469705f6368616e6765610000000000000001730000000000000002523373000000000000001172665f73706163696e675f6368616e67656100000000000000027300000000000000025232730000000000000002523173000000000000001172665f73706163696e675f6368616e676561000000000000000273000000000000000252327300000000000000025233730000000000000005696e64657869000000000000000069000000000000000761000000000000000073000000000000000b677269642d6d696e2d76316d000000000000000073000000000000000b69712d6f726465722d763273000000000000000d73696e676c652d6469702d7631730000000000000015726561646f75742d636f6e646974696f6e732d763173000000000000000b70616972776973652d7632730000000000000005302e312e3068d466bfa5ccf2dde0613380bcff3b34dd41f9bfd4ed620b2c3de73af2b607c49d73000000000000000f73796e7468657469632d69712d76312b7300000000000000086c61622d64656d6f730000000000000007636869702d30312b7300000000000000086d6f756e742d303173000000000000000563642d303773000000000000000a666565646c696e652d412b7300000000000000087574632d64656d6f2b73000000000000000c616c6c5f6368616e6e656c732b7300000000000000046c6f2d312b74742b73000000000000000575707065722b69000000000000000173000000000000000d696e74656765722d69712d7631610000000000000002730000000000000001412b73000000000000000773776565702d4173000000000000000664656d6f2d41730000000000000001317300000000000000013173000000000000000131610000000000000002730000000000000014323032362d31322d30315430313a30303a30305a730000000000000014323032362d31322d30315430313a30313a30305a2b730000000000000014323032362d31322d30315430313a30303a30305a2b73000000000000000c696e737472756d656e742d412b73000000000000000a73657474696e67732d412b6900000001807330802b69ffffffffffffffd873000000000000000d736f757263652d6f75747075742b69000000000000007861000000000000000373000000000000000252312b730000000000000002703161000000000000000173000000000000000264316e0000000000000007730000000000000008696e7431362d6971730000000000000003302e31730000000000000003302e3168e67abeab4df8bbc29d453b6fad6fd53557d5849f5118835f36e4b83adde8811f73000000000000000252322b730000000000000002703261000000000000000173000000000000000264326e0000000000000007730000000000000008696e7431362d6971730000000000000003302e31730000000000000003302e31680d330a398a04563ed7b05c7dce78f35c937c5a7f502be1c62716c73475a75f6473000000000000000252332b730000000000000002703361000000000000000173000000000000000264336e0000000000000007730000000000000008696e7431362d6971730000000000000003302e31730000000000000003302e3168f6672a6b9b88fe17aeac6ec5ee669ff04ff8b80c6705835907a2c373269f0356730000000000000001422b73000000000000000773776565702d4273000000000000000664656d6f2d42730000000000000001327300000000000000013273000000000000000132610000000000000002730000000000000014323032362d31322d30325430313a30303a30305a730000000000000014323032362d31322d30325430313a30313a30305a2b730000000000000014323032362d31322d30325430313a30303a30305a2b73000000000000000c696e737472756d656e742d422b73000000000000000a73657474696e67732d422b69000000018091b5002b69ffffffffffffffd873000000000000000d736f757263652d6f75747075742b69000000000000007861000000000000000373000000000000000252312b730000000000000002703161000000000000000173000000000000000264316e0000000000000007730000000000000008696e7431362d6971730000000000000003302e31730000000000000003302e31682bdbdc82291099e2ed4e4680e4a754384027af5fdf6e6dc9aee048bdd0d7ac3273000000000000000252322b730000000000000002703261000000000000000173000000000000000264326e0000000000000007730000000000000008696e7431362d6971730000000000000003302e31730000000000000003302e316802847a6731724a19b2354a19fc83c9ccfd0d506c3879f7d10475d2c9fede11c873000000000000000252332b7300000000000000027033610000000000000002730000000000000002643373000000000000000264346e0000000000000007730000000000000008696e7431362d6971730000000000000003302e31730000000000000003302e3168a33251156faf3a2ce07969838f4c1aebf69f92a221559cd35df1857d7d9b6c2e
+
+---- grants_are_per_capture_and_also_cover_materialized_traces stdout ----
+rejected Unauthorized { capture: "B", channel: "R3" }
+rejected Unauthorized { capture: "B", channel: "R3" }
+rejected /analysis_spec/requested_quantities/3/channels Unauthorized { capture: "A", channel: "R9" }
+
+---- invalid_coordinates_ranges_and_effective_index_bounds stdout ----
+rejected /analysis_spec/window window Coordinate(Some("seconds"))
+rejected /analysis_spec/window window NegativeIndex
+rejected /analysis_spec/window window EmptyOrReversed
+rejected /analysis_spec/window window EmptyOrReversed
+rejected IndexOutOfBounds { capture: "B", channel: "R2", end: 8, length: 7 }
+
+---- malformed_traces_and_ambiguous_channel_keys_are_rejected stdout ----
+rejected DuplicateChannel { capture: "A", channel: "R2" }
+rejected Shape(InconsistentSamples { capture: 1, channel: 0 })
+
+---- method_parameter_and_all_rule_versions_fail_closed stdout ----
+rejected /analysis_spec/algorithm_version UnknownMethod("grid-min-v2")
+rejected /analysis_spec/parameters UnknownParameter("smooth")
+rejected /analysis_spec/numeric_policy_version UnknownRule { field: "numeric_policy_version", version: "latest" }
+rejected /analysis_spec/quality_version UnknownRule { field: "quality_version", version: "latest" }
+rejected /analysis_spec/condition_rule_version UnknownRule { field: "condition_rule_version", version: "latest" }
+rejected /analysis_spec/evidence_rule_version UnknownRule { field: "evidence_rule_version", version: "latest" }
+rejected /captures/1/config_revision MissingVersion { field: "config_revision", capture: Some("B") }
+
+---- missing_is_distinct_from_zero_for_bias_lo_and_shared_reference stdout ----
+bias absent=d7e41a1ee2d2af3d4132243571f24f173e654bfff6203de6acd89c4d39a8b782 zero=7ad107c6d199ee07a61cd8c1b5c69a39ad982d3b1402c6b973cd13bd10addd19
+
+---- reversed_pair_changes_only_the_requested_direction_and_digests stdout ----
+R2-R1 spec=e4e002ca45b2c1d802953712573724ff54c20e0860fd66513f73c10da4abe66b manifest=7391035955f5ed847c9a7e0b1f82cf68a8be26e543bdb833083444d31577cc62
+R1-R2 spec=79712fd16370d7c487e39a274521a622e9a68827184462cf5d1d583dbe1f3884 manifest=ab2bad87d649ac2f7ec04379e9624bdcaa8f01428f7b2dd684cf9ae90f34ee28
+
+
+successes:
+    authorized_but_missing_observations_do_not_shift_subsequent_requests
+    batches_must_be_distinct_and_rebound_before_swapping
+    both_directions_can_coexist_and_permutation_is_significant
+    changing_one_input_or_revision_affects_only_manifest_identity
+    duplicate_out_of_scope_and_untyped_overrides_are_rejected
+    empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot
+    five_ordered_questions_and_ambiguous_evidence_survive_freezing
+    frozen_input_owns_its_data_and_binds_float_bits
+    grants_are_per_capture_and_also_cover_materialized_traces
+    half_open_windows_use_only_the_exact_override_even_without_lo
+    invalid_coordinates_ranges_and_effective_index_bounds
+    malformed_traces_and_ambiguous_channel_keys_are_rejected
+    method_parameter_and_all_rule_versions_fail_closed
+    missing_is_distinct_from_zero_for_bias_lo_and_shared_reference
+    rereading_and_changing_work_ids_or_answers_does_not_change_science
+    reversed_pair_changes_only_the_requested_direction_and_digests
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+$ cargo clippy --all-targets --locked -- -D warnings
+    Checking typenum v1.20.1
+    Checking cfg-if v1.0.5
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking libc v0.2.191
+    Checking serde_core v1.0.230
+    Checking zmij v1.0.23
+    Checking cpufeatures v0.3.2
+    Checking hybrid-array v0.4.16
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.2
+    Checking serde_json v1.0.157
+    Checking serde v1.0.230
+    Checking digest v0.11.3
+    Checking sha2 v0.11.3
+    Checking quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.99s
+
+$ cargo doc --locked --no-deps
+ Documenting quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+   Generated <checkout>/target/doc/quantum_engine/index.html
+
+$ node --test scripts/progress.test.mjs
+✔ 验收计数、前置阶段、阻塞与流水只追加 (562.675166ms)
+✔ 缺证、伪造条件、失败退回、重验与证据被改动 (632.546625ms)
+✔ 设计和样例变更后，已验收与待验收的卡都需复验 (589.125916ms)
+✔ 禁止环、缺失的联审和手改的看板 (154.899875ms)
+✔ 新增的前置条件不改写历史，卡片暂停计入进度 (480.231333ms)
+✔ 依序走完五阶段，混用构建无法放行，重开会撤回下游通过状态 (5001.46825ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7449.372833
+
+$ node scripts/progress.mjs check
+管理数据校验通过 · 30 张卡 · 78 项条件 · 7 条流水。产品验收请另查 gate。
+
+$ node scripts/progress.mjs check fbfc9a4
+管理数据校验通过 · 30 张卡 · 78 项条件 · 7 条流水。产品验收请另查 gate。
+clean checkout after verification, all steps exited 0
+
+$ cargo test --offline --locked --test partial -- --test-threads=1
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling serde_core v1.0.230
+   Compiling cpufeatures v0.3.2
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling syn v3.0.10
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<probe>)
+   Compiling serde_derive v1.0.230
+warning: function `readout_document` is never used
+  --> tests/support/mod.rs:16:8
+   |
+16 | pub fn readout_document() -> Value {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `mixed` is never used
+   --> tests/support/mod.rs:152:8
+    |
+152 | pub fn mixed(doc: &Value, variant: Option<&str>) -> SweepInput {
+    |        ^^^^^
+
+warning: struct `Generator` is never constructed
+   --> tests/support/mod.rs:296:8
+    |
+296 | struct Generator {
+    |        ^^^^^^^^^
+
+warning: struct `GeneratedBatch` is never constructed
+   --> tests/support/mod.rs:307:8
+    |
+307 | struct GeneratedBatch {
+    |        ^^^^^^^^^^^^^^
+
+warning: struct `ReadoutContext` is never constructed
+   --> tests/support/mod.rs:313:8
+    |
+313 | struct ReadoutContext {
+    |        ^^^^^^^^^^^^^^
+
+warning: method `channel` is never used
+   --> tests/support/mod.rs:322:8
+    |
+321 | impl Generator {
+    | -------------- method in this implementation
+322 |     fn channel(&self, id: &str, center: i64) -> Channel {
+    |        ^^^^^^^
+
+warning: function `readout` is never used
+   --> tests/support/mod.rs:346:8
+    |
+346 | pub fn readout(doc: &Value, case_id: &str) -> SweepInput {
+    |        ^^^^^^^
+
+warning: `quantum-engine` (test "partial") generated 7 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.85s
+     Running tests/partial.rs (target/debug/build/quantum-engine/9ca25c2b93e4f343/out/partial-9ca25c2b93e4f343)
+
+running 3 tests
+test missing_plane ... FAILED
+test missing_power ... FAILED
+test missing_stability ... FAILED
+
+failures:
+
+---- missing_plane stdout ----
+
+thread 'missing_plane' (6177035) panicked at tests/support/mod.rs:239:39:
+called `Result::unwrap()` on an `Err` value: Error("missing field `reference_plane`", line: 0, column: 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- missing_power stdout ----
+
+thread 'missing_power' (6177036) panicked at tests/support/mod.rs:239:39:
+called `Result::unwrap()` on an `Err` value: Error("missing field `readout_power_dbm`", line: 0, column: 0)
+
+---- missing_stability stdout ----
+
+thread 'missing_stability' (6177037) panicked at tests/support/mod.rs:239:39:
+called `Result::unwrap()` on an `Err` value: Error("missing field `lo_constant_within_capture`", line: 0, column: 0)
+
+
+failures:
+    missing_plane
+    missing_power
+    missing_stability
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test partial`
+exit 101

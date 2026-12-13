@@ -1,6 +1,7 @@
 //! 集成测试的两种输入适配器。JSON 文档、答案、变体和生成参数均留在这里。
-use quantum_engine::domain::{Capture, Channel, Conditions, Samples};
-use quantum_engine::science::{Quantity, SweepInput};
+use quantum_engine::domain::spec::{AnalysisSpec, Window, WindowOverride};
+use quantum_engine::domain::{Capture, CaptureSource, Channel, Conditions, Samples};
+use quantum_engine::science::{AnalysisError, Quantity, SweepInput};
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -24,60 +25,126 @@ struct Spec {
     batch_order: [String; 2],
     difference: String,
     requested_quantities: Vec<Request>,
-    window: Window,
+    window: RawWindow,
+    #[serde(default)]
+    window_overrides: Vec<Override>,
+    algorithm_version: String,
+    parameters: BTreeMap<String, Value>,
+    numeric_policy_version: String,
+    quality_version: String,
+    condition_rule_version: String,
+    evidence_rule_version: String,
 }
 
 #[derive(Deserialize)]
-#[serde(tag = "quantity", rename_all = "snake_case")]
-enum Request {
-    RfDipChange { channels: [String; 1] },
-    RfSpacingChange { channels: [String; 2] },
+struct Request {
+    quantity: String,
+    channels: Vec<String>,
 }
 
 #[derive(Deserialize)]
-struct Window {
-    coordinate: String,
-    start: usize,
-    end_exclusive: usize,
+struct RawWindow {
+    coordinate: Option<String>,
+    start: i64,
+    end_exclusive: i64,
+}
+
+impl RawWindow {
+    fn parse(self, override_index: Option<usize>) -> Result<Window, AnalysisError> {
+        Window::parse(self.coordinate.as_deref(), self.start..self.end_exclusive).map_err(
+            |reason| AnalysisError::Window {
+                override_index,
+                reason,
+            },
+        )
+    }
+}
+
+#[derive(Deserialize)]
+struct Override {
+    capture_id: String,
+    channel_id: String,
+    window: RawWindow,
+}
+
+impl Spec {
+    fn parse(self) -> Result<AnalysisSpec, AnalysisError> {
+        let requested_quantities = self
+            .requested_quantities
+            .into_iter()
+            .enumerate()
+            .map(|(index, request)| {
+                Quantity::parse(&request.quantity, request.channels)
+                    .map_err(|reason| AnalysisError::Quantity { index, reason })
+            })
+            .collect::<Result<_, _>>()?;
+        let mut window_overrides = Vec::new();
+        for (index, item) in self.window_overrides.into_iter().enumerate() {
+            window_overrides.push(WindowOverride {
+                capture_id: item.capture_id,
+                channel_id: item.channel_id,
+                window: item.window.parse(Some(index))?,
+            });
+        }
+        Ok(AnalysisSpec {
+            batch_order: self.batch_order,
+            difference: self.difference,
+            requested_quantities,
+            window: self.window.parse(None)?,
+            window_overrides,
+            algorithm_version: self.algorithm_version,
+            parameters: self
+                .parameters
+                .into_iter()
+                .map(|(k, v)| (k, v.to_string()))
+                .collect(),
+            numeric_policy_version: self.numeric_policy_version,
+            quality_version: self.quality_version,
+            condition_rule_version: self.condition_rule_version,
+            evidence_rule_version: self.evidence_rule_version,
+        })
+    }
 }
 
 #[derive(Deserialize)]
 struct Context {
+    lab_id: Option<String>,
     chip_id: String,
+    mount_id: Option<String>,
     cooldown_id: String,
-    lo_constant_within_capture: bool,
+    #[serde(alias = "readout_line_id")]
+    namespace: String,
+    clock_id: Option<String>,
+    condition_scope: Option<String>,
+    shared_lo_group: Option<String>,
+    lo_constant_within_capture: Option<bool>,
     sideband: Option<String>,
+    mixing_stages: Option<u32>,
 }
 
 fn assemble(
-    spec: Spec,
+    spec: AnalysisSpec,
     context: Context,
     shared_lo: Option<bool>,
+    decoder_version: String,
     captures: [Capture; 2],
 ) -> SweepInput {
-    assert_eq!(spec.difference, "B-A");
-    assert_eq!(spec.window.coordinate, "index");
-    assert_eq!(
-        spec.batch_order.each_ref(),
-        captures.each_ref().map(|c| &c.id)
-    );
-    let requested_quantities = spec
-        .requested_quantities
-        .into_iter()
-        .map(|request| match request {
-            Request::RfDipChange { channels: [id] } => Quantity::RfDipChange(id),
-            Request::RfSpacingChange { channels } => Quantity::RfSpacingChange(channels),
-        })
-        .collect();
     SweepInput {
+        spec,
+        lab_id: context.lab_id,
         chip_id: context.chip_id,
+        mount_id: context.mount_id,
         cooldown_id: context.cooldown_id,
+        namespace: context.namespace,
+        clock_id: context.clock_id,
+        condition_scope: context.condition_scope,
+        shared_lo_group: context.shared_lo_group,
         shared_lo_confirmed: shared_lo,
         lo_constant_within_capture: context.lo_constant_within_capture,
         sideband: context.sideband,
+        mixing_stages: context.mixing_stages,
+        decoder_version,
         captures,
-        index_window: spec.window.start..spec.window.end_exclusive,
-        requested_quantities,
     }
 }
 
@@ -97,7 +164,7 @@ pub fn mixed(doc: &Value, variant: Option<&str>) -> SweepInput {
                 .unwrap_or_else(|| panic!("invalid replacement: {path}")) = replacement.clone();
         }
     }
-    decode_mixed(input)
+    decode_mixed(input).unwrap()
 }
 
 #[derive(Deserialize)]
@@ -111,7 +178,9 @@ struct MixedInput {
 struct RawContext {
     #[serde(flatten)]
     context: Context,
-    shared_lo_group: String,
+    decoder_version: String,
+    measurement: String,
+    value_unit: String,
     axes_hz: BTreeMap<String, Vec<i64>>,
     valid_mask: Vec<bool>,
     scale: BTreeMap<String, String>,
@@ -125,25 +194,35 @@ struct RawContext {
 #[derive(Deserialize)]
 struct RawBatch {
     capture_id: String,
-    lo: Readback,
-    conditions: Settings,
+    dataset_id: String,
+    source_ref: String,
+    config_revision: String,
+    binding_revision: String,
+    path_revision: String,
+    interval_utc: [String; 2],
+    lo: Option<Readback>,
+    conditions: Option<Settings>,
     channels: Vec<RawChannel>,
 }
 
 #[derive(Deserialize)]
 struct Readback {
+    at: Option<String>,
+    source_ref: Option<String>,
     readback_hz: Option<i64>,
 }
 
 #[derive(Deserialize)]
 struct Settings {
-    readout_power_dbm: i32,
-    reference_plane: String,
+    source_ref: Option<String>,
+    readout_power_dbm: Option<i32>,
+    reference_plane: Option<String>,
     bias_mv: Option<i32>,
 }
 
 #[derive(Deserialize)]
 struct RawChannel {
+    port: Option<String>,
     channel_id: String,
     device_candidates: Vec<String>,
     #[serde(rename = "I")]
@@ -152,12 +231,14 @@ struct RawChannel {
     q: Vec<i16>,
 }
 
-fn decode_mixed(input: Value) -> SweepInput {
+pub fn decode_mixed(input: Value) -> Result<SweepInput, AnalysisError> {
     let MixedInput {
         analysis_spec,
         shared_context: raw,
         captures,
     } = serde_json::from_value(input).unwrap();
+    assert_eq!(raw.measurement, "complex_response");
+    assert_eq!(raw.value_unit, "1");
     assert_eq!(raw.dtype, "int16");
     assert_eq!(raw.axis, "unsigned_if");
     assert_eq!(raw.unit, "Hz");
@@ -166,11 +247,22 @@ fn decode_mixed(input: Value) -> SweepInput {
 
     let batches = captures.map(|batch| Capture {
         id: batch.capture_id,
-        lo_readback_hz: batch.lo.readback_hz,
-        conditions: Some(Conditions {
-            readout_power_dbm: batch.conditions.readout_power_dbm,
-            reference_plane: batch.conditions.reference_plane,
-            bias_mv: batch.conditions.bias_mv,
+        source: Some(CaptureSource {
+            dataset_id: batch.dataset_id,
+            source_ref: batch.source_ref,
+            config_revision: batch.config_revision,
+            binding_revision: batch.binding_revision,
+            path_revision: batch.path_revision,
+            interval_utc: batch.interval_utc,
+            lo_at: batch.lo.as_ref().and_then(|lo| lo.at.clone()),
+            lo_source_ref: batch.lo.as_ref().and_then(|lo| lo.source_ref.clone()),
+            conditions_source_ref: batch.conditions.as_ref().and_then(|c| c.source_ref.clone()),
+        }),
+        lo_readback_hz: batch.lo.and_then(|lo| lo.readback_hz),
+        conditions: batch.conditions.map(|c| Conditions {
+            readout_power_dbm: c.readout_power_dbm,
+            reference_plane: c.reference_plane,
+            bias_mv: c.bias_mv,
         }),
         channels: batch
             .channels
@@ -178,6 +270,7 @@ fn decode_mixed(input: Value) -> SweepInput {
             .map(|trace| Channel {
                 if_hz: raw.axes_hz[&trace.channel_id].clone(),
                 id: trace.channel_id,
+                port: trace.port,
                 device_candidates: trace.device_candidates,
                 valid_mask: raw.valid_mask.clone(),
                 samples: Samples::Int16 {
@@ -189,12 +282,14 @@ fn decode_mixed(input: Value) -> SweepInput {
             })
             .collect(),
     });
-    assemble(
-        analysis_spec,
+    let shared_lo = raw.context.shared_lo_group.as_ref().map(|s| !s.is_empty());
+    Ok(assemble(
+        analysis_spec.parse()?,
         raw.context,
-        Some(!raw.shared_lo_group.is_empty()),
+        shared_lo,
+        raw.decoder_version,
         batches,
-    )
+    ))
 }
 
 #[derive(Deserialize)]
@@ -239,6 +334,7 @@ impl Generator {
             .collect();
         Channel {
             id: id.to_owned(),
+            port: None,
             device_candidates: Vec::new(),
             if_hz,
             valid_mask: vec![true; self.points_per_window],
@@ -283,6 +379,7 @@ pub fn readout(doc: &Value, case_id: &str) -> SweepInput {
         let batch = &batches[id];
         Capture {
             id: id.clone(),
+            source: None,
             lo_readback_hz: batch.lo_readback_hz,
             conditions: None,
             channels: context
@@ -292,5 +389,11 @@ pub fn readout(doc: &Value, case_id: &str) -> SweepInput {
                 .collect(),
         }
     });
-    assemble(spec, context.context, context.shared_lo_confirmed, captures)
+    assemble(
+        spec.parse().unwrap(),
+        context.context,
+        context.shared_lo_confirmed,
+        "complex-f64-v1".into(),
+        captures,
+    )
 }

@@ -1,6 +1,7 @@
 mod support;
 
 use quantum_engine::domain::Samples;
+use quantum_engine::domain::spec::Coordinate;
 use quantum_engine::science::{Quantity, ShapeError, SweepInput};
 use serde_json::json;
 use support::{mixed, mixed_document, readout, readout_document};
@@ -16,8 +17,11 @@ const CASES: [&str; 3] = ["full", "missing_lo_value", "missing_frequency_mapping
 fn check_dimensions(input: &SweepInput, points: usize) {
     let count = input.point_count().unwrap();
     assert_eq!(count, 2 * 3 * points);
-    assert_eq!(input.index_window, 0..points);
-    assert_eq!(input.requested_quantities.len(), 5);
+    assert_eq!(input.spec.window.coordinate, Coordinate::Index);
+    assert_eq!(input.spec.window.range, 0..points as i64);
+    assert_eq!(input.spec.batch_order, ["A", "B"]);
+    assert_eq!(input.spec.difference, "B-A");
+    assert_eq!(input.spec.requested_quantities.len(), 5);
     for (capture, id) in input.captures.iter().zip(["A", "B"]) {
         assert_eq!(capture.id, id);
         assert_eq!(capture.channels.len(), 3);
@@ -48,7 +52,7 @@ fn mixed_42_points_keep_integer_codes_and_ambiguous_identity() {
         }
     );
     assert_eq!(
-        input.requested_quantities[3],
+        input.spec.requested_quantities[3],
         Quantity::RfSpacingChange(["R2".into(), "R1".into()])
     );
 }
@@ -65,7 +69,8 @@ fn all_four_replacements_are_independent_from_the_original_and_each_other() {
 
     // 用原例逐个构造期望输入，整对象比较也会检查所有未替换的字段。
     let mut expected = VARIANTS.each_ref().map(|_| original.clone());
-    expected[0].requested_quantities[3] = Quantity::RfSpacingChange(["R1".into(), "R2".into()]);
+    expected[0].spec.requested_quantities[3] =
+        Quantity::RfSpacingChange(["R1".into(), "R2".into()]);
     expected[1].captures[1].conditions.as_mut().unwrap().bias_mv = None;
     expected[2].captures[1].conditions.as_mut().unwrap().bias_mv = Some(135);
     expected[3].captures[1].channels[1].samples = Samples::Int16 {

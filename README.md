@@ -12,14 +12,15 @@
 
 按[五个里程碑](NEXT.md)依次开发。运行 `node scripts/progress.mjs check` 校验管理记录，运行 `node scripts/progress.mjs gate P0.1` 查看第一阶段是否通过验收。
 
-### 复跑 QH-101
+### 复跑 QH-101 与 QH-102
 
-使用支持 Rust 2024 的稳定工具链和本机链接器。在干净检出的仓库根目录运行以下命令。首次运行需下载 `Cargo.lock` 锁定的测试依赖，已有缓存可用 `cargo test --locked --offline`。
+使用支持 Rust 2024 的稳定工具链和本机链接器。在干净检出的仓库根目录运行以下命令。首次运行需下载 `Cargo.lock` 锁定的依赖，已有缓存可用 `cargo test --locked --offline`。
 
 ```sh
 rustc -V
 cargo -V
 cargo test --locked
+cargo test --locked --test analysis_spec -- --show-output
 cargo tree --locked --edges normal
 ```
 
@@ -32,7 +33,15 @@ export PATH="$CARGO_HOME/bin:$PATH"
 
 [测试适配器](tests/support/mod.rs)直接读取设计样例。[42 点样例](docs/design/examples/mixed-evidence.json)保留整数 I/Q，四个变体从同一份原始输入独立派生。[966 点样例](docs/design/examples/readout-comparison.json)在测试端生成复响应，支持三种频率参照条件。
 
-[集成测试](tests/sweep_inputs.rs)核对采样维度、变体和答案隔离。[领域类型](src/domain.rs)与[科学输入](src/science.rs)只接收观测与请求，常规依赖树只有 `quantum-engine`。本任务不计算谷底或出具物理结论。
+[QH-101 测试](tests/sweep_inputs.rs)核对采样维度、变体和答案隔离。[QH-102 测试](tests/analysis_spec.rs)输出规范化清单的十六进制字节、正反向 SHA-256 及拒绝原因。引擎直接依赖 `sha2`，JSON 只在测试端使用。
+
+### 冻结扫频请求
+
+[SPEC-01](docs/design/04-scientific-data-model.md) 的完整[规格](src/domain/spec.rs)由 `SweepInput.spec` 持有，替代原先分开的索引窗与请求量。用 `validate_spec` 检查请求，用 [`AnalysisManifest::freeze`](src/science/manifest.rs) 复核并接管两批输入。调用方独立给出每批允许的通道和已核实的实现、环境标识。清单只提供共享引用。
+
+- [方法登记](src/science/method.rs)限于 `grid-min-v1` 和样例中的四个规则版本。唯一参数集为 `{}`。测试用登记模块的源码摘要标识本次实现，尚未执行谷底算法。
+- `window_for` 按采集与通道返回声明的半开窗。索引按有效覆盖窗检查上界。缺失 LO 时保留 RF 窗和原请求位置，实际选点、特征提取与结论留给后续任务。
+- [规范化编码](src/science/canonical.rs)按版本固定字段顺序。规格为 v1，清单为 v2，功率、参考平面与本振稳定性可分别缺失。长度为大端 u64，文本为 UTF-8，整数为大端 i64，缺失有独立标签。规格摘要覆盖全部有序请求、窗口、方法和规则。清单另含完整规格字节、两批来源与修订、工况、解码、环境及逐路内联数据摘要。通道内容按原轴、掩码和原始 I/Q 依次编码。任务、用途、代次与尝试身份不进入科学摘要。
 
 ## 设计资料
 
