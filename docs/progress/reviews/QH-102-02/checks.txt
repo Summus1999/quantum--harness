@@ -1,0 +1,436 @@
+independent clone, clean Git checkout, no target or .tools, CARGO_NET_OFFLINE=true
+
+$ git rev-parse HEAD
+4c9b3b09cc8cdb92109908b96d3eff180bc867ef
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B7131
+
+$ uname -m
+arm64
+
+$ node -v
+v24.22.3
+
+$ rustc -Vv
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+
+$ cargo -V
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+$ cargo fmt --version
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+
+$ cargo clippy --version
+clippy 0.1.100 (20ddd01716 2026-11-25)
+
+$ shasum -a 256 Cargo.lock src/science/method.rs docs/design/examples/mixed-evidence.json docs/design/examples/readout-comparison.json
+0f65ca0a6f9eeec4afac388144c86ce36585574740d56dc838882dc71ad37096  Cargo.lock
+d466bfa5ccf2dde0613380bcff3b34dd41f9bfd4ed620b2c3de73af2b607c49d  src/science/method.rs
+2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7  docs/design/examples/mixed-evidence.json
+36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055  docs/design/examples/readout-comparison.json
+
+$ cargo fmt --all -- --check
+
+$ cargo tree --locked --edges normal
+quantum-engine v0.1.0 (<checkout>)
+└── sha2 v0.11.3
+    ├── cfg-if v1.0.5
+    ├── cpufeatures v0.3.2
+    │   └── libc v0.2.191
+    └── digest v0.11.3
+        ├── block-buffer v0.12.2
+        │   └── hybrid-array v0.4.16
+        │       └── typenum v1.20.1
+        └── crypto-common v0.2.2
+            └── hybrid-array v0.4.16 (*)
+
+$ cargo test --locked
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling cpufeatures v0.3.2
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling syn v3.0.10
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<checkout>)
+   Compiling serde_derive v1.0.230
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.07s
+     Running unittests src/lib.rs (target/debug/build/quantum-engine/11144d227fd1d74a/out/quantum_engine-11144d227fd1d74a)
+
+running 1 test
+test science::canonical::tests::every_rule_version_participates_in_the_spec_digest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/00ccd2293f2e51df/out/analysis_spec-00ccd2293f2e51df)
+
+running 18 tests
+test five_ordered_questions_and_ambiguous_evidence_survive_freezing ... ok
+test malformed_traces_and_ambiguous_channel_keys_are_rejected ... ok
+test authorized_but_missing_observations_do_not_shift_subsequent_requests ... ok
+test grants_are_per_capture_and_also_cover_materialized_traces ... ok
+test batches_must_be_distinct_and_rebound_before_swapping ... ok
+test frozen_input_owns_its_data_and_binds_float_bits ... ok
+test half_open_windows_use_only_the_exact_override_even_without_lo ... ok
+test both_directions_can_coexist_and_permutation_is_significant ... ok
+test missing_is_distinct_from_zero_for_bias_lo_and_shared_reference ... ok
+test duplicate_out_of_scope_and_untyped_overrides_are_rejected ... ok
+test empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot ... ok
+test missing_lo_stability_is_distinct_from_confirmed_true_and_false ... ok
+test invalid_coordinates_ranges_and_effective_index_bounds ... ok
+test missing_power_or_plane_keeps_the_other_conditions_and_all_five_requests ... ok
+test reversed_pair_changes_only_the_requested_direction_and_digests ... ok
+test method_parameter_and_all_rule_versions_fail_closed ... ok
+test rereading_and_changing_work_ids_or_answers_does_not_change_science ... ok
+test changing_one_input_or_revision_affects_only_manifest_identity ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sweep_inputs.rs (target/debug/build/quantum-engine/fc13744362c4521b/out/sweep_inputs-fc13744362c4521b)
+
+running 10 tests
+test mixed_42_points_keep_integer_codes_and_ambiguous_identity ... ok
+test readout_966_points_follow_the_axis_and_complex_response_on_both_sides ... ok
+test invalid_replacement_cannot_invent_an_input_field - should panic ... ok
+test empty_captures_and_short_complex_data_identify_the_failing_trace ... ok
+test readout_missing_metadata_does_not_change_samples_or_other_cases ... ok
+test generator_centers_affect_only_generated_samples ... ok
+test all_four_replacements_are_independent_from_the_original_and_each_other ... ok
+test changing_all_readout_answers_leaves_each_analysis_input_identical ... ok
+test changing_mixed_answers_has_no_effect_but_changing_a_sample_does ... ok
+test inconsistent_iq_axis_or_mask_is_rejected_without_truncation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests quantum_engine
+
+running 2 tests
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 82) - compile fail ... ok
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 76) - compile fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+$ cargo test --locked --test analysis_spec -- --show-output --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/00ccd2293f2e51df/out/analysis_spec-00ccd2293f2e51df)
+
+running 18 tests
+test authorized_but_missing_observations_do_not_shift_subsequent_requests ... ok
+test batches_must_be_distinct_and_rebound_before_swapping ... ok
+test both_directions_can_coexist_and_permutation_is_significant ... ok
+test changing_one_input_or_revision_affects_only_manifest_identity ... ok
+test duplicate_out_of_scope_and_untyped_overrides_are_rejected ... ok
+test empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot ... ok
+test five_ordered_questions_and_ambiguous_evidence_survive_freezing ... ok
+test frozen_input_owns_its_data_and_binds_float_bits ... ok
+test grants_are_per_capture_and_also_cover_materialized_traces ... ok
+test half_open_windows_use_only_the_exact_override_even_without_lo ... ok
+test invalid_coordinates_ranges_and_effective_index_bounds ... ok
+test malformed_traces_and_ambiguous_channel_keys_are_rejected ... ok
+test method_parameter_and_all_rule_versions_fail_closed ... ok
+test missing_is_distinct_from_zero_for_bias_lo_and_shared_reference ... ok
+test missing_lo_stability_is_distinct_from_confirmed_true_and_false ... ok
+test missing_power_or_plane_keeps_the_other_conditions_and_all_five_requests ... ok
+test rereading_and_changing_work_ids_or_answers_does_not_change_science ... ok
+test reversed_pair_changes_only_the_requested_direction_and_digests ... ok
+
+successes:
+
+---- batches_must_be_distinct_and_rebound_before_swapping stdout ----
+rejected /analysis_spec/batch_order BatchOrder
+rejected /analysis_spec/batch_order BatchOrder
+rejected /analysis_spec/difference Difference("A-B")
+
+---- duplicate_out_of_scope_and_untyped_overrides_are_rejected stdout ----
+rejected window_overrides[1] Duplicate { first: 0 }
+rejected window_overrides[1] Duplicate { first: 0 }
+rejected window_overrides[1] OutsideRequest
+rejected window_overrides[1] OutsideRequest
+rejected window_overrides[1] Coordinate(None)
+rejected window_overrides[1] EmptyOrReversed
+
+---- empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot stdout ----
+rejected /analysis_spec/requested_quantities EmptyRequests
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] Unknown("drift")
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 1, actual: 0 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 1, actual: 2 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 2, actual: 1 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] ChannelCount { expected: 2, actual: 3 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] SameChannel
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] EmptyChannel
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] Duplicate { first: 2 }
+rejected /analysis_spec/requested_quantities/4 requested_quantities[4] Duplicate { first: 3 }
+
+---- five_ordered_questions_and_ambiguous_evidence_survive_freezing stdout ----
+AnalysisSpec { batch_order: ["A", "B"], difference: "B-A", requested_quantities: [RfDipChange("R1"), RfDipChange("R2"), RfDipChange("R3"), RfSpacingChange(["R2", "R1"]), RfSpacingChange(["R2", "R3"])], window: Window { coordinate: Index, range: 0..7 }, window_overrides: [], algorithm_version: "grid-min-v1", parameters: {}, numeric_policy_version: "iq-order-v2", quality_version: "single-dip-v1", condition_rule_version: "readout-conditions-v1", evidence_rule_version: "pairwise-v2" }
+
+---- grants_are_per_capture_and_also_cover_materialized_traces stdout ----
+rejected Unauthorized { capture: "B", channel: "R3" }
+rejected Unauthorized { capture: "B", channel: "R3" }
+rejected /analysis_spec/requested_quantities/3/channels Unauthorized { capture: "A", channel: "R9" }
+
+---- invalid_coordinates_ranges_and_effective_index_bounds stdout ----
+rejected /analysis_spec/window window Coordinate(Some("seconds"))
+rejected /analysis_spec/window window NegativeIndex
+rejected /analysis_spec/window window EmptyOrReversed
+rejected /analysis_spec/window window EmptyOrReversed
+rejected IndexOutOfBounds { capture: "B", channel: "R2", end: 8, length: 7 }
+
+---- malformed_traces_and_ambiguous_channel_keys_are_rejected stdout ----
+rejected DuplicateChannel { capture: "A", channel: "R2" }
+rejected Shape(InconsistentSamples { capture: 1, channel: 0 })
+
+---- method_parameter_and_all_rule_versions_fail_closed stdout ----
+rejected /analysis_spec/algorithm_version UnknownMethod("grid-min-v2")
+rejected /analysis_spec/parameters UnknownParameter("smooth")
+rejected /analysis_spec/numeric_policy_version UnknownRule { field: "numeric_policy_version", version: "latest" }
+rejected /analysis_spec/quality_version UnknownRule { field: "quality_version", version: "latest" }
+rejected /analysis_spec/condition_rule_version UnknownRule { field: "condition_rule_version", version: "latest" }
+rejected /analysis_spec/evidence_rule_version UnknownRule { field: "evidence_rule_version", version: "latest" }
+rejected /captures/1/config_revision MissingVersion { field: "config_revision", capture: Some("B") }
+
+---- missing_is_distinct_from_zero_for_bias_lo_and_shared_reference stdout ----
+bias absent=65da5643e66936fd0c878420a4824859170d63d3bdf2d5b2fe982e02647376c1 zero=9f287cf48a043f9d91c3dcdbf979f5e3d42045ff98b6e7c34009f8006b9db45b
+
+---- reversed_pair_changes_only_the_requested_direction_and_digests stdout ----
+R2-R1 spec=e4e002ca45b2c1d802953712573724ff54c20e0860fd66513f73c10da4abe66b manifest=7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db
+R1-R2 spec=79712fd16370d7c487e39a274521a622e9a68827184462cf5d1d583dbe1f3884 manifest=47d9290ed3a70a6db71f5520781c887c5e38e0e6d68af436bfc7450b02d09fb3
+
+
+successes:
+    authorized_but_missing_observations_do_not_shift_subsequent_requests
+    batches_must_be_distinct_and_rebound_before_swapping
+    both_directions_can_coexist_and_permutation_is_significant
+    changing_one_input_or_revision_affects_only_manifest_identity
+    duplicate_out_of_scope_and_untyped_overrides_are_rejected
+    empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot
+    five_ordered_questions_and_ambiguous_evidence_survive_freezing
+    frozen_input_owns_its_data_and_binds_float_bits
+    grants_are_per_capture_and_also_cover_materialized_traces
+    half_open_windows_use_only_the_exact_override_even_without_lo
+    invalid_coordinates_ranges_and_effective_index_bounds
+    malformed_traces_and_ambiguous_channel_keys_are_rejected
+    method_parameter_and_all_rule_versions_fail_closed
+    missing_is_distinct_from_zero_for_bias_lo_and_shared_reference
+    missing_lo_stability_is_distinct_from_confirmed_true_and_false
+    missing_power_or_plane_keeps_the_other_conditions_and_all_five_requests
+    rereading_and_changing_work_ids_or_answers_does_not_change_science
+    reversed_pair_changes_only_the_requested_direction_and_digests
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+$ cargo clippy --all-targets --locked -- -D warnings
+    Checking typenum v1.20.1
+    Checking cfg-if v1.0.5
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking libc v0.2.191
+    Checking serde_core v1.0.230
+    Checking zmij v1.0.23
+    Checking cpufeatures v0.3.2
+    Checking hybrid-array v0.4.16
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.2
+    Checking serde v1.0.230
+    Checking serde_json v1.0.157
+    Checking digest v0.11.3
+    Checking sha2 v0.11.3
+    Checking quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.25s
+
+$ cargo doc --locked --no-deps
+ Documenting quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+   Generated <checkout>/target/doc/quantum_engine/index.html
+
+$ node --test scripts/progress.test.mjs
+✔ 验收计数、前置阶段、阻塞与流水只追加 (635.055042ms)
+✔ 缺证、伪造条件、失败退回、重验与证据被改动 (755.527542ms)
+✔ 设计和样例变更后，已验收与待验收的卡都需复验 (708.488834ms)
+✔ 禁止环、缺失的联审和手改的看板 (190.9675ms)
+✔ 新增的前置条件不改写历史，卡片暂停计入进度 (580.841458ms)
+✔ 依序走完五阶段，混用构建无法放行，重开会撤回下游通过状态 (6000.988ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8905.73475
+
+$ node scripts/progress.mjs check
+管理数据校验通过 · 30 张卡 · 78 项条件 · 10 条流水。产品验收请另查 gate。
+
+$ node scripts/progress.mjs check fbfc9a4
+管理数据校验通过 · 30 张卡 · 78 项条件 · 10 条流水。产品验收请另查 gate。
+clean checkout after verification, all steps exited 0
+Independent Python 3 reconstruction from input
+Python 3.9.6
+byte match: 471 spec bytes, 2088 manifest bytes, 6 channel hashes
+R2-R1 spec=e4e002ca45b2c1d802953712573724ff54c20e0860fd66513f73c10da4abe66b manifest=7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db
+R1-R2 spec=79712fd16370d7c487e39a274521a622e9a68827184462cf5d1d583dbe1f3884 manifest=47d9290ed3a70a6db71f5520781c887c5e38e0e6d68af436bfc7450b02d09fb3
+missing and zero bias: two distinct hashes, both matched
+Rust probes, first-round counterexamples and permutations
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cpufeatures v0.3.2
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<probe>)
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+warning: function `readout_document` is never used
+  --> tests/support/mod.rs:16:8
+   |
+16 | pub fn readout_document() -> Value {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `mixed` is never used
+   --> tests/support/mod.rs:152:8
+    |
+152 | pub fn mixed(doc: &Value, variant: Option<&str>) -> SweepInput {
+    |        ^^^^^
+
+warning: struct `Generator` is never constructed
+   --> tests/support/mod.rs:296:8
+    |
+296 | struct Generator {
+    |        ^^^^^^^^^
+
+warning: struct `GeneratedBatch` is never constructed
+   --> tests/support/mod.rs:307:8
+    |
+307 | struct GeneratedBatch {
+    |        ^^^^^^^^^^^^^^
+
+warning: struct `ReadoutContext` is never constructed
+   --> tests/support/mod.rs:313:8
+    |
+313 | struct ReadoutContext {
+    |        ^^^^^^^^^^^^^^
+
+warning: method `channel` is never used
+   --> tests/support/mod.rs:322:8
+    |
+321 | impl Generator {
+    | -------------- method in this implementation
+322 |     fn channel(&self, id: &str, center: i64) -> Channel {
+    |        ^^^^^^^
+
+warning: function `readout` is never used
+   --> tests/support/mod.rs:346:8
+    |
+346 | pub fn readout(doc: &Value, case_id: &str) -> SweepInput {
+    |        ^^^^^^^
+
+warning: `quantum-engine` (test "partial") generated 7 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.44s
+     Running tests/partial.rs (target/debug/build/quantum-engine/9ca25c2b93e4f343/out/partial-9ca25c2b93e4f343)
+
+running 3 tests
+test missing_plane ... ok
+test missing_power ... ok
+test missing_stability ... ok
+
+successes:
+
+successes:
+    missing_plane
+    missing_power
+    missing_stability
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/probe.rs (target/debug/build/quantum-engine/77f6cc7c0e4fd067/out/probe-77f6cc7c0e4fd067)
+
+running 4 tests
+test all_permutations ... ok
+test each_denied_grant ... ok
+test only_the_effective_window_limits_index_bounds ... ok
+test rule_snapshot ... ok
+
+successes:
+
+---- all_permutations stdout ----
+120 orders preserved, 120 distinct spec hashes and 120 distinct manifest hashes
+
+---- each_denied_grant stdout ----
+6 single-grant removals rejected on the correct capture and channel
+
+---- rule_snapshot stdout ----
+SNAPSHOT [e4, e0, 02, ca, 45, b2, c1, d8, 02, 95, 37, 12, 57, 37, 24, ff, 54, c2, 0e, 08, 60, fd, 66, 51, 3f, 73, c1, 0d, a4, ab, e6, 6b] [5b, d2, d7, c0, 7e, 92, a0, be, 2f, f9, 76, cd, 35, 79, 5e, ad, 61, 28, 3a, cb, 69, 3b, 88, 76, 49, f1, c8, 9e, 3a, 35, c9, 45]
+
+
+successes:
+    all_permutations
+    each_denied_grant
+    only_the_effective_window_limits_index_bounds
+    rule_snapshot
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+Isolated rule registration changes with the same test environment and input
+base e4e002ca45b2c1d802953712573724ff54c20e0860fd66513f73c10da4abe66b 5bd2d7c07e92a0be2ff976cd35795ead61283acb693b887649f1c89e3a35c945
+numeric_policy_version 9e9c348564c962a4bbac4cb2152f8e03ae6021c3159295528627a50e9381b9b4 14a10862eb5333f32c73fc896c86a40a2e0e9b38395472bd979e8ebf247cc039
+quality_version e2c7ffcd72bad6b52a3f7fad7cb50e23c87c5b1da500768f7ce45f9bb653f596 eef1d1f9e3bc1f9eeb70e72e0928126d674c768d7a418db2555d700d50cc95a8
+condition_rule_version 2e41bd78a5666a081d83ee7c943ac2e5d2aa6dacc86f33e8aec8d664aaa1394b 1578a2bea0813e53c64f063ff7b80eea0e985d2fe98d4ca1a403cd79d2ae20cd
+evidence_rule_version 4164d37be8ed7c604c862094bfa9c90cfc6ec09555627cbc02a2f9763d16824c 41c3143836c4d9bcbd5ab1815cda5d7d39caecba911d6c24b25fa98bead5065f
+All independent probes exited 0
+   Compiling quantum-engine v0.1.0 (<probe>)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running tests/self_review.rs (target/debug/build/quantum-engine/425f4ebefe72d683/out/self_review-425f4ebefe72d683)
+
+running 1 test
+test review_inputs_without_any_answers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Independent input comparison on Python 3.9.6
+base: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+reverse_pair: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+bias_missing: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+bias_changed: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+integer_tie: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+full: 966/966 complex samples, axes and metadata match. Max complex absolute error = 1.24127e-16 (limit 1e-14)
+missing_lo_value: 966/966 complex samples, axes and metadata match. Max complex absolute error = 1.24127e-16 (limit 1e-14)
+missing_frequency_mapping: 966/966 complex samples, axes and metadata match. Max complex absolute error = 1.24127e-16 (limit 1e-14)
+5 x 42 integer pairs and 3 x 966 generated samples passed. No expected results used.

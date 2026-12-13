@@ -9,3 +9,4 @@
 {"at":"2026-12-13T12:30:57.932Z","id":"QH-102","op":"reject","by":"Codex","note":"自验退回第 2 项。额外反例分别删除 B 读出功率、参考平面和共享上下文的本振稳定性记录，3 项均在冻结前因缺字段失败。须逐字段表示缺项，保留五项顺序和其余已知事实。见 docs/progress/reviews/QH-102-01。"}
 {"at":"2026-12-13T12:31:58.680Z","id":"QH-102","op":"note","by":"Codex","note":"已将功率、参考平面与本振稳定性改为独立可选字段。清单编码升为 v2，规格仍为 v1。首轮三个反例全部通过，Rust 31/31，下一步干净检出重新提验。"}
 {"at":"2026-12-13T12:32:47.187Z","id":"QH-102","op":"submit","by":"Codex","requires":["QH-101"],"commit":"4c9b3b09cc8cdb92109908b96d3eff180bc867ef","digest":"f05de74f7870a69258bdeda55ba01912ca370535cb33eaa8d7179da21af1bacb"}
+{"at":"2026-12-13T12:35:29.598Z","id":"QH-102","op":"accept","by":"Codex","requires":["QH-101"],"note":"第二轮独立自验通过 2/2。干净检出 Rust 31/31、管理 6/6。独立重建 2088 字节清单，核对全部 120 种顺序、六个撤权点和四次规则换版，首轮缺项反例 3/3。复核见 docs/progress/reviews/QH-102-02。","digest":"f05de74f7870a69258bdeda55ba01912ca370535cb33eaa8d7179da21af1bacb"}
