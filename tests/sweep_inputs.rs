@@ -27,7 +27,7 @@ fn check_dimensions(input: &SweepInput, points: usize) {
         assert_eq!(capture.channels.len(), 3);
         for (channel, name) in capture.channels.iter().zip(["R1", "R2", "R3"]) {
             assert_eq!(channel.id, name);
-            assert_eq!(channel.if_hz.len(), points);
+            assert_eq!(channel.axis.raw_hz().len(), points);
             assert_eq!(channel.valid_mask, vec![true; points]);
         }
     }
@@ -40,7 +40,7 @@ fn mixed_42_points_keep_integer_codes_and_ambiguous_identity() {
     check_dimensions(&input, 7);
     let b = &input.captures[1];
     assert_eq!(b.lo_readback_hz, Some(6_452_000_000));
-    assert_eq!(b.channels[1].if_hz[2], 48_350_000);
+    assert_eq!(b.channels[1].axis.raw_hz()[2], 48_350_000);
     assert_eq!(b.channels[2].device_candidates, ["d3", "d4"]);
     assert_eq!(
         b.channels[1].samples,
@@ -169,10 +169,11 @@ fn readout_966_points_follow_the_axis_and_complex_response_on_both_sides() {
             let Samples::Complex64(values) = &trace.samples else {
                 panic!("expected complex responses")
             };
-            assert_eq!(trace.if_hz[0], start);
+            assert_eq!(trace.axis.raw_hz()[0], start);
             assert!(
                 trace
-                    .if_hz
+                    .axis
+                    .raw_hz()
                     .windows(2)
                     .all(|pair| pair[1] - pair[0] == 50_000)
             );
@@ -194,10 +195,17 @@ fn readout_missing_metadata_does_not_change_samples_or_other_cases() {
     let mut input = readout(&doc, "full");
     assert_eq!(input.captures[1].lo_readback_hz, Some(6_452_000_000));
     assert_eq!(input.shared_lo_confirmed, Some(true));
+    assert_eq!(input.shared_lo_group.as_deref(), Some("feedline-A"));
     assert_eq!(input.sideband.as_deref(), Some("upper"));
     input.captures[1].lo_readback_hz = None;
     assert_eq!(readout(&doc, "missing_lo_value"), input);
     input.shared_lo_confirmed = None;
+    input.shared_lo_group = None;
+    for batch in &mut input.captures {
+        for channel in &mut batch.channels {
+            channel.lo_group = None;
+        }
+    }
     input.sideband = None;
     assert_eq!(readout(&doc, "missing_frequency_mapping"), input);
 }

@@ -1,9 +1,9 @@
-//! SPEC-01 规格 v1、清单 v2。字段按下列固定顺序编码，集合有长度，整数大端，缺失有独立标签。
+//! SPEC-01 规格 v1。原有整批 IF 记录保持清单 v2，分时证据、仿真或 RF 轴使用 v3。
 //! 大数组在原始顺序上流式摘要，不把整份 I/Q 复制到清单。更改格式时须升级域标识。
 
 use super::{Environment, SweepInput};
 use crate::domain::spec::{AnalysisSpec, Coordinate, Quantity, Window};
-use crate::domain::{Capture, Channel, Samples};
+use crate::domain::{Acquisition, Capture, CaptureScope, Channel, FrequencyAxis, Samples};
 use sha2::{Digest, Sha256};
 
 pub(super) fn digest(bytes: &[u8]) -> [u8; 32] {
@@ -69,7 +69,16 @@ impl Encoder {
         self.integer(window.range.end);
     }
 
-    fn capture(&mut self, batch: &Capture) {
+    fn scope(&mut self, scope: &CaptureScope) {
+        self.optional(scope.lab_id.as_deref(), Encoder::text);
+        self.text(&scope.chip_id);
+        self.optional(scope.mount_id.as_deref(), Encoder::text);
+        self.text(&scope.cooldown_id);
+        self.text(&scope.namespace);
+        self.optional(scope.clock_id.as_deref(), Encoder::text);
+    }
+
+    fn capture(&mut self, batch: &Capture, extended: bool) {
         self.text(&batch.id);
         self.optional(batch.source.as_ref(), |e, source| {
             e.text(&source.dataset_id);
@@ -77,7 +86,11 @@ impl Encoder {
             e.text(&source.config_revision);
             e.text(&source.binding_revision);
             e.text(&source.path_revision);
-            e.strings(&source.interval_utc);
+            match &source.acquisition {
+                Acquisition::Missing => e.text("missing"),
+                Acquisition::Recorded(interval) => e.strings(interval),
+                Acquisition::Simulation => e.text("simulation"),
+            }
             e.optional(source.lo_at.as_deref(), Self::text);
             e.optional(source.lo_source_ref.as_deref(), Self::text);
             e.optional(source.conditions_source_ref.as_deref(), Self::text);
@@ -93,7 +106,22 @@ impl Encoder {
             self.text(&channel.id);
             self.optional(channel.port.as_deref(), Self::text);
             self.strings(&channel.device_candidates);
-            self.length(b'n', channel.if_hz.len());
+            if extended {
+                self.optional(channel.lo_group.as_deref(), Self::text);
+                for records in [&channel.device_history, &channel.port_history] {
+                    self.length(b'a', records.len());
+                    for record in records {
+                        self.text(&record.id);
+                        self.strings(&record.interval);
+                    }
+                }
+                self.text(match channel.axis {
+                    FrequencyAxis::UnsignedIf(_) => "unsigned_if",
+                    FrequencyAxis::ConfirmedRf(_) => "confirmed_rf",
+                    FrequencyAxis::UnverifiedRf(_) => "unverified_rf",
+                });
+            }
+            self.length(b'n', channel.axis.raw_hz().len());
             if let Samples::Int16 {
                 scale_i, scale_q, ..
             } = &channel.samples
@@ -112,9 +140,13 @@ impl Encoder {
 // 仅对已经过 point_count 核实的等长内联数组调用。保留原始浮点位型与掩码。
 fn content_digest(channel: &Channel) -> [u8; 32] {
     let mut h = Sha256::new();
-    h.update(b"qh/if-hz-mask-iq/v1");
-    h.update((channel.if_hz.len() as u64).to_be_bytes());
-    for hz in &channel.if_hz {
+    match channel.axis {
+        FrequencyAxis::UnsignedIf(_) => h.update(b"qh/if-hz-mask-iq/v1"),
+        FrequencyAxis::ConfirmedRf(_) => h.update(b"qh/confirmed-rf-hz-mask-iq/v1"),
+        FrequencyAxis::UnverifiedRf(_) => h.update(b"qh/unverified-rf-hz-mask-iq/v1"),
+    }
+    h.update((channel.axis.raw_hz().len() as u64).to_be_bytes());
+    for hz in channel.axis.raw_hz() {
         h.update(hz.to_be_bytes());
     }
     for &valid in &channel.valid_mask {
@@ -170,18 +202,36 @@ pub(super) fn spec(spec: &AnalysisSpec) -> Vec<u8> {
 }
 
 pub(super) fn manifest(spec: &[u8], input: &SweepInput, environment: &Environment) -> Vec<u8> {
-    let mut e = Encoder::new("qh/manifest/v2");
+    let extended = input.captures[0].scope != input.captures[1].scope
+        || input.captures.iter().any(|batch| {
+            batch
+                .source
+                .as_ref()
+                .is_some_and(|s| !matches!(s.acquisition, Acquisition::Recorded(_)))
+                || batch.channels.iter().any(|c| {
+                    !matches!(c.axis, FrequencyAxis::UnsignedIf(_))
+                        || c.lo_group != input.shared_lo_group
+                        || !c.device_history.is_empty()
+                        || !c.port_history.is_empty()
+                })
+        });
+    let mut e = Encoder::new(if extended {
+        "qh/manifest/v3"
+    } else {
+        "qh/manifest/v2"
+    });
     e.length(b'b', spec.len());
     e.0.extend(spec);
     e.text(&environment.implementation_version);
     e.hash(&environment.implementation_sha256);
     e.text(&environment.numeric_environment);
-    e.optional(input.lab_id.as_deref(), Encoder::text);
-    e.text(&input.chip_id);
-    e.optional(input.mount_id.as_deref(), Encoder::text);
-    e.text(&input.cooldown_id);
-    e.text(&input.namespace);
-    e.optional(input.clock_id.as_deref(), Encoder::text);
+    if extended {
+        for batch in &input.captures {
+            e.scope(&batch.scope);
+        }
+    } else {
+        e.scope(&input.captures[0].scope);
+    }
     e.optional(input.condition_scope.as_deref(), Encoder::text);
     e.optional(input.shared_lo_group.as_deref(), Encoder::text);
     e.optional(input.shared_lo_confirmed, Encoder::boolean);
@@ -191,7 +241,7 @@ pub(super) fn manifest(spec: &[u8], input: &SweepInput, environment: &Environmen
     e.text(&input.decoder_version);
     e.length(b'a', input.captures.len());
     for batch in &input.captures {
-        e.capture(batch);
+        e.capture(batch, extended);
     }
     e.0
 }

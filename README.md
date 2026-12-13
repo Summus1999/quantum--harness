@@ -12,7 +12,7 @@
 
 按[五个里程碑](NEXT.md)依次开发。运行 `node scripts/progress.mjs check` 校验管理记录，运行 `node scripts/progress.mjs gate P0.1` 查看第一阶段是否通过验收。
 
-### 复跑 QH-101 与 QH-102
+### 复跑 QH-101 至 QH-103
 
 使用支持 Rust 2024 的稳定工具链和本机链接器。在干净检出的仓库根目录运行以下命令。首次运行需下载 `Cargo.lock` 锁定的依赖，已有缓存可用 `cargo test --locked --offline`。
 
@@ -21,6 +21,7 @@ rustc -V
 cargo -V
 cargo test --locked
 cargo test --locked --test analysis_spec -- --show-output
+cargo test --locked --test capture_references -- --show-output --test-threads=1
 cargo tree --locked --edges normal
 ```
 
@@ -33,7 +34,7 @@ export PATH="$CARGO_HOME/bin:$PATH"
 
 [测试适配器](tests/support/mod.rs)直接读取设计样例。[42 点样例](docs/design/examples/mixed-evidence.json)保留整数 I/Q，四个变体从同一份原始输入独立派生。[966 点样例](docs/design/examples/readout-comparison.json)在测试端生成复响应，支持三种频率参照条件。
 
-[QH-101 测试](tests/sweep_inputs.rs)核对采样维度、变体和答案隔离。[QH-102 测试](tests/analysis_spec.rs)输出规范化清单的十六进制字节、正反向 SHA-256 及拒绝原因。引擎直接依赖 `sha2`，JSON 只在测试端使用。
+[QH-101 测试](tests/sweep_inputs.rs)核对采样维度、变体和答案隔离。[QH-102 测试](tests/analysis_spec.rs)输出规范化清单的十六进制字节、正反向 SHA-256 及拒绝原因。[QH-103 测试](tests/capture_references.rs)输出各批通道的器件、端口、修订和可用参照。引擎用 `sha2` 计算摘要，用 `time` 解析带时区的采集记录，JSON 只在测试端使用。
 
 ### 冻结扫频请求
 
@@ -41,7 +42,15 @@ export PATH="$CARGO_HOME/bin:$PATH"
 
 - [方法登记](src/science/method.rs)限于 `grid-min-v1` 和样例中的四个规则版本。唯一参数集为 `{}`。测试用登记模块的源码摘要标识本次实现，尚未执行谷底算法。
 - `window_for` 按采集与通道返回声明的半开窗。索引按有效覆盖窗检查上界。缺失 LO 时保留 RF 窗和原请求位置，实际选点、特征提取与结论留给后续任务。
-- [规范化编码](src/science/canonical.rs)按版本固定字段顺序。规格为 v1，清单为 v2，功率、参考平面与本振稳定性可分别缺失。长度为大端 u64，文本为 UTF-8，整数为大端 i64，缺失有独立标签。规格摘要覆盖全部有序请求、窗口、方法和规则。清单另含完整规格字节、两批来源与修订、工况、解码、环境及逐路内联数据摘要。通道内容按原轴、掩码和原始 I/Q 依次编码。任务、用途、代次与尝试身份不进入科学摘要。
+- [规范化编码](src/science/canonical.rs)按版本固定字段顺序。规格为 v1，原有整批 IF 清单沿用 v2。两批范围不同、时间缺失、仿真、历史映射、通道本振组差异或 RF 轴使用 v3。长度为大端 u64，文本为 UTF-8，整数为大端 i64，缺失有独立标签。规格摘要覆盖全部有序请求、窗口、方法和规则。清单另含完整规格字节、两批来源与修订、工况、解码、环境及逐路内联数据摘要。通道内容按原轴、掩码和原始 I/Q 依次编码。任务、用途、代次与尝试身份不进入科学摘要。
+
+### 核对采集时刻的证据
+
+先用 `SweepInput::order_imports` 按规格中的采集标识重排完整批次，冻结后调用 [`AnalysisManifest::references`](src/science/references.rs)。为避免把一次装片或时钟沿用到另一批，实验室、芯片、装片、降温周期、命名空间和时钟移入 `Capture.scope`。调用层按每批范围、通道及修订交付历史记录。[绑定解析](src/science/binding.rs)只使用与采集半开区间相交的记录，要求唯一、全程覆盖。冲突或缺项保留原观测。
+
+原 `Channel.if_hz` 改为 `Channel.axis`，用 `raw_hz()` 读取原始刻度。[十进制入口](src/science/frequency.rs)保留原文并拒绝有损取整。已确认 RF 轴直接使用，只有单级上边带的非负 IF 才能加上可信的本振读回。只有缺少数值且两路有同一稳定参照、选窗不依赖该数值时，才允许抵消本振。
+
+966 点样例按[专题 00 的仿真约定](docs/design/00-superconducting-lab.md)使用所列谐振器标识和读出线，整批有效，不虚构仪器时刻。当前接口核对计算前的身份和频率依据，尚不提取谷底、判定质量或形成科学结论。
 
 ## 设计资料
 

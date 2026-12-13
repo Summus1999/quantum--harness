@@ -293,7 +293,7 @@ fn validate_requests(input: &SweepInput, authorized: &[(&str, &str)]) -> Result<
             if requested.contains(&trace.id) {
                 let window = effective_window(spec, &capture.id, &trace.id);
                 let end = window.range.end;
-                let length = trace.if_hz.len();
+                let length = trace.axis.raw_hz().len();
                 if window.coordinate == Coordinate::Index && end as u64 > length as u64 {
                     return Err(AnalysisError::IndexOutOfBounds {
                         capture: capture.id.clone(),
