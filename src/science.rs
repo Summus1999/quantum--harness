@@ -1,24 +1,34 @@
-//! M08 的只读分析输入。这里只检查一维扫频形状，不裁决谷底、证据或发布资格。
+//! M08 的扫频输入与受理边界。不裁决谷底、证据或发布资格。
 
+mod canonical;
+mod manifest;
+mod method;
+
+pub use crate::domain::spec::Quantity;
+pub use manifest::{AnalysisError, AnalysisManifest, Environment};
+pub use method::{GRID_MIN_V1, Method};
+
+use crate::domain::spec::AnalysisSpec;
 use crate::domain::{Capture, Samples};
-use std::ops::Range;
 
+/// 受理前可编辑的输入。两批绑定必须与规格顺序一致。
 #[derive(Debug, Clone, PartialEq)]
 pub struct SweepInput {
+    pub spec: AnalysisSpec,
+    pub lab_id: Option<String>,
     pub chip_id: String,
+    pub mount_id: Option<String>,
     pub cooldown_id: String,
+    pub namespace: String,
+    pub clock_id: Option<String>,
+    pub condition_scope: Option<String>,
+    pub shared_lo_group: Option<String>,
     pub shared_lo_confirmed: Option<bool>,
     pub lo_constant_within_capture: bool,
     pub sideband: Option<String>,
+    pub mixing_stages: Option<u32>,
+    pub decoder_version: String,
     pub captures: [Capture; 2],
-    pub index_window: Range<usize>,
-    pub requested_quantities: Vec<Quantity>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Quantity {
-    RfDipChange(String),
-    RfSpacingChange([String; 2]),
 }
 
 #[derive(Debug, PartialEq, Eq)]
