@@ -1,26 +1,39 @@
 {
-  "example_version": 1,
+  "example_version": 2,
   "synthetic": true,
-  "description": "两批三路各 7 点，B 的通道 R3 存在两个器件候选。input 为比较器输入，expected 仅供独立核对。",
+  "description": "两批三路共 42 点。比较器只读 input。expected 为核对答案。每组 variants 从 input 独立开始，路径及数组按零编号替换字段。变体沿用阅读标签，不共享真实分析身份。expected_delta 只列受影响项或明确保持项。",
   "input": {
     "task_id": "investigation-mixed",
     "target_id": "readout",
     "generation": "2",
     "analysis_id": "analysis-02",
     "compute_attempt_id": "calc-02-a",
-    "algorithm_version": "grid-min-v1",
-    "quality_version": "single-dip-v1",
-    "evidence_rule_version": "pairwise-v1",
-    "batch_order": ["A", "B"],
-    "difference": "B-A",
-    "window": {"coordinate": "index", "start": 0, "end_exclusive": 7},
+    "purpose": "update_current",
+    "analysis_spec": {
+      "batch_order": ["A", "B"],
+      "difference": "B-A",
+      "requested_quantities": [
+        {"quantity":"rf_dip_change","channels":["R1"]},
+        {"quantity":"rf_dip_change","channels":["R2"]},
+        {"quantity":"rf_dip_change","channels":["R3"]},
+        {"quantity":"rf_spacing_change","channels":["R2","R1"]},
+        {"quantity":"rf_spacing_change","channels":["R2","R3"]}
+      ],
+      "window": {"coordinate":"index","start":0,"end_exclusive":7},
+      "algorithm_version": "grid-min-v1",
+      "parameters": {},
+      "numeric_policy_version": "iq-order-v2",
+      "quality_version": "single-dip-v1",
+      "condition_rule_version": "readout-conditions-v1",
+      "evidence_rule_version": "pairwise-v2"
+    },
     "shared_context": {
       "lab_id": "lab-demo",
       "chip_id": "chip-01",
       "mount_id": "mount-01",
       "cooldown_id": "cd-07",
       "namespace": "feedline-A",
-      "condition_id": "matched-readout-settings",
+      "condition_scope": "all_channels",
       "clock_id": "utc-demo",
       "axis": "unsigned_if",
       "unit": "Hz",
@@ -50,6 +63,7 @@
         "binding_revision": "1",
         "path_revision": "1",
         "source_ref": "demo-A",
+        "conditions": {"readout_power_dbm":-40,"reference_plane":"source-output","bias_mv":120,"source_ref":"settings-A"},
         "interval_utc": ["2026-12-01T01:00:00Z", "2026-12-01T01:01:00Z"],
         "lo": {"readback_hz": 6450000000, "at": "2026-12-01T01:00:00Z", "source_ref": "instrument-A"},
         "channels": [
@@ -65,6 +79,7 @@
         "binding_revision": "2",
         "path_revision": "2",
         "source_ref": "demo-B",
+        "conditions": {"readout_power_dbm":-40,"reference_plane":"source-output","bias_mv":120,"source_ref":"settings-B"},
         "interval_utc": ["2026-12-02T01:00:00Z", "2026-12-02T01:01:00Z"],
         "lo": {"readback_hz": 6452000000, "at": "2026-12-02T01:00:00Z", "source_ref": "instrument-B"},
         "channels": [
@@ -90,12 +105,65 @@
       {"evidence_ref":"b3","capture_id":"B","channel_id":"R3","index":2,"if_hz":68000000}
     ],
     "claims": [
-      {"claim_id":"c1","quantity":"rf_dip_change","channels":["R1"],"status":"supported","value_hz":0,"evidence_refs":["a1","b1"]},
-      {"claim_id":"c2","quantity":"rf_dip_change","channels":["R2"],"status":"supported","value_hz":350000,"evidence_refs":["a2","b2"]},
-      {"claim_id":"c3","quantity":"rf_dip_change","channels":["R3"],"status":"unknown","value_hz":null,"reason":"identity_ambiguous","evidence_refs":["a3","b3"]},
-      {"claim_id":"c4","quantity":"rf_spacing_change","channels":["R2","R1"],"status":"supported","value_hz":350000,"evidence_refs":["a2","a1","b2","b1"]},
-      {"claim_id":"c5","quantity":"rf_spacing_change","channels":["R2","R3"],"status":"unknown","value_hz":null,"reason":"identity_ambiguous","evidence_refs":["a2","a3","b2","b3"]}
+      {"claim_id":"c1","quantity":"rf_dip_change","channels":["R1"],"status":"supported","comparability":"matched","cause":"undetermined","value_hz":0,"evidence_refs":["a1","b1"]},
+      {"claim_id":"c2","quantity":"rf_dip_change","channels":["R2"],"status":"supported","comparability":"matched","cause":"undetermined","value_hz":350000,"evidence_refs":["a2","b2"]},
+      {"claim_id":"c3","quantity":"rf_dip_change","channels":["R3"],"status":"unknown","comparability":"unknown","cause":"undetermined","value_hz":null,"reason":"identity_ambiguous","evidence_refs":["a3","b3"]},
+      {"claim_id":"c4","quantity":"rf_spacing_change","channels":["R2","R1"],"status":"supported","comparability":"matched","cause":"undetermined","value_hz":350000,"evidence_refs":["a2","a1","b2","b1"]},
+      {"claim_id":"c5","quantity":"rf_spacing_change","channels":["R2","R3"],"status":"unknown","comparability":"unknown","cause":"undetermined","value_hz":null,"reason":"identity_ambiguous","evidence_refs":["a2","a3","b2","b3"]}
     ],
     "device_calls": 0
-  }
+  },
+  "variants": [
+    {
+      "name": "reverse_pair",
+      "replace": {"/analysis_spec/requested_quantities/3/channels":["R1","R2"]},
+      "expected_delta": {
+        "claim_count":5,
+        "claim_at_index_3":{"quantity":"rf_spacing_change","channels":["R1","R2"],"status":"supported","value_hz":-350000,"comparability":"matched","cause":"undetermined","evidence_refs":["a1","a2","b1","b2"]},
+        "unrequested_pairs":[["R1","R3"],["R2","R1"]]
+      }
+    },
+    {
+      "name":"bias_missing",
+      "replace":{"/captures/1/conditions/bias_mv":null},
+      "expected_delta": {
+        "claim_indices":[0,1,3],
+        "values_hz":[0,350000,350000],
+        "status":"supported",
+        "comparability":"unknown",
+        "condition_reason":"bias_missing",
+        "cause":"undetermined"
+      }
+    },
+    {
+      "name":"bias_changed",
+      "replace":{"/captures/1/conditions/bias_mv":135},
+      "expected_delta": {
+        "claim_indices":[0,1,3],
+        "values_hz":[0,350000,350000],
+        "status":"supported",
+        "comparability":"different",
+        "condition_reason":"bias_changed",
+        "cause":"undetermined"
+      }
+    },
+    {
+      "name":"integer_tie",
+      "replace":{
+        "/captures/1/channels/1/I":[12,10,1,5,9,10,12],
+        "/captures/1/channels/1/Q":[1,1,7,5,1,1,1]
+      },
+      "expected_delta":{
+        "B_R2":{"raw_min_squared":50,"indices":[2,3],"unique_index":null,"quality_reason":"tied_minimum"},
+        "claim_indices":[1,3],
+        "status":"unknown",
+        "values_hz":[null,null],
+        "comparability":"matched",
+        "cause":"undetermined",
+        "R1_value_hz":0,
+        "R2_minus_R3_status":"unknown",
+        "required_paths":["cold","cache_hit","reproduce"]
+      }
+    }
+  ]
 }

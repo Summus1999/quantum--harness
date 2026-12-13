@@ -1,8 +1,27 @@
 {
-  "example_version": 2,
+  "example_version": 3,
   "synthetic": true,
   "task_id": "compare-readout-dips",
   "question": "两个批次中，哪些读出谐振器的扫频谷底在射频坐标上仍有偏移？",
+  "purpose": "update_current",
+  "analysis_spec": {
+    "batch_order": ["A", "B"],
+    "difference": "B-A",
+    "requested_quantities": [
+      {"quantity":"rf_dip_change","channels":["R1"]},
+      {"quantity":"rf_dip_change","channels":["R2"]},
+      {"quantity":"rf_dip_change","channels":["R3"]},
+      {"quantity":"rf_spacing_change","channels":["R2","R1"]},
+      {"quantity":"rf_spacing_change","channels":["R2","R3"]}
+    ],
+    "window": {"coordinate":"index","start":0,"end_exclusive":161},
+    "algorithm_version": "grid-min-v1",
+    "parameters": {},
+    "numeric_policy_version": "iq-order-v2",
+    "quality_version": "single-dip-v1",
+    "condition_rule_version": "readout-conditions-v1",
+    "evidence_rule_version": "pairwise-v2"
+  },
   "context": {
     "chip_id": "chip-demo",
     "cooldown_id": "cd-07",
@@ -11,8 +30,7 @@
     "shared_lo_confirmed": true,
     "sideband": "upper",
     "axis": "unsigned_if_hz",
-    "lo_constant_within_capture": true,
-    "algorithm_version": "grid-min-v1"
+    "lo_constant_within_capture": true
   },
   "generator": {
     "model": "1 - depth / (1 + 2j * (if_hz - center_if_hz) / linewidth_hz)",
@@ -64,6 +82,8 @@
     }
   ],
   "common_expectations": {
+    "comparability": "unknown",
+    "missing_conditions": ["readout_power", "bias"],
     "cause": "undetermined",
     "hardware_writes": 0,
     "calibration_update_authorized": false

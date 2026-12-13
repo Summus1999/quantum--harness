@@ -1,7 +1,7 @@
 {
-  "example_version": 1,
+  "example_version": 2,
   "synthetic": true,
-  "description": "三个独立的模型决策片段，省略无关事件和敏感正文。用量是模拟供应商返回值，序号只标明观察位置。",
+  "description": "五个独立的模型决策片段，省略无关事件和敏感正文。用量取模拟值。控制命令仅列判定所需字段，完整消息格式见专题 02。",
   "cases": [
     {
       "id": "retry_confirmed_failure",
@@ -45,40 +45,45 @@
     {
       "id": "same_value_different_claim",
       "input": {
-        "task_id": "compare-readout-dips",
-        "target_id": "readout",
+        "task_id": "T-A",
+        "target_id": "main",
         "step_id": "step-explain-v1",
         "attempt_id": "model-v1",
         "request_binding": {
           "generation": "17",
-          "report_revision": "V1",
+          "report_revision": "A-V1",
           "analysis_id": "analysis-17",
           "manifest_digest": "demo-digest-17",
           "claims": [
             {
               "claim_id": "relative-r2-r1",
-              "evidence_refs": ["v1-A-R2", "v1-A-R1", "v1-B-R2", "v1-B-R1"],
+              "evidence_refs": ["A1/R2", "A1/R1", "B1/R2", "B1/R1"],
               "quantity": "rf_spacing_change",
               "channels": ["R2", "R1"],
               "status": "supported",
-              "value_hz": 350000
+              "value_hz": 350000,
+              "comparability": "unknown",
+              "cause": "undetermined"
             }
           ]
         },
         "current_at_delivery": {
           "event": "report.published",
-          "seq": "42",
+          "seq": "21",
+          "commit_end_seq": "22",
           "generation": "18",
-          "report_revision": "V2",
+          "report_revision": "A-V2",
           "analysis_id": "analysis-18",
           "manifest_digest": "demo-digest-18",
           "added_claim": {
-            "claim_id": "single-r2",
-            "evidence_refs": ["v2-A-R2", "v2-B-R2"],
+            "claim_id": "c-rf-r2",
+            "evidence_refs": ["A1/R2", "B2/R2"],
             "quantity": "rf_dip_change",
             "channels": ["R2"],
             "status": "supported",
-            "value_hz": 350000
+            "value_hz": 350000,
+            "comparability": "unknown",
+            "cause": "undetermined"
           }
         },
         "late_candidate_ref": "answer-about-v1",
@@ -87,7 +92,7 @@
       },
       "expected": {
         "reason": "report_binding_changed",
-        "current_report_revision": "V2",
+        "current_report_revision": "A-V2",
         "adopt_as_current": false,
         "next_context_additions": [],
         "tool_dispatches": 0,
@@ -114,6 +119,51 @@
         "known_usage": null,
         "can_read_local_report": true,
         "resume_requires_new_command": true
+      }
+    },
+    {
+      "id": "stop_explanation_keep_manual_work",
+      "input": {
+        "task_id": "investigation-04",
+        "ordinary_subscription": "unavailable",
+        "access_epoch": "3",
+        "control_items": [
+          {"kind":"run","run_id":"run-4","run_revision":"1","state":"running"},
+          {"kind":"work","work_id":"manual-4","work_revision":"2","owner_run_id":null,"state":"running"}
+        ],
+        "model_streaming": true,
+        "tool_calls_so_far": 0,
+        "command": {"method":"run.cancel","command_id":"stop-4","run_id":"run-4","expected_run_revision":"1"},
+        "after_stop_commit": "late_tool_proposal"
+      },
+      "expected": {
+        "run_state_at_receipt": "stopping",
+        "run_revision_at_receipt": "2",
+        "manual_work_state": "running",
+        "manual_work_revision": "2",
+        "new_tool_dispatches": 0,
+        "allow_retarget_after_restart": false
+      }
+    },
+    {
+      "id": "access_changed_same_report",
+      "input": {
+        "task_id": "investigation-05",
+        "report_revision": "V2",
+        "attempt_id": "model-5",
+        "request_access_epoch": "8",
+        "current_access_epoch": "9",
+        "source_access_revoked": true,
+        "late_frames": ["text_delta","tool_proposal"],
+        "remote_status": "unknown"
+      },
+      "expected": {
+        "discard_old_draft": true,
+        "accept_old_frames": false,
+        "next_context_additions": [],
+        "tool_dispatches": 0,
+        "automatic_model_requests": 0,
+        "remote_stop_confirmed": false
       }
     }
   ]

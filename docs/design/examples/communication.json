@@ -1,7 +1,7 @@
 {
-  "example_version": 1,
+  "example_version": 2,
   "synthetic": true,
-  "description": "沿 correction-events.json 读取三段协议。T-A 在提交组 17 后查命令，在 21 后查曲线。T-B 单独处理 42。每个 request 和 response 单独占一帧。省略握手和建立订阅的先行步骤。短标识用于说明。",
+  "description": "沿 correction-events.json 读取三段协议。T-A 在提交组 17 后查命令，22 后查曲线。T-B 单独处理 42。其余为独立分支。每条 JSON-RPC 消息单独占一帧，省略握手。短标识仅用于说明。",
   "cases": [
     {
       "id": "lost_receipt",
@@ -9,22 +9,22 @@
       "original_request": {
         "jsonrpc": "2.0", "id": "req-1", "method": "command.submit",
         "params": {
-          "engine_epoch": "8", "history_epoch": "history-demo",
+          "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5",
           "task_id": "T-A", "command_id": "C1", "op": "import_correction",
-          "args": { "capture_id": "B", "file_ref": "selected-7", "source_id": "source-7", "target_id": "main" },
+          "args": { "capture_id": "B", "file_ref": "selected-7", "source_id": "source-7", "target_id": "main", "base_analysis_id": "analysis-17", "base_manifest_digest": "demo-digest-17" },
           "expected": { "config_revision": "B1", "generation": "17" }
         }
       },
       "request": {
         "jsonrpc": "2.0", "id": "req-2", "method": "command.get",
-        "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-A", "command_id": "C1" }
+        "params": { "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5", "task_id": "T-A", "command_id": "C1" }
       },
       "response": {
         "jsonrpc": "2.0", "id": "req-2",
-        "result": {
+        "result": { "access_epoch": "5",
           "receipt": { "command_id": "C1", "accepted_seq": "11", "work_id": "W-import" },
-          "work": { "work_id": "W-import", "state": "derived", "child_work_id": "W-analysis" },
-          "child": { "work_id": "W-analysis", "state": "running", "target_id": "main", "generation": "18" }
+          "work": { "work_id": "W-import", "work_revision": "3", "state": "derived", "child_work_id": "W-analysis" },
+          "child": { "work_id": "W-analysis", "work_revision": "2", "state": "running", "target_id": "main", "generation": "18" }
         }
       },
       "expected": { "new_imports": 0, "new_authorizations": 0, "show": "复算中" }
@@ -36,19 +36,19 @@
         {
           "request": {
             "jsonrpc": "2.0", "id": "req-3", "method": "task.probe",
-            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "probe_id": "7" }
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5", "task_id": "T-B", "subscription_id": "sub-9", "probe_id": "7" }
           },
-          "response": { "jsonrpc": "2.0", "id": "req-3", "result": { "probe_id": "7", "committed_seq": "42" } },
+          "response": { "jsonrpc": "2.0", "id": "req-3", "result": { "access_epoch": "5", "probe_id": "7", "committed_seq": "42" } },
           "expected": { "applied_seq": "41", "show": "同步中" }
         },
         {
           "request": {
             "jsonrpc": "2.0", "id": "req-4", "method": "task.read",
-            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "after_seq": "41" }
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5", "task_id": "T-B", "subscription_id": "sub-9", "after_seq": "41" }
           },
           "response": {
             "jsonrpc": "2.0", "id": "req-4",
-            "result": {
+            "result": { "access_epoch": "5",
               "from_seq": "42", "through_seq": "42",
               "changes": [
                 { "seq": "42", "commit_end_seq": "42", "source_type": "dependency.invalidated", "target_id": "main", "report_revision": "B-V6", "applicability": "needs_review", "reason": "config_changed" }
@@ -60,16 +60,16 @@
         {
           "request": {
             "jsonrpc": "2.0", "id": "req-5", "method": "task.ack",
-            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "applied_seq": "42" }
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5", "task_id": "T-B", "subscription_id": "sub-9", "applied_seq": "42" }
           },
-          "response": { "jsonrpc": "2.0", "id": "req-5", "result": { "applied_seq": "42" } }
+          "response": { "jsonrpc": "2.0", "id": "req-5", "result": { "access_epoch": "5", "applied_seq": "42" } }
         },
         {
           "request": {
             "jsonrpc": "2.0", "id": "req-6", "method": "task.probe",
-            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "probe_id": "8" }
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5", "task_id": "T-B", "subscription_id": "sub-9", "probe_id": "8" }
           },
-          "response": { "jsonrpc": "2.0", "id": "req-6", "result": { "probe_id": "8", "committed_seq": "42" } },
+          "response": { "jsonrpc": "2.0", "id": "req-6", "result": { "access_epoch": "5", "probe_id": "8", "committed_seq": "42" } },
           "expected": { "applied_seq": "42", "show": "已同步", "report_revision": "B-V6", "applicability": "needs_review", "automatic_reanalysis": false }
         }
       ]
@@ -80,14 +80,14 @@
       "request": {
         "jsonrpc": "2.0", "id": "req-7", "method": "curve.read",
         "params": {
-          "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-A", "subscription_id": "sub-10",
+          "engine_epoch": "8", "history_epoch": "history-demo", "access_epoch": "5", "task_id": "T-A", "subscription_id": "sub-10",
           "report_revision": "A-V2", "evidence_ref": "B2/R2", "selection_generation": "12",
           "axis": "rf", "unit": "Hz", "interval": [6500350000, 6500400000], "max_points": 64
         }
       },
       "response": {
         "jsonrpc": "2.0", "id": "req-7",
-        "result": {
+        "result": { "access_epoch": "5",
           "report_revision": "A-V2", "evidence_ref": "B2/R2", "selection_generation": "12",
           "axis": "rf", "unit": "Hz", "interval": [6500350000, 6500400000],
           "quantity": "magnitude_squared", "value_unit": "1",
@@ -95,6 +95,78 @@
         }
       },
       "expected": { "series": "B2/R2", "reject_other_evidence_ref": true, "reject_selection_generation": "11" }
+    },
+    {
+      "id": "cold_start_and_attachment",
+      "given": "无 task_id。首次建调查的应答丢失。权限已包含该采集的 R2 只读关联和创建调查，范围保持不变。",
+      "exchange": [
+        {
+          "request": {"jsonrpc":"2.0","id":"req-8","method":"task.create","params":{"engine_epoch":"8","history_epoch":"history-demo","access_epoch":"5","command_id":"C-new","title":"读出复盘"}},
+          "response_lost": true
+        },
+        {
+          "request": {"jsonrpc":"2.0","id":"req-9","method":"command.get","params":{"engine_epoch":"8","history_epoch":"history-demo","access_epoch":"5","scope":"task_creation","command_id":"C-new"}},
+          "response": {"jsonrpc":"2.0","id":"req-9","result":{"access_epoch":"5","receipt":{"command_id":"C-new","task_id":"T-C","task_revision":"1","target_id":"main","generation":"0","accepted_seq":"1"}}}
+        },
+        {
+          "request": {"jsonrpc":"2.0","id":"req-10","method":"capture.list","params":{"engine_epoch":"8","history_epoch":"history-demo","access_epoch":"5","task_id":"T-C","limit":10}},
+          "response": {"jsonrpc":"2.0","id":"req-10","result":{"access_epoch":"5","items":[{"capture_id":"B","config_revision":"B2","channel_ids":["R2"],"rights":["read"],"grant_revision":"4"}],"next":null}}
+        },
+        {
+          "given": "T-C 已订阅并应用首次快照。",
+          "request": {"jsonrpc":"2.0","id":"req-11","method":"capture.attach","params":{"engine_epoch":"8","history_epoch":"history-demo","access_epoch":"5","task_id":"T-C","command_id":"C-attach","capture_id":"B","config_revision":"B2","channel_ids":["R2"],"rights":["read"],"expected_task_revision":"1","expected_grant_revision":"4"}},
+          "response": {"jsonrpc":"2.0","id":"req-11","result":{"access_epoch":"5","attachment_ref":"T-C/B","channel_ids":["R2"],"rights":["read"],"task_revision":"2","accepted_seq":"2"}}
+        }
+      ],
+      "expected": {"tasks_created":1,"physical_captures_created":0,"can_correct":false,"can_delegate":false}
+    },
+    {
+      "id": "empty_window_control",
+      "given": "受限引擎和存储可信。窗口无任何历史标识且普通快照超限。下列对象由主体权限过滤。Agent 解释运行尚无工具调用，另有手动复算及待核查的报告另存。",
+      "exchange": [
+        {
+          "request": {"jsonrpc":"2.0","id":"req-12","method":"control.list","params":{"engine_epoch":"9","history_epoch":"history-demo","access_epoch":"5","limit":2}},
+          "response": {"jsonrpc":"2.0","id":"req-12","result":{"access_epoch":"5","complete":false,"items":[
+            {"kind":"recovery","task_id":"T-D","recovery_case_id":"rec-7","case_revision":"2","state":"open","restriction":"export_target","actions":["recovery.get"]},
+            {"kind":"run","task_id":"T-A","run_id":"run-7","run_revision":"1","state":"running","actions":["run.cancel"]}
+          ],"next":"cursor-2"}}
+        },
+        {
+          "request": {"jsonrpc":"2.0","id":"req-13","method":"control.list","params":{"engine_epoch":"9","history_epoch":"history-demo","access_epoch":"5","limit":2,"cursor":"cursor-2"}},
+          "response": {"jsonrpc":"2.0","id":"req-13","result":{"access_epoch":"5","complete":true,"items":[
+            {"kind":"work","task_id":"T-A","work_id":"W-analysis","work_revision":"2","state":"running","owner_run_id":null,"actions":["work.cancel"]}
+          ],"next":null}}
+        },
+        {
+          "request": {"jsonrpc":"2.0","id":"req-14","method":"run.cancel","params":{"engine_epoch":"9","history_epoch":"history-demo","access_epoch":"5","task_id":"T-A","command_id":"stop-run-7","run_id":"run-7","expected_run_revision":"1"}},
+          "response": {"jsonrpc":"2.0","id":"req-14","result":{"access_epoch":"5","run_id":"run-7","run_revision":"2","state":"stopping"}}
+        },
+        {
+          "request": {"jsonrpc":"2.0","id":"req-15","method":"recovery.get","params":{"engine_epoch":"9","history_epoch":"history-demo","access_epoch":"5","task_id":"T-D","recovery_case_id":"rec-7"}},
+          "response": {"jsonrpc":"2.0","id":"req-15","result":{"access_epoch":"5","recovery_case_id":"rec-7","case_revision":"3","stopped_confirmed":true,"effect":"unknown","evidence_refs":["stop-1","baseline-4"],"actions":["accept_current_baseline"]}}
+        },
+        {
+          "given": "用户完成独立核查，执行已停止且无其他冲突。只接受现状，不重做另存。",
+          "request": {"jsonrpc":"2.0","id":"req-16","method":"recovery.decide","params":{"engine_epoch":"9","history_epoch":"history-demo","access_epoch":"5","task_id":"T-D","command_id":"close-7","recovery_case_id":"rec-7","expected_case_revision":"3","evidence_refs":["stop-1","baseline-4"],"decision":"accept_current_baseline","reason":"已核实当前对象，保留原操作结果未知"}},
+          "response": {"jsonrpc":"2.0","id":"req-16","result":{"access_epoch":"5","recovery_case_id":"rec-7","case_revision":"4","state":"closed","effect":"unknown"}}
+        }
+      ],
+      "expected": {"manual_work_state":"running","external_retries":0,"cancelled_other_runs":0,"old_case_revision_may_commit":false}
+    },
+    {
+      "id": "cancel_child_after_reload",
+      "given": "从 lost_receipt 的 command.get 取得子工作修订。此分支在 17 后取消先于发布提交，不能与 22 的发布成功路径同时发生。",
+      "request": {"jsonrpc":"2.0","id":"req-17","method":"work.cancel","params":{"engine_epoch":"8","history_epoch":"history-demo","access_epoch":"5","task_id":"T-A","command_id":"cancel-child-18","work_id":"W-analysis","expected_work_revision":"2"}},
+      "response": {"jsonrpc":"2.0","id":"req-17","result":{"access_epoch":"5","work_id":"W-analysis","work_revision":"3","state":"cancelled"}},
+      "expected": {"parent_state":"derived","config_revision":"B2","new_publications":0,"stop_evidence_required_before_release":true}
+    },
+    {
+      "id": "revoke_in_flight",
+      "given": "req-7 的曲线页和同一主体另一个窗口的快照尾片已在传输中。权限收窄通知丢失，水位不变。",
+      "request": {"jsonrpc":"2.0","id":"req-18","method":"task.probe","params":{"engine_epoch":"8","history_epoch":"history-demo","access_epoch":"5","task_id":"T-A","subscription_id":"sub-10","probe_id":"9"}},
+      "response": {"jsonrpc":"2.0","id":"req-18","error":{"code":-32003,"message":"可见范围已变化","data":{"reason":"ACCESS_CHANGED","access_epoch":"6"}}},
+      "late_response": {"jsonrpc":"2.0","id":"req-7","result":{"access_epoch":"5","report_revision":"A-V2","evidence_ref":"B2/R2","selection_generation":"12","axis":"rf","unit":"Hz","interval":[6500350000,6500400000],"quantity":"magnitude_squared","value_unit":"1","points":[{"x":6500350000,"y":0.09,"raw_range":[47,48]}],"next":null}},
+      "expected": {"apply_late_response":false,"apply_old_snapshot":false,"keep_old_draft":false,"reuse_subscription":false,"reuse_cursor":false,"refresh_access_before_resubscribe":true}
     }
   ]
 }

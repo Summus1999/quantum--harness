@@ -5,7 +5,7 @@
   <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152f47">
     <rect x="28" y="22" width="1064" height="70" rx="14" fill="#152f47"/>
     <text x="54" y="67" font-size="28" font-weight="600" fill="#fff">一份本振记录，影响两项调查</text>
-    <text x="1065" y="65" text-anchor="end" font-size="18" fill="#d6e9f8">QUANTUM HARNESS　/　v0.4</text>
+    <text x="1065" y="65" text-anchor="end" font-size="18" fill="#d6e9f8">QUANTUM HARNESS　/　v0.5</text>
     <text x="34" y="131" font-size="19" fill="#38566f">两项调查都引用 B1。甲补入 B 批的 LO 读回值 6452 MHz，并申请复算。乙没有发出新命令。</text>
     <rect x="344" y="157" width="432" height="397" rx="17" fill="#f1f5fa" stroke="#8ba8c4" stroke-dasharray="6 5" stroke-width="1.5"/>
     <g font-size="19" font-weight="600" text-anchor="middle">
@@ -40,7 +40,7 @@
       <text x="387" y="331">受理第 18 代，结束导入工作</text>
       <text x="387" y="467">追加本任务的依据失效事件</text>
       <text x="387" y="500">保留原文，不派生新分析</text>
-      <text x="836" y="298">序号 21　·　第 18 代</text>
+      <text x="836" y="298">序号 22　·　第 18 代</text>
       <text x="836" y="331">经独立计算和发布核对</text>
       <text x="836" y="467">序号 42　·　仍为第 6 代</text>
       <text x="836" y="500">通知丢失也可按水位补读</text>

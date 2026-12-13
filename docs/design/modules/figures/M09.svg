@@ -2,7 +2,7 @@
 <rect width="960" height="419" fill="#fff"/>
 <g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
 <rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
-<text x="42" y="54" text-anchor="start" fill="#fff" font-weight="600" font-size="23">M09　分析受理与报告发布分开提交</text>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-weight="600" font-size="23">M09　更新当前报告的两次提交</text>
 <rect x="20" y="105" width="274" height="187" rx="15" fill="#eef4fd"/>
 <rect x="343" y="105" width="274" height="187" rx="15" fill="#f0f4f8"/>
 <rect x="666" y="105" width="274" height="187" rx="15" fill="#e3f5ef"/>
@@ -19,5 +19,5 @@
 <g font-size="18" font-weight="600">
 <text x="157" y="366" fill="#235492">回执丢失可查原命令</text><text x="480" y="366" fill="#875409">无引用文件延迟回收</text><text x="803" y="366" fill="#006e60">提交后通知 M10</text>
 </g>
-<text x="480" y="399" fill="#526d89" font-size="17">崩溃恢复先核对已提交记录与文件，不能从历史事件直接重启外部操作。</text>
+<text x="480" y="399" fill="#526d89" font-size="17">历史复现和方法对照只写独立结果，不占用报告代次，也不进入发布事务。</text>
 </g></svg>

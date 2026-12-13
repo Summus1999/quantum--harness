@@ -2,11 +2,17 @@
 
 [架构总纲](architecture.md) · [模块职责](system-modules.md) · [超导量子实验室场景](design/00-superconducting-lab.md)
 
-设计稿 v0.4 · 首版只读复盘历史实验。可进入[16 篇模块详细设计](design/modules/README.md)和[跨模块联审](design/v0.4-review.md)。
+设计稿 v0.5 · [16 篇模块详细设计](design/modules/README.md) · [工程依赖图](design/engineering-boundaries.md) · [跨模块联审](design/v0.5-review.md)
+
+## 本轮联审 · 分析用途
+
+选择原始条件独立复现，或更换窗口进行对照，都不改变当前报告。[对照样例](design/examples/analysis-purpose.json)同时覆盖取消后的基线选择。
+
+[![一份输入与三条分析路径](diagrams/analysis-purpose.svg)](diagrams/analysis-purpose.svg)
 
 ## 本轮联审 · 共享更正
 
-同一配置更正影响两项调查，只有发起复算的一方得到新代次。对照[双任务事件](design/examples/correction-events.json)与[协议样例](design/examples/communication.json)阅读。
+同一配置更正影响两项调查，只有申请更新的一方得到新代次。下图展示乙没有在途工作的情况。另见[双任务事件中的在途分支](design/examples/correction-events.json)和[通信样例](design/examples/communication.json)。
 
 [![一份本振记录，影响两项调查](diagrams/revision-impact.svg)](diagrams/revision-impact.svg)
 

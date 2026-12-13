@@ -1,22 +1,22 @@
-# Quantum Harness · v0.4 设计联审
+# Quantum Harness · v0.5 设计联审
 
-2026-12-13 · [架构总纲](docs/architecture.md) · [16 个模块](docs/design/modules/README.md) · [八个技术专题](docs/design/README.md) · [联审矩阵](docs/design/v0.4-review.md)
+2026-12-13 · [总纲](docs/architecture.md) · [规则归属](docs/design/engineering-boundaries.md) · [七项联审](docs/design/v0.5-review.md) · [阶段范围](docs/design/08-deployment-and-release.md)
 
-当前为设计评审稿。下一步按以下顺序让科学计算、引擎、存储和桌面开发人员对照同一输入确认预期。勾选项尚未验收。没有接入真实仪器，未执行应用或性能测试。
+当前为架构评审稿，尚无运行或平台验收结果。下方是下一轮要核对的决定。优先从 P0.1 开始，未勾选表示仍需验证。
 
-## 第一轮 · 两份调查共用一份更正
+## P0.1 · 同一输入只能有一种判定
 
-- [ ] 从[双任务图](docs/diagrams/revision-impact.svg)和[补录记录](docs/design/examples/correction-events.json)确认导入取消、派生和发布的提交顺序。甲 13–16 作为整组显示，乙仅追加本地失效记录 42。
-- [ ] 按[通信样例](docs/design/examples/communication.json)核对丢回执、丢尾通知和同名通道取片。旧授权不能重读源文件，控制快照不能半份生效。
-- [ ] 按[混合证据](docs/design/examples/mixed-evidence.json)独立核对 42 个样本。R3 身份歧义不应抹去 R2 的证据。两个 +350 kHz 必须能分别追到来源。
-- [ ] 按[模型样例](docs/design/examples/agent-runtime.json)核对旧解释、重复尝试和远端状态不明。确认只有有效候选可以进入下一步。
+- [ ] 按[有序请求](docs/design/examples/mixed-evidence.json)核对五条输出及 R1−R2 反向量。共同缩放下原始平方和均为 50 时，保留两个候选点，不能给出唯一谷底。
+- [ ] 确认偏置缺失、偏置不同、并列谷底三种变体中，数值、工况和归因分别显示。核对 [M08.4 数值边界](docs/design/modules/M08.4.md)与 [M08.7 证据判据](docs/design/modules/M08.7.md)。
 
-## 第二轮 · 执行和恢复
+## P0.2–P0.3 · 持久事实与桌面
 
-- [ ] 对照[启动前](docs/design/examples/sandbox.json)与[放行后](docs/design/examples/export-recovery.json)的分支，核对取消先到、正常放行和结果未知。核查入口不依赖原工具名额。
-- [ ] 按[存储与恢复](docs/design/03-storage-and-recovery.md)核对回收和复用同时发生、历史回滚、磁盘不足、迁移中断。按[桌面与观测](docs/design/07-observability-and-desktop.md)明确每种故障的用户提示和诊断依据。
-- [ ] 回看 [v0.3 的四个原始反例](docs/design/v0.3-review.md)，确认没有退回旧的发布、复算、解锁和同步行为。
+- [ ] [选择基线](docs/design/examples/analysis-purpose.json)后分别更新、复现、对照。确认第 18 代被取消后继承第 17 代的条件，不自动复活旧窗口。
+- [ ] 对照[更正记录](docs/design/examples/correction-events.json)，甲 18–22 整组提交。乙空闲时停在 42，乙有在途更新时须直接应用到 44。重启后不能继续等待一个已被取代的旧结果。
+- [ ] 从[空窗口](docs/design/examples/communication.json)开始，创建、查回、只读关联历史采集。再推演普通快照超限、撤权通知丢失、曲线迟到。不能依赖已知核查单号才能发现未决操作。
 
-## 进入 P1 前需选定
+## P0.4–P0.5 · 运行与恢复
 
-首个实际平台与打包方式、一种脱敏导出格式及独立人工对照、模型供应商和批准的出站字段、硬件负载档及资源预算。按[专题 08](docs/design/08-deployment-and-release.md)保留平台验证依据。P2 的校准和记忆设计不扩大 P0 权限，设备控制留待 P3。
+- [ ] [停止一次解释](docs/design/examples/agent-runtime.json)不影响手动分析。核对运行和工作各自的修订，过期停止请求不能作用于其他对象。
+- [ ] [放行后退出](docs/design/examples/export-recovery.json)不重复写入。仍有其他可能写者时，不接受现状为稳定新基线。
+- [ ] 对照[工程依赖](docs/design/engineering-boundaries.md)及 [08 阶段验收](docs/design/08-deployment-and-release.md)记录实测结果。外部脚本、真实模型和设备控制不进入 P0。

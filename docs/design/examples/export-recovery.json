@@ -1,10 +1,11 @@
 {
-  "example_version": 1,
+  "example_version": 2,
   "synthetic": true,
-  "description": "同一另存请求的独立分支，各行按业务事实顺序列出。示例不包含真实路径或任何可消费的权限凭据。",
+  "description": "一次手动另存的独立分支。只列影响判定的字段与工具事件。started 为 null 表示无法确认是否启动。核查清单、最新证据和结案提交分别记录，均不提供执行凭据。",
   "plan": {
     "task_id": "T-A", "target_id": "main", "generation": "18", "report_revision": "A-V2",
     "selection": "current", "call_id": "export-02", "plan_id": "plan-02", "route": "brokered_file",
+    "access_epoch":"3","owner_run_id":null,"review_revision":"2",
     "target_ref": "selected-file-07", "expected_target": "absent", "approval_id": "approval-02"
   },
   "shared_prefix": ["approval.requested","approval.decided"],
@@ -12,6 +13,7 @@
     {
       "cause": "cancel_before_launch",
       "suffix": ["tool.intent_recorded"],
+      "cancel_committed_before_launch": true,
       "launch_id": null,
       "expected": {"started":false,"effect":"none","approval_reusable":false,"can_retry_automatically":false}
     },
@@ -25,8 +27,34 @@
       "cause": "crash_after_authorization",
       "suffix": ["tool.intent_recorded","tool.start_authorized"],
       "launch_id": "launch-02",
-      "expected": {"started":"unknown","effect":"unknown","resource_restricted":true,"can_retry_automatically":false},
-      "resolution": {"stopped_confirmed":true,"effect":"unknown","decision":"accept_current_baseline","additional_conflicts":1,"resource_restricted":true}
+      "expected": {"started":null,"effect":"unknown","resource_restricted":true,"can_retry_automatically":false},
+      "discovery": {
+        "ordinary_snapshot_available":false,
+        "cached_case_ids":[],
+        "method":"control.list",
+        "items":[{"kind":"recovery","task_id":"T-A","state":"open","recovery_case_id":"case-02","case_revision":"1"}],
+        "next":null,"complete":true
+      },
+      "resolution_steps": [
+        {
+          "read":"recovery.get","case_revision":"2","stopped_confirmed":true,
+          "other_possible_writers":1,"decision":"accept_current_baseline",
+          "expected":{"accepted":false,"baseline_created":false,"resource_restricted":true}
+        },
+        {
+          "read":"recovery.get","case_revision":"3","stopped_confirmed":true,
+          "other_possible_writers":0,"additional_conflicts":0,"current_object_verified":true,
+          "submit":{"method":"recovery.decide","command_id":"resolve-02","recovery_case_id":"case-02","expected_case_revision":"3","decision":"accept_current_baseline","evidence_refs":["evidence-02"],"reason":"原写入归属无法确认，已核实当前对象"},
+          "expected":{"accepted":true,"baseline_created":true,"original_effect":"unknown","resource_restricted":false,"new_external_writes":0}
+        }
+      ]
+    },
+    {
+      "cause":"access_changed_before_launch",
+      "suffix":["tool.intent_recorded"],
+      "current_access_epoch":"4",
+      "launch_id":null,
+      "expected":{"started":false,"approval_reusable":false,"external_writes":0}
     },
     {
       "cause": "restore_backup_after_approval",

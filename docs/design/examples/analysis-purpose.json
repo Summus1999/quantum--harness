@@ -1,0 +1,59 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "description": "各场景单独从给定起点开始。沿用 correction-events.json 的 base 科学规格和短摘要。请求只展示业务载荷，通信身份和当前权限由专题 02 核实。",
+  "task_id": "T-A",
+  "baseline": {
+    "base_analysis_id":"analysis-17","base_manifest_digest":"demo-digest-17",
+    "report_revision":"A-V1","config_revision":"B1","lo_readback_hz":null,
+    "window":{"coordinate":"index","start":0,"end_exclusive":161},
+    "relative_change_hz":350000,"rf_change_hz":null
+  },
+  "after_cancelled_window": {
+    "given":"本分支从第 17 代分开。第 18 代提出 RF 窗但已取消，未提交任何配置修订。",
+    "generation":"18","last_published":"A-V1","cancelled_window":{"coordinate":"rf_hz","start":6499000000,"end_exclusive":6501000000},
+    "request":{
+      "op":"import_correction","command_id":"C-after-cancel",
+      "args":{"capture_id":"B","file_ref":"selected-7","source_id":"source-7","target_id":"main","base_analysis_id":"analysis-17","base_manifest_digest":"demo-digest-17"},
+      "expected":{"generation":"18","config_revision":"B1"}
+    },
+    "expected_after_derivation":{"generation":"19","inherited_window":{"coordinate":"index","start":0,"end_exclusive":161},"new_config_revision":"B2","lo_readback_hz":6452000000},
+    "alternatives":[
+      {"change":"base_analysis_id omitted","accepted":false,"new_generations":0},
+      {"change":"expected.generation is 17","accepted":false,"new_generations":0},
+      {"change":"base_manifest_digest mismatches","accepted":false,"new_generations":0}
+    ]
+  },
+  "after_current_publication": {
+    "given":"本分支从主例序号 22 开始。第 18 代 A-V2 已发布，B2 有本振读回。原始 B1、旧方法和权限均仍可用。",
+    "before":{"target_id":"main","generation":"18","report_revision":"A-V2","config_revision":"B2","applicability":"applicable"},
+    "cases":[
+      {
+        "request":{"command_id":"C-reproduce","op":"analyze","args":{"purpose":"reproduce","base_analysis_id":"analysis-17","base_manifest_digest":"demo-digest-17"},"expected":{}},
+        "result":{"analysis_id":"reproduction-1","result_ref":"result-reproduction-1","state":"completed","manifest_digest":"demo-digest-17","config_revision":"B1","claims":[
+          {"quantity":"rf_dip_change","channels":["R2"],"status":"unknown","value_hz":null,"reason":"rf_reference_missing","comparability":"unknown","cause":"undetermined"},
+          {"quantity":"rf_spacing_change","channels":["R2","R1"],"status":"supported","value_hz":350000,"comparability":"unknown","cause":"undetermined"}
+        ],"reuse_previous_feature_result":false}
+      },
+      {
+        "request":{"command_id":"C-compare","op":"analyze","args":{
+          "purpose":"compare","base_analysis_id":"analysis-17","base_manifest_digest":"demo-digest-17",
+          "analysis_spec":{
+            "batch_order":["A","B"],"difference":"B-A",
+            "requested_quantities":[{"quantity":"rf_dip_change","channels":["R2"]},{"quantity":"rf_spacing_change","channels":["R2","R1"]}],
+            "window":{"coordinate":"index","start":0,"end_exclusive":161},
+            "window_overrides":[{"capture_id":"B","channel_id":"R2","window":{"coordinate":"rf_hz","start":6499000000,"end_exclusive":6501000000}}],
+            "algorithm_version":"grid-min-v1","parameters":{},"numeric_policy_version":"iq-order-v2","quality_version":"single-dip-v1","condition_rule_version":"readout-conditions-v1","evidence_rule_version":"pairwise-v2"
+          }
+        },"expected":{}},
+        "result":{"analysis_id":"comparison-1","result_ref":"result-comparison-1","state":"completed","config_revision":"B1","changed":["window_overrides"],"claims":[
+          {"quantity":"rf_dip_change","channels":["R2"],"status":"unknown","value_hz":null,"reason":"window_unresolved","comparability":"unknown","cause":"undetermined"},
+          {"quantity":"rf_spacing_change","channels":["R2","R1"],"status":"unknown","value_hz":null,"reason":"window_unresolved","comparability":"unknown","cause":"undetermined"}
+        ]}
+      }
+    ],
+    "expected_after_each":{"generation":"18","report_revision":"A-V2","applicability":"applicable","new_report_publications":0,"approval_changes":0,"review_changes":0},
+    "rejection_cases":["unavailable original method","revoked source access","corrupted baseline evidence"],
+    "on_rejection":{"use_current_inputs_as_fallback":false,"publish":false}
+  }
+}
