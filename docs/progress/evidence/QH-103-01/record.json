@@ -1,0 +1,33 @@
+{
+  "task": "QH-103",
+  "attempt": 1,
+  "basis": "c46266cb73ae189291c8014ce08b029ac4755bff1e32673ab9c226d1c70117d3",
+  "commit": "cc0c167320f303045ca0ee961c34ebbe8556a98a",
+  "build": "quantum-engine 0.1.0 · aarch64-apple-darwin · Cargo test profile · time 0.3.55、sha2 0.11.3。Cargo.lock SHA-256 fc13b390b2189d161f415a12d212b06fd91784bf278893c2b2bec4e3fab66994。",
+  "environment": "macOS 27.2.1 (26B7131) arm64，rustc 和 cargo 1.100.1，rustfmt 1.11.0，Clippy 0.1.100，Node.js 24.22.3。项目内工具链，依赖按 Cargo.lock 离线锁定。",
+  "inputs": "mixed-evidence.json 文件 SHA-256 2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7，readout-comparison.json 文件 SHA-256 36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055。科学清单 SHA-256 分别为 mixed 7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db，reverse-import 7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db，B/R1-rf-window 8cf3fafbf2dd2bfbef850cd474f02134cb26a9eea68d7ea6a874fd26bda24cea，mixed-no-lo c97bfc37bf4a5e67f0b14e13515a22be7083bd5f5f118c5671996aba1c37f2fe，full f5bc74f69fb03d9e9aa5bc132046d3d48d007201e0d8c0dba64836c88e4fadb7，missing_lo_value a3e8d156e235f241e8086e16627f215d9e95182a4fb89d2916a505f68f3ae022，missing_frequency_mapping eab76b77cc1d24dd205bba82139b0ccbbbd10da27bb4672d0d762fd009569498。",
+  "load": "两批三通道，分别为每路 7 个整数 I/Q 点和 161 个合成复数点。按五个请求核对绑定与换算，附逆序导入、端口冲突、跨时区、缺项、直接 RF 和 RF 覆盖窗变体。默认并发测试，取证单线程。",
+  "cache": "独立 git clone --local --no-hardlinks --no-checkout，检出时无 target、.tools 或工作区变更，CARGO_NET_OFFLINE=true。首次编译从零开始，取证重用编译产物。未接入科学缓存。",
+  "steps": "按 README 配置 Rust 工具链，在独立克隆 git checkout --detach 被测提交。记录版本和输入 SHA-256。依次运行 cargo fmt --all -- --check、cargo tree --locked --edges normal、cargo test --locked、cargo test --locked --test capture_references -- --show-output --test-threads=1、cargo clippy --all-targets --locked -- -D warnings、RUSTDOCFLAGS=\"-D warnings\" cargo doc --locked --no-deps、node --test scripts/progress.test.mjs、node scripts/progress.mjs check、node scripts/progress.mjs check 11c9a39。前后 git status --porcelain --untracked-files=all 为空。",
+  "deviations": "无验收偏差。Rust 48 项通过，含 QH-103 新增 17 项。管理测试 6/6。966 点样例按专题 00 仿真整批有效，使用声明的谐振器和读出线，不虚构采集时刻。仅验证计算前依据，不生成谷底或结论。",
+  "checks": [
+    {
+      "expected": "逆序导入不改变绑定。B 的 R3 同时指向 d3、d4 时保留两候选及通道观测，不合并器件，R1、R2 仍可比。",
+      "actual": "reverse_import 与 time_zone_boundaries 核实逆序导入和打乱历史记录后绑定相同。B/R3 仍为 d3、d4，端口 p3，保留 7 点和链路修订 2。五项依次可比、可比、不可比、可比、不可比。原例和逆序清单摘要一致。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "B 的 R2 在上边带按 6452 + 48.35 得到 6500.35 MHz。直接 RF 轴不重复换算，无法精确表示为整数 Hz 时拒绝有损取整。",
+      "actual": "both_fixtures 对原始索引 2 和 47 查询得到 6452000000 + 48350000 = 6500350000 Hz。direct_rf 验证独立 RF 轴原值保留。decimal_to_hz 核对 i64 边界，6500.3500001 MHz 被拒为 SubHertz，另有溢出、格式、单位错误。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "固定 IF 窗，依次删掉 B 的 LO 读回及共用关系和边带。可用依据从单路与路间量降至仅路间量、最后仅 IF 观测。",
+      "actual": "three_reference_cases 在中频原轴固定 [0,161) 时依次保留 5、2、0 项比较依据，三种输入均保留 966 点。缺 B 读回时两对均可用 SharedLo。rf_override 验证仅 B/R1 使用 RF 窗时 R2−R1 为 WindowUnresolved，R2−R3 仍可用。各批映射和缺项见 case 表。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    }
+  ]
+}

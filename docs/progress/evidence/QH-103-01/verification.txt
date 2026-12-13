@@ -1,0 +1,380 @@
+independent clone, clean Git checkout, no target or .tools, CARGO_NET_OFFLINE=true
+
+$ git rev-parse HEAD
+cc0c167320f303045ca0ee961c34ebbe8556a98a
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B7131
+
+$ uname -m
+arm64
+
+$ node -v
+v24.22.3
+
+$ rustc -Vv
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+
+$ cargo -V
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+$ cargo fmt --version
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+
+$ cargo clippy --version
+clippy 0.1.100 (20ddd01716 2026-11-25)
+
+$ shasum -a 256 Cargo.lock src/science/method.rs docs/design/examples/mixed-evidence.json docs/design/examples/readout-comparison.json
+fc13b390b2189d161f415a12d212b06fd91784bf278893c2b2bec4e3fab66994  Cargo.lock
+d466bfa5ccf2dde0613380bcff3b34dd41f9bfd4ed620b2c3de73af2b607c49d  src/science/method.rs
+2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7  docs/design/examples/mixed-evidence.json
+36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055  docs/design/examples/readout-comparison.json
+
+$ cargo fmt --all -- --check
+
+$ cargo tree --locked --edges normal
+quantum-engine v0.1.0 (<checkout>)
+├── sha2 v0.11.3
+│   ├── cfg-if v1.0.5
+│   ├── cpufeatures v0.3.2
+│   │   └── libc v0.2.191
+│   └── digest v0.11.3
+│       ├── block-buffer v0.12.2
+│       │   └── hybrid-array v0.4.16
+│       │       └── typenum v1.20.1
+│       └── crypto-common v0.2.2
+│           └── hybrid-array v0.4.16 (*)
+└── time v0.3.55
+    ├── deranged v0.5.9
+    ├── num-conv v0.2.2
+    ├── powerfmt v0.2.1
+    └── time-core v0.1.9
+
+$ cargo test --locked
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cpufeatures v0.3.2
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling num-conv v0.2.2
+   Compiling serde_json v1.0.157
+   Compiling deranged v0.5.9
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling time v0.3.55
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling digest v0.11.3
+   Compiling syn v3.0.10
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<checkout>)
+   Compiling serde_derive v1.0.230
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.61s
+     Running unittests src/lib.rs (target/debug/build/quantum-engine/4104326430d1e1b9/out/quantum_engine-4104326430d1e1b9)
+
+running 1 test
+test science::canonical::tests::every_rule_version_participates_in_the_spec_digest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/7f55bc1f983086b6/out/analysis_spec-7f55bc1f983086b6)
+
+running 18 tests
+test both_directions_can_coexist_and_permutation_is_significant ... ok
+test five_ordered_questions_and_ambiguous_evidence_survive_freezing ... ok
+test half_open_windows_use_only_the_exact_override_even_without_lo ... ok
+test malformed_traces_and_ambiguous_channel_keys_are_rejected ... ok
+test grants_are_per_capture_and_also_cover_materialized_traces ... ok
+test authorized_but_missing_observations_do_not_shift_subsequent_requests ... ok
+test frozen_input_owns_its_data_and_binds_float_bits ... ok
+test missing_lo_stability_is_distinct_from_confirmed_true_and_false ... ok
+test reversed_pair_changes_only_the_requested_direction_and_digests ... ok
+test invalid_coordinates_ranges_and_effective_index_bounds ... ok
+test batches_must_be_distinct_and_rebound_before_swapping ... ok
+test duplicate_out_of_scope_and_untyped_overrides_are_rejected ... ok
+test empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot ... ok
+test missing_is_distinct_from_zero_for_bias_lo_and_shared_reference ... ok
+test missing_power_or_plane_keeps_the_other_conditions_and_all_five_requests ... ok
+test method_parameter_and_all_rule_versions_fail_closed ... ok
+test rereading_and_changing_work_ids_or_answers_does_not_change_science ... ok
+test changing_one_input_or_revision_affects_only_manifest_identity ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/capture_references.rs (target/debug/build/quantum-engine/4b4b8cf37d6c73d6/out/capture_references-4b4b8cf37d6c73d6)
+
+running 17 tests
+test decimal_to_hz_is_exact_at_i64_boundaries ... ok
+test changing_fixture_answers_cannot_change_bindings_or_references ... ok
+test history_and_axis_provenance_are_bound_even_for_identical_ticks ... ok
+test missing_port_and_identical_device_aliases_block_only_dependent_questions ... ok
+test absent_acquisition_time_cannot_be_replaced_with_readback_time ... ok
+test direct_rf_is_not_mixed_again_and_unverified_rf_is_not_promoted ... ok
+test conflicting_ids_gaps_and_port_overlap_do_not_contaminate_other_traces ... ok
+test both_fixtures_agree_at_the_recorded_r2_coordinate ... ok
+test physical_identity_is_scoped_to_lab_and_chip_but_survives_remounting ... ok
+test rf_override_excludes_shared_lo_cancellation_for_that_channel_only ... ok
+test time_zone_boundaries_and_history_order_are_resolved_per_capture ... ok
+test reverse_import_preserves_revisions_candidates_and_original_observations ... ok
+test shared_lo_requires_positive_evidence_and_the_upper_sideband_contract ... ok
+test missing_scope_source_or_invalid_clock_never_infers_device_from_channel_name ... ok
+test sharing_must_cover_both_members_of_the_ordered_pair_in_this_capture ... ok
+test readback_at_end_or_without_evidence_cannot_fall_back_to_shared_lo ... ok
+test three_reference_cases_keep_966_samples_and_all_ordered_slots ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sweep_inputs.rs (target/debug/build/quantum-engine/f7c8ff00d10a9f38/out/sweep_inputs-f7c8ff00d10a9f38)
+
+running 10 tests
+test readout_966_points_follow_the_axis_and_complex_response_on_both_sides ... ok
+test empty_captures_and_short_complex_data_identify_the_failing_trace ... ok
+test mixed_42_points_keep_integer_codes_and_ambiguous_identity ... ok
+test invalid_replacement_cannot_invent_an_input_field - should panic ... ok
+test readout_missing_metadata_does_not_change_samples_or_other_cases ... ok
+test generator_centers_affect_only_generated_samples ... ok
+test all_four_replacements_are_independent_from_the_original_and_each_other ... ok
+test changing_all_readout_answers_leaves_each_analysis_input_identical ... ok
+test changing_mixed_answers_has_no_effect_but_changing_a_sample_does ... ok
+test inconsistent_iq_axis_or_mask_is_rejected_without_truncation ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests quantum_engine
+
+running 2 tests
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 76) - compile fail ... ok
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 82) - compile fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+$ cargo test --locked --test capture_references -- --show-output --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/capture_references.rs (target/debug/build/quantum-engine/4b4b8cf37d6c73d6/out/capture_references-4b4b8cf37d6c73d6)
+
+running 17 tests
+test absent_acquisition_time_cannot_be_replaced_with_readback_time ... ok
+test both_fixtures_agree_at_the_recorded_r2_coordinate ... ok
+test changing_fixture_answers_cannot_change_bindings_or_references ... ok
+test conflicting_ids_gaps_and_port_overlap_do_not_contaminate_other_traces ... ok
+test decimal_to_hz_is_exact_at_i64_boundaries ... ok
+test direct_rf_is_not_mixed_again_and_unverified_rf_is_not_promoted ... ok
+test history_and_axis_provenance_are_bound_even_for_identical_ticks ... ok
+test missing_port_and_identical_device_aliases_block_only_dependent_questions ... ok
+test missing_scope_source_or_invalid_clock_never_infers_device_from_channel_name ... ok
+test physical_identity_is_scoped_to_lab_and_chip_but_survives_remounting ... ok
+test readback_at_end_or_without_evidence_cannot_fall_back_to_shared_lo ... ok
+test reverse_import_preserves_revisions_candidates_and_original_observations ... ok
+test rf_override_excludes_shared_lo_cancellation_for_that_channel_only ... ok
+test shared_lo_requires_positive_evidence_and_the_upper_sideband_contract ... ok
+test sharing_must_cover_both_members_of_the_ordered_pair_in_this_capture ... ok
+test three_reference_cases_keep_966_samples_and_all_ordered_slots ... ok
+test time_zone_boundaries_and_history_order_are_resolved_per_capture ... ok
+
+successes:
+
+---- both_fixtures_agree_at_the_recorded_r2_coordinate stdout ----
+B/R2 index=2 LO=Some(6452000000) IF=48350000 RF=Ok(6500350000) Hz
+B/R2 index=47 LO=Some(6452000000) IF=48350000 RF=Ok(6500350000) Hz
+
+---- changing_fixture_answers_cannot_change_bindings_or_references stdout ----
+case mixed manifest=7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db
+A/R1 dataset=sweep-A binding=1 path=1 device=Matched("d1") port=Matched("p1") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R2 dataset=sweep-A binding=1 path=1 device=Matched("d2") port=Matched("p2") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R3 dataset=sweep-A binding=1 path=1 device=Matched("d3") port=Matched("p3") map=Ok(UpperSideband { lo_hz: 6450000000 })
+B/R1 dataset=sweep-B binding=2 path=2 device=Matched("d1") port=Matched("p1") map=Ok(UpperSideband { lo_hz: 6452000000 })
+B/R2 dataset=sweep-B binding=2 path=2 device=Matched("d2") port=Matched("p2") map=Ok(UpperSideband { lo_hz: 6452000000 })
+B/R3 dataset=sweep-B binding=2 path=2 device=Ambiguous(["d3", "d4"]) port=Matched("p3") map=Ok(UpperSideband { lo_hz: 6452000000 })
+RfDipChange("R1") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfDipChange("R2") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfDipChange("R3") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=false available=false
+RfSpacingChange(["R2", "R1"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(RfPair([UpperSideband { lo_hz: 6452000000 }, UpperSideband { lo_hz: 6452000000 }]))] same_devices=true available=true
+RfSpacingChange(["R2", "R3"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(RfPair([UpperSideband { lo_hz: 6452000000 }, UpperSideband { lo_hz: 6452000000 }]))] same_devices=false available=false
+
+---- decimal_to_hz_is_exact_at_i64_boundaries stdout ----
+rejected 6500.3500001 MHz SubHertz
+rejected 1.1 Hz SubHertz
+rejected 9223372036854.775808 MHz Overflow
+rejected -9223372036854775809 Hz Overflow
+rejected 1.2.3 MHz InvalidDecimal
+rejected 1e3 Hz InvalidDecimal
+rejected NaN GHz InvalidDecimal
+rejected 1 rad/s UnknownUnit
+
+---- direct_rf_is_not_mixed_again_and_unverified_rf_is_not_promoted stdout ----
+direct RF=6500350000 Hz even with LO present, unverified RF withheld
+
+---- reverse_import_preserves_revisions_candidates_and_original_observations stdout ----
+case reverse-import manifest=7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db
+A/R1 dataset=sweep-A binding=1 path=1 device=Matched("d1") port=Matched("p1") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R2 dataset=sweep-A binding=1 path=1 device=Matched("d2") port=Matched("p2") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R3 dataset=sweep-A binding=1 path=1 device=Matched("d3") port=Matched("p3") map=Ok(UpperSideband { lo_hz: 6450000000 })
+B/R1 dataset=sweep-B binding=2 path=2 device=Matched("d1") port=Matched("p1") map=Ok(UpperSideband { lo_hz: 6452000000 })
+B/R2 dataset=sweep-B binding=2 path=2 device=Matched("d2") port=Matched("p2") map=Ok(UpperSideband { lo_hz: 6452000000 })
+B/R3 dataset=sweep-B binding=2 path=2 device=Ambiguous(["d3", "d4"]) port=Matched("p3") map=Ok(UpperSideband { lo_hz: 6452000000 })
+RfDipChange("R1") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfDipChange("R2") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfDipChange("R3") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=false available=false
+RfSpacingChange(["R2", "R1"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(RfPair([UpperSideband { lo_hz: 6452000000 }, UpperSideband { lo_hz: 6452000000 }]))] same_devices=true available=true
+RfSpacingChange(["R2", "R3"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(RfPair([UpperSideband { lo_hz: 6452000000 }, UpperSideband { lo_hz: 6452000000 }]))] same_devices=false available=false
+
+---- rf_override_excludes_shared_lo_cancellation_for_that_channel_only stdout ----
+case B/R1-rf-window manifest=8cf3fafbf2dd2bfbef850cd474f02134cb26a9eea68d7ea6a874fd26bda24cea
+A/R1 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R2 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R3 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+B/R1 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Err(MissingReadback)
+B/R2 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Err(MissingReadback)
+B/R3 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Err(MissingReadback)
+RfDipChange("R1") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(WindowUnresolved)] same_devices=true available=false
+RfDipChange("R2") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfDipChange("R3") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfSpacingChange(["R2", "R1"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Err(WindowUnresolved)] same_devices=true available=false
+RfSpacingChange(["R2", "R3"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(SharedLo)] same_devices=true available=true
+
+---- shared_lo_requires_positive_evidence_and_the_upper_sideband_contract stdout ----
+case mixed-no-lo manifest=c97bfc37bf4a5e67f0b14e13515a22be7083bd5f5f118c5671996aba1c37f2fe
+A/R1 dataset=sweep-A binding=1 path=1 device=Matched("d1") port=Matched("p1") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R2 dataset=sweep-A binding=1 path=1 device=Matched("d2") port=Matched("p2") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R3 dataset=sweep-A binding=1 path=1 device=Matched("d3") port=Matched("p3") map=Ok(UpperSideband { lo_hz: 6450000000 })
+B/R1 dataset=sweep-B binding=2 path=2 device=Matched("d1") port=Matched("p1") map=Err(MissingReadback)
+B/R2 dataset=sweep-B binding=2 path=2 device=Matched("d2") port=Matched("p2") map=Err(MissingReadback)
+B/R3 dataset=sweep-B binding=2 path=2 device=Ambiguous(["d3", "d4"]) port=Matched("p3") map=Err(MissingReadback)
+RfDipChange("R1") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfDipChange("R2") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfDipChange("R3") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=false available=false
+RfSpacingChange(["R2", "R1"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(SharedLo)] same_devices=true available=true
+RfSpacingChange(["R2", "R3"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(SharedLo)] same_devices=false available=false
+
+---- three_reference_cases_keep_966_samples_and_all_ordered_slots stdout ----
+case full manifest=f5bc74f69fb03d9e9aa5bc132046d3d48d007201e0d8c0dba64836c88e4fadb7
+A/R1 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R2 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R3 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+B/R1 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6452000000 })
+B/R2 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6452000000 })
+B/R3 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6452000000 })
+RfDipChange("R1") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfDipChange("R2") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfDipChange("R3") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Ok(Single(UpperSideband { lo_hz: 6452000000 }))] same_devices=true available=true
+RfSpacingChange(["R2", "R1"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(RfPair([UpperSideband { lo_hz: 6452000000 }, UpperSideband { lo_hz: 6452000000 }]))] same_devices=true available=true
+RfSpacingChange(["R2", "R3"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(RfPair([UpperSideband { lo_hz: 6452000000 }, UpperSideband { lo_hz: 6452000000 }]))] same_devices=true available=true
+case missing_lo_value manifest=a3e8d156e235f241e8086e16627f215d9e95182a4fb89d2916a505f68f3ae022
+A/R1 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R2 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+A/R3 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Ok(UpperSideband { lo_hz: 6450000000 })
+B/R1 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Err(MissingReadback)
+B/R2 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Err(MissingReadback)
+B/R3 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Err(MissingReadback)
+RfDipChange("R1") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfDipChange("R2") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfDipChange("R3") [Ok(Single(UpperSideband { lo_hz: 6450000000 })), Err(MissingReadback)] same_devices=true available=false
+RfSpacingChange(["R2", "R1"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(SharedLo)] same_devices=true available=true
+RfSpacingChange(["R2", "R3"]) [Ok(RfPair([UpperSideband { lo_hz: 6450000000 }, UpperSideband { lo_hz: 6450000000 }])), Ok(SharedLo)] same_devices=true available=true
+case missing_frequency_mapping manifest=eab76b77cc1d24dd205bba82139b0ccbbbd10da27bb4672d0d762fd009569498
+A/R1 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Err(MissingSideband)
+A/R2 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Err(MissingSideband)
+A/R3 dataset=generated-A binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Err(MissingSideband)
+B/R1 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R1") port=Matched("feedline-A") map=Err(MissingSideband)
+B/R2 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R2") port=Matched("feedline-A") map=Err(MissingSideband)
+B/R3 dataset=generated-B binding=simulation-v3 path=simulation-v3 device=Matched("R3") port=Matched("feedline-A") map=Err(MissingSideband)
+RfDipChange("R1") [Err(MissingSideband), Err(MissingSideband)] same_devices=true available=false
+RfDipChange("R2") [Err(MissingSideband), Err(MissingSideband)] same_devices=true available=false
+RfDipChange("R3") [Err(MissingSideband), Err(MissingSideband)] same_devices=true available=false
+RfSpacingChange(["R2", "R1"]) [Err(MissingSideband), Err(MissingSideband)] same_devices=true available=false
+RfSpacingChange(["R2", "R3"]) [Err(MissingSideband), Err(MissingSideband)] same_devices=true available=false
+
+---- time_zone_boundaries_and_history_order_are_resolved_per_capture stdout ----
+A/R2=old B/R2=current half-open UTC and +08:00, same result in both history orders
+
+
+successes:
+    absent_acquisition_time_cannot_be_replaced_with_readback_time
+    both_fixtures_agree_at_the_recorded_r2_coordinate
+    changing_fixture_answers_cannot_change_bindings_or_references
+    conflicting_ids_gaps_and_port_overlap_do_not_contaminate_other_traces
+    decimal_to_hz_is_exact_at_i64_boundaries
+    direct_rf_is_not_mixed_again_and_unverified_rf_is_not_promoted
+    history_and_axis_provenance_are_bound_even_for_identical_ticks
+    missing_port_and_identical_device_aliases_block_only_dependent_questions
+    missing_scope_source_or_invalid_clock_never_infers_device_from_channel_name
+    physical_identity_is_scoped_to_lab_and_chip_but_survives_remounting
+    readback_at_end_or_without_evidence_cannot_fall_back_to_shared_lo
+    reverse_import_preserves_revisions_candidates_and_original_observations
+    rf_override_excludes_shared_lo_cancellation_for_that_channel_only
+    shared_lo_requires_positive_evidence_and_the_upper_sideband_contract
+    sharing_must_cover_both_members_of_the_ordered_pair_in_this_capture
+    three_reference_cases_keep_966_samples_and_all_ordered_slots
+    time_zone_boundaries_and_history_order_are_resolved_per_capture
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+$ cargo clippy --all-targets --locked -- -D warnings
+    Checking typenum v1.20.1
+    Checking time-core v0.1.9
+    Checking powerfmt v0.2.1
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking cfg-if v1.0.5
+    Checking libc v0.2.191
+    Checking serde_core v1.0.230
+    Checking zmij v1.0.23
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking cpufeatures v0.3.2
+    Checking hybrid-array v0.4.16
+    Checking time v0.3.55
+    Checking block-buffer v0.12.2
+    Checking crypto-common v0.2.2
+    Checking serde v1.0.230
+    Checking serde_json v1.0.157
+    Checking digest v0.11.3
+    Checking sha2 v0.11.3
+    Checking quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.22s
+
+$ cargo doc --locked --no-deps
+ Documenting quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+   Generated <checkout>/target/doc/quantum_engine/index.html
+
+$ node --test scripts/progress.test.mjs
+✔ 验收计数、前置阶段、阻塞与流水只追加 (653.70175ms)
+✔ 缺证、伪造条件、失败退回、重验与证据被改动 (741.757666ms)
+✔ 设计和样例变更后，已验收与待验收的卡都需复验 (728.815958ms)
+✔ 禁止环、缺失的联审和手改的看板 (168.963625ms)
+✔ 新增的前置条件不改写历史，卡片暂停计入进度 (516.910542ms)
+✔ 依序走完五阶段，混用构建无法放行，重开会撤回下游通过状态 (6015.0625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8873.660209
+
+$ node scripts/progress.mjs check
+管理数据校验通过 · 30 张卡 · 78 项条件 · 15 条流水。产品验收请另查 gate。
+
+$ node scripts/progress.mjs check 11c9a39
+管理数据校验通过 · 30 张卡 · 78 项条件 · 15 条流水。产品验收请另查 gate。
+clean checkout after verification, all steps exited 0
