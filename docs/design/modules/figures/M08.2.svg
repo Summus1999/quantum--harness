@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="858" viewBox="0 0 960 429" role="img" aria-label="共用本振的三路读出信号，核实边带和读回后才能把中频换算成射频">
+<rect width="960" height="429" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M08.2　共享本振与三路读出</text>
+<text x="916" y="54" fill="#e3f5ef" text-anchor="end">合成批次 B　·　单位 MHz</text>
+<rect x="20" y="100" width="250" height="176" rx="12" fill="#eef4fd"/>
+<text x="145" y="135" font-weight="600" fill="#235492">采集时的频率参照</text>
+<text x="145" y="185" font-size="25" font-weight="600">LO　6452</text>
+<text x="145" y="226">仪器读回 · 批内固定</text>
+<text x="145" y="254" font-size="17" fill="#526d89">单级上边带</text>
+<g fill="#e3f5ef">
+<rect x="361" y="100" width="579" height="50" rx="9"/><rect x="361" y="164" width="579" height="50" rx="9"/><rect x="361" y="228" width="579" height="50" rx="9"/>
+</g>
+<path d="M270 189H350 M313 189V125H350 M313 189V253H350" stroke="#00796c" stroke-width="2.5" fill="none"/>
+<path d="M359 125l-12 -6v12z M359 189l-12 -6v12z M359 253l-12 -6v12z" fill="#00796c"/>
+<g font-size="21">
+<text x="650" y="133">R1　　 IF　28.00　　 →　　 RF　6480.00</text>
+<text x="650" y="197" font-weight="600" fill="#006e60">R2　　 IF　48.35　　 →　　 RF　6500.35</text>
+<text x="650" y="261">R3　　 IF　68.00　　 →　　 RF　6520.00</text>
+</g>
+<rect x="20" y="305" width="920" height="103" rx="12" fill="#fff4df"/>
+<text x="42" y="343" text-anchor="start" fill="#895109" font-weight="600">缺本振数值</text>
+<text x="239" y="343" text-anchor="start">共享关系、稳定性和上边带已确认时，可比较路间频差。</text>
+<text x="42" y="383" text-anchor="start" fill="#895109" font-weight="600">映射也不明</text>
+<text x="239" y="383" text-anchor="start">保留原始中频，停止射频换算。</text>
+</g></svg>

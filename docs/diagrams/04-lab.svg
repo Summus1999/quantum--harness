@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1640" viewBox="0 0 1040 820" role="img" aria-labelledby="title desc">
+  <title id="title">M08 量子实验模块的七个子模块</title>
+  <desc id="desc">先确认器件身份与采集时的测控链路，绑定历史采集。证据模块限定比较范围，科学数据分析返回数值和质量标记。复核后的结论可以在后续阶段用于校准提案和实验记忆。</desc>
+  <rect width="1040" height="820" fill="#ffffff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#132c43">
+    <rect x="32" y="29" width="7" height="34" rx="3" fill="#008575"/>
+    <text x="54" y="56" font-size="32" font-weight="600">M08　从采集记录到科学结论</text>
+    <text x="1006" y="52" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" text-anchor="end" fill="#536b81">QUANTUM HARNESS　04 / 06</text>
+    <g fill="#edf8f5" stroke="#afdcd1" stroke-width="1.5">
+      <rect x="32" y="90" width="468" height="104" rx="15"/>
+      <rect x="540" y="90" width="468" height="104" rx="15"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="23" font-weight="600" fill="#006e60">
+        <text x="266" y="131">M08.1　量子器件管理</text>
+        <text x="774" y="131">M08.2　微波测控链路</text>
+      </g>
+      <g font-size="19">
+        <text x="266" y="169">芯片 · 降温周期 · 谐振器身份</text>
+        <text x="774" y="169">端口映射 · 本振 · 边带 · 读回值</text>
+      </g>
+    </g>
+    <path d="M266 194V213H774V194 M520 213V235" fill="none" stroke="#00796c" stroke-width="2.5"/>
+    <path d="M520 245l-6 -12h12z" fill="#00796c"/>
+    <rect x="140" y="248" width="760" height="82" rx="15" fill="#00796c"/>
+    <g text-anchor="middle" fill="#ffffff">
+      <text x="520" y="281" font-size="23" font-weight="600">M08.3　实验生命周期管理</text>
+      <text x="520" y="312" font-size="19">绑定原始数据、采集时间与当时的配置版本</text>
+    </g>
+    <path d="M520 330V350H280V369" stroke="#00796c" fill="none" stroke-width="2.5"/>
+    <path d="M280 379l-6 -12h12z" fill="#00796c"/>
+    <rect x="32" y="382" width="496" height="236" rx="16" fill="#e3f5ef"/>
+    <text x="56" y="421" font-size="23" fill="#006e60" font-weight="600">M08.7　科学结论与证据</text>
+    <g fill="#ffffff">
+      <rect x="54" y="441" width="451" height="62" rx="10"/>
+      <rect x="54" y="533" width="451" height="62" rx="10"/>
+    </g>
+    <g font-size="19">
+      <text x="75" y="479"><tspan font-weight="600" fill="#006e60">比较前</tspan>　哪些频率可比？还缺哪些记录？</text>
+      <text x="75" y="571"><tspan font-weight="600" fill="#006e60">计算后</tspan>　哪些结论成立？哪些原因未知？</text>
+    </g>
+    <rect x="674" y="382" width="334" height="236" rx="16" fill="#eef4fd"/>
+    <text x="841" y="421" text-anchor="middle" font-size="23" font-weight="600" fill="#235492">M08.4　科学数据分析</text>
+    <g fill="#32669f">
+      <circle cx="714" cy="466" r="5"/>
+      <circle cx="714" cy="517" r="5"/>
+      <circle cx="714" cy="568" r="5"/>
+    </g>
+    <path d="M714 471V512 M714 522V563" stroke="#87a8ce" stroke-width="2"/>
+    <g font-size="19">
+      <text x="735" y="473">读取原始 I/Q 采样</text>
+      <text x="735" y="524">提取谷底 · 换算频轴</text>
+      <text x="735" y="575">返回数值与质量标记</text>
+    </g>
+    <path d="M505 472H661 M674 564H518" fill="none" stroke="#32669f" stroke-width="2.5"/>
+    <path d="M671 472l-12 -6v12z M508 564l12 -6v12z" fill="#32669f"/>
+    <g text-anchor="middle" fill="#235492" font-size="18">
+      <text x="601" y="460">限定范围</text>
+      <text x="601" y="552">返回证据</text>
+    </g>
+    <path d="M280 618V682 M280 650H776V682" stroke="#6e8195" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>
+    <path d="M280 693l-6 -12h12z M776 693l-6 -12h12z" fill="#6e8195"/>
+    <rect x="383" y="631" width="276" height="36" rx="18" fill="#ffffff"/>
+    <text x="521" y="657" font-size="18" text-anchor="middle" font-weight="600" fill="#50667b">P2 扩展 · 经实验人员复核</text>
+    <g fill="#f7f8fb" stroke="#9eafbf" stroke-width="1.5" stroke-dasharray="7 5">
+      <rect x="32" y="696" width="468" height="102" rx="15"/>
+      <rect x="540" y="696" width="468" height="102" rx="15"/>
+    </g>
+    <g text-anchor="middle" fill="#405771">
+      <text x="266" y="736" font-size="22" font-weight="600">M08.5　校准参数与依赖</text>
+      <text x="774" y="736" font-size="22" font-weight="600">M08.6　实验知识与长期记忆</text>
+      <text x="266" y="773" font-size="19">候选变更 · 影响范围 · 复验清单</text>
+      <text x="774" y="773" font-size="19">已确认案例 · 反例 · 适用条件</text>
+    </g>
+  </g>
+</svg>

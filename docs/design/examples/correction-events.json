@@ -1,0 +1,105 @@
+{
+  "example_version": 2,
+  "synthetic": true,
+  "description": "补录 B 的本振并更新报告。组头的 task_id、commit_end_seq 适用于组内每条事件。只展示必要业务字段，省略摘要原文和时间。in_flight_variant 与主例分别从 41 开始，不能串联。",
+  "history_epoch": "history-demo",
+  "base": {
+    "analysis_id":"analysis-17","manifest_digest":"demo-digest-17",
+    "inputs":["A1","B1"],"missing":["B.lo_readback_hz","readout_power","bias"],
+    "analysis_spec":{
+      "batch_order":["A","B"],"difference":"B-A",
+      "requested_quantities":[
+        {"quantity":"rf_dip_change","channels":["R2"]},
+        {"quantity":"rf_spacing_change","channels":["R2","R1"]}
+      ],
+      "window":{"coordinate":"index","start":0,"end_exclusive":161},
+      "algorithm_version":"grid-min-v1","parameters":{},
+      "numeric_policy_version":"iq-order-v2","quality_version":"single-dip-v1",
+      "condition_rule_version":"readout-conditions-v1","evidence_rule_version":"pairwise-v2"
+    }
+  },
+  "before": [
+    {"task_id":"T-A","seq":"10","target_id":"main","generation":"17","report_revision":"A-V1","config_revision":"B1"},
+    {"task_id":"T-B","seq":"41","target_id":"main","generation":"6","report_revision":"B-V6","config_revision":"B1"}
+  ],
+  "request": {
+    "task_id":"T-A","command_id":"C1","op":"import_correction",
+    "args":{"capture_id":"B","file_ref":"selected-7","source_id":"source-7","target_id":"main","base_analysis_id":"analysis-17","base_manifest_digest":"demo-digest-17"},
+    "expected":{"config_revision":"B1","generation":"17"}
+  },
+  "commits": [
+    {
+      "transaction":"accept-import",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"11","events":[
+          {"seq":"11","type":"import.accepted","command_id":"C1","work_id":"W-import","work_revision":"1","base_analysis_id":"analysis-17","base_manifest_digest":"demo-digest-17"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"claim-import",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"12","events":[
+          {"seq":"12","type":"work.started","work_id":"W-import","work_revision":"2"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"revise-and-derive",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"16","events":[
+          {"seq":"13","type":"config.revised","command_id":"C1","capture_id":"B","parent_revision":"B1","config_revision":"B2","lo_readback_hz":6452000000},
+          {"seq":"14","type":"dependency.invalidated","target_id":"main","report_revision":"A-V1","reason":"config_changed"},
+          {"seq":"15","type":"analysis.accepted","purpose":"update_current","work_id":"W-analysis","work_revision":"1","owner_run_id":null,"parent_work_id":"W-import","target_id":"main","generation":"18","analysis_id":"analysis-18","manifest_digest":"demo-digest-18","compute_attempt_id":"compute-1","config_revision":"B2"},
+          {"seq":"16","type":"work.finished","work_id":"W-import","work_revision":"3","state":"derived","child_work_id":"W-analysis"}
+        ]},
+        {"task_id":"T-B","commit_end_seq":"42","events":[
+          {"seq":"42","type":"dependency.invalidated","target_id":"main","report_revision":"B-V6","reason":"config_changed"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"claim-analysis",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"17","events":[
+          {"seq":"17","type":"work.started","work_id":"W-analysis","work_revision":"2","compute_attempt_id":"compute-1"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"publish",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"22","events":[
+          {"seq":"18","type":"analysis.finished","analysis_id":"analysis-18","compute_attempt_id":"compute-1","result_ref":"result-18"},
+          {"seq":"19","type":"claim.recorded","claim_id":"c-rf-r2","analysis_id":"analysis-18","quantity":"rf_dip_change","channels":["R2"],"batch_order":["A","B"],"status":"supported","value_hz":350000,"comparability":"unknown","cause":"undetermined","evidence_refs":["A1/R2","B2/R2"]},
+          {"seq":"20","type":"claim.recorded","claim_id":"c-relative","analysis_id":"analysis-18","quantity":"rf_spacing_change","channels":["R2","R1"],"batch_order":["A","B"],"status":"supported","value_hz":350000,"comparability":"unknown","cause":"undetermined","evidence_refs":["A1/R2","A1/R1","B2/R2","B2/R1"]},
+          {"seq":"21","type":"report.published","target_id":"main","generation":"18","report_revision":"A-V2","analysis_id":"analysis-18","compute_attempt_id":"compute-1","claim_ids":["c-rf-r2","c-relative"]},
+          {"seq":"22","type":"work.finished","work_id":"W-analysis","work_revision":"3","state":"published"}
+        ]}
+      ]
+    }
+  ],
+  "expected": {
+    "T-A":{"ack_boundaries":["11","12","16","17","22"],"report_revision":"A-V2","generation":"18","new_analyses":1},
+    "T-B":{"ack_boundaries":["42"],"report_revision":"B-V6","generation":"6","needs_review":true,"new_analyses":0},
+    "repeat_C1":{"receipt_work_id":"W-import","state":"derived","child_work_id":"W-analysis","extra_events":0},
+    "dropped_T_B_42":{"probe":"42","resume_after":"41","new_tool_calls":0}
+  },
+  "in_flight_variant": {
+    "given":"替换主例中乙的初始状态及更正提交组。第 6 代 B-V6 曾发布，第 7 代仍在按 B1 计算。甲按原流程提交 B2。",
+    "before":{"task_id":"T-B","seq":"41","target_id":"main","generation":"7","report_revision":"B-V6","work_id":"W-old","work_revision":"2","state":"running","active_compute_attempt_id":"compute-old"},
+    "group":{"task_id":"T-B","commit_end_seq":"44","events":[
+      {"seq":"42","type":"dependency.invalidated","target_id":"main","report_revision":"B-V6","reason":"config_changed"},
+      {"seq":"43","type":"publication.revoked","target_id":"main","generation":"7","work_id":"W-old","compute_attempt_id":"compute-old","reason":"dependency_changed"},
+      {"seq":"44","type":"work.finished","work_id":"W-old","work_revision":"3","state":"superseded","reason":"dependency_changed"}
+    ]},
+    "fault":"事务已提交，停止信号尚未送达即退出。重启后未收到旧回调，相关文件占用尚未核清。",
+    "expected":{"applied_seq":"44","state":"superseded","active_compute_attempt_id":null,"last_published":"B-V6","needs_review":true,"automatic_retries":0,"resource_restricted":true,"new_publications":0},
+    "late_callback":{"action":"analysis.archived","extra_terminal_events":0,"release_without_stop_evidence":false}
+  },
+  "alternative_paths": [
+    {"point":"after-12","winner":"cancel-import","parent":"cancelled","config_revision":"B1","new_analyses":0,"T-B_watermark":"41"},
+    {"point":"after-16","winner":"cancel-child-before-publication","config_revision":"B2","generation":"18","child":"cancelled","previous_report":"A-V1","needs_review":true},
+    {"point":"after-22","winner":"different-result-for-compute-1","last_published":"A-V2","disputed":true,"can_export_as_current":false}
+  ]
+}

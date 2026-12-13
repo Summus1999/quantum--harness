@@ -1,0 +1,54 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "phase": "P2",
+  "description": "同一批读出数据的校准影响预览与经验撤回。仅有谷底偏移时不自动生成候选值。图中的候选来自独立复核，请求仅为预览。",
+  "input": {
+    "scope": {"chip_id":"chip-01","cooldown_id":"cd-07","path_revision":"path-1","device_id":"R2"},
+    "parameter_id": "readout-frequency-R2",
+    "parameter_revision": "p8",
+    "proposal_id": "proposal-2",
+    "candidate_source": "independent-review-7",
+    "graph_revision": "g7",
+    "edges": [
+      {"from":"p8","to":"training-set-4","type":"used_by"},
+      {"from":"training-set-4","to":"classifier-3","type":"used_by"},
+      {"from":"classifier-3","to":"threshold-5","type":"used_by"},
+      {"from":"p8","to":"R1","type":"shared_lo"},
+      {"from":"p8","to":"R3","type":"shared_lo"}
+    ],
+    "case_id": "case-8",
+    "case_revision": "rev3",
+    "uses": [
+      {"from":"case-8/rev3","to":"summary-1"},
+      {"from":"summary-1","to":"summary-2"},
+      {"from":"summary-2","to":"explanation-draft"}
+    ],
+    "independent_numeric_evidence": ["a2","b2"]
+  },
+  "expected_preview": {
+    "review_order": ["training-set-4","classifier-3","threshold-5"],
+    "investigation_only": ["R1","R3"],
+    "parameter_updates": 0,
+    "device_calls": 0
+  },
+  "independent_variants": [
+    {
+      "change": {"graph_revision":"g8","add_edge":{"from":"p8","to":"weight-6","type":"used_by"}},
+      "expected": {"accept_old_preview":false,"must_include_in_new_preview":"weight-6"}
+    },
+    {
+      "change": {"add_edge":{"from":"threshold-5","to":"training-set-4","type":"used_by"}},
+      "expected": {"can_confirm_complete":false,"cycle":["training-set-4","classifier-3","threshold-5","training-set-4"]}
+    },
+    {
+      "change": {"withdraw":"case-8/rev3","search_index":"stale"},
+      "expected": {
+        "invalidate":["summary-1","summary-2","explanation-draft"],
+        "may_send_old_summary":false,
+        "numeric_evidence_unchanged":["a2","b2"],
+        "new_tool_calls":0
+      }
+    }
+  ]
+}

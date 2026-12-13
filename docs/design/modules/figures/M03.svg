@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="760" viewBox="0 0 960 380" role="img" aria-label="M03 使用一条标准输入输出连接，分别承载命令、业务视图和临时进度">
+<rect width="960" height="380" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="20" fill="#152f47">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" fill="#fff" font-weight="600" font-size="23">M03　三类消息共用一条连接</text>
+<text x="918" y="54" fill="#daebfa" text-anchor="end">JSON-RPC 2.0 · 标准输入输出</text>
+<g text-anchor="middle">
+<rect x="20" y="96" width="154" height="250" rx="12" fill="#eef4fd"/>
+<text x="97" y="199" font-size="23" fill="#235492" font-weight="600">M02</text><text x="97" y="234">桌面主进程</text>
+<rect x="786" y="96" width="154" height="250" rx="12" fill="#e3f5ef"/>
+<text x="863" y="146">M04 调度</text><text x="863" y="229">M10 视图</text><text x="863" y="312">进度汇总</text>
+<path d="M186 160H769 M190 243H774 M190 326H774" fill="none" stroke="#53728e" stroke-width="2.5"/>
+<path d="M782 160l-14 -6v12z M178 243l14 -6v12z M178 326l14 -6v12z" fill="#53728e"/>
+<text x="480" y="142" font-weight="600" fill="#235492">命令　·　请求标识可变，命令标识保留</text>
+<text x="480" y="225" font-weight="600" fill="#00796c">视图　·　心跳核对提交序号，缺失主动补读</text>
+<text x="480" y="308" font-weight="600" fill="#875409">进度　·　合并中间帧，保留最新值</text>
+</g></g></svg>

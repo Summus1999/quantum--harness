@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1464" viewBox="0 0 1040 732" role="img" aria-labelledby="title desc">
+  <title id="title">Quantum Harness 系统全景</title>
+  <desc id="desc">桌面通过主进程与 Rust 引擎通信。执行引擎接受模型建议，经权限检查执行文件与实验工具。已提交记录形成视图，回看历史无需调用模型。</desc>
+  <rect width="1040" height="732" fill="#ffffff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#132c43">
+    <rect x="32" y="29" width="7" height="34" rx="3" fill="#008575"/>
+    <text x="54" y="56" font-size="32" font-weight="600">系统全景</text>
+    <text x="226" y="54" font-size="20" fill="#50667b">10 个一级模块</text>
+    <text x="1006" y="52" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" text-anchor="end" fill="#536b81">QUANTUM HARNESS　01 / 06</text>
+    <rect x="32" y="88" width="976" height="106" rx="18" fill="#eef4fd"/>
+    <text x="56" y="135" font-size="24" fill="#235492" font-weight="600">Electron</text>
+    <text x="56" y="164" font-size="18" fill="#50667b">桌面层</text>
+    <rect x="242" y="109" width="294" height="64" rx="11" fill="#ffffff" stroke="#adc7ea" stroke-width="1.5"/>
+    <rect x="690" y="109" width="292" height="64" rx="11" fill="#ffffff" stroke="#adc7ea" stroke-width="1.5"/>
+    <g text-anchor="middle" font-size="23" font-weight="600">
+      <text x="389" y="149"><tspan fill="#2962a5">M01</tspan>　桌面交互</text>
+      <text x="836" y="149"><tspan fill="#2962a5">M02</tspan>　桌面主进程</text>
+    </g>
+    <rect x="32" y="241" width="976" height="365" rx="18" fill="#f4f6fa"/>
+    <path d="M550 141H676 M836 187V250" fill="none" stroke="#32669f" stroke-width="2.5"/>
+    <path d="M540 141l12 -6v12z M686 141l-12 -6v12z M836 177l-6 12h12z M836 260l-6 -12h12z" fill="#32669f"/>
+    <text x="613" y="130" font-size="18" fill="#235492" text-anchor="middle">IPC</text>
+    <text x="815" y="223" text-anchor="end" font-size="18" fill="#235492">JSON-RPC · 标准输入输出</text>
+    <text x="56" y="276" font-size="21" font-weight="600" fill="#415975">Rust 引擎</text>
+    <g fill="#ffffff" stroke="#c0cedf" stroke-width="1.5">
+      <rect x="56" y="300" width="238" height="68" rx="11"/>
+      <rect x="360" y="300" width="302" height="68" rx="11"/>
+      <rect x="708" y="264" width="256" height="68" rx="11"/>
+      <rect x="56" y="509" width="238" height="70" rx="11"/>
+      <rect x="703" y="509" width="266" height="70" rx="11"/>
+    </g>
+    <rect x="360" y="406" width="302" height="62" rx="11" fill="#fff4df" stroke="#dca54b" stroke-width="1.5"/>
+    <rect x="360" y="509" width="302" height="70" rx="11" fill="#00796c"/>
+    <g text-anchor="middle" font-size="22" font-weight="600">
+      <text x="175" y="342"><tspan fill="#526c87">M05</tspan>　模型适配</text>
+      <text x="511" y="342"><tspan fill="#526c87">M04</tspan>　Agent 执行引擎</text>
+      <text x="836" y="306"><tspan fill="#526c87">M03</tspan>　通信协议</text>
+      <text x="511" y="445" fill="#895109">M06　工具与权限</text>
+      <text x="175" y="552"><tspan fill="#526c87">M07</tspan>　工作区管理</text>
+      <text x="511" y="552" fill="#ffffff">M08　量子实验</text>
+      <text x="836" y="552" font-size="21"><tspan fill="#526c87">M10</tspan>　可观测性与视图</text>
+    </g>
+    <g stroke="#526d89" stroke-width="2.5" fill="none" stroke-linejoin="round">
+      <path d="M306 334H347 M708 298H686V334H675 M511 368V394 M360 437H175V496 M511 468V496 M175 579V637 M511 579V637"/>
+    </g>
+    <path fill="#526d89" d="M297 334l12 -6v12z M357 334l-12 -6v12z M665 334l12 -6v12z M511 403l-6 -12h12z M175 506l-6 -12h12z M511 506l-6 -12h12z M175 647l-6 -12h12z M511 647l-6 -12h12z"/>
+    <path d="M836 345V496 M836 650V592" stroke="#00796c" stroke-width="2.5" fill="none"/>
+    <path d="M836 335l-6 12h12z M836 506l-6 -12h12z M836 582l-6 12h12z" fill="#00796c"/>
+    <g font-size="18" fill="#4d647c">
+      <text x="327" y="322" text-anchor="middle">提议</text>
+      <text x="682" y="286" text-anchor="end">命令</text>
+      <text x="526" y="393">请求工具</text>
+      <text x="193" y="426">授权读取</text>
+      <text x="526" y="494">授权分析</text>
+      <text x="191" y="631">文件引用</text>
+      <text x="528" y="631">分析与结论</text>
+      <text x="852" y="413" fill="#00796c">查询与</text>
+      <text x="852" y="439" fill="#00796c">视图更新</text>
+      <text x="852" y="631" fill="#00796c">已提交事件</text>
+    </g>
+    <rect x="32" y="650" width="976" height="62" rx="13" fill="#152f47"/>
+    <text x="57" y="690" fill="#ffffff" font-size="23" font-weight="600">M09　数据持久化</text>
+    <text x="980" y="689" font-size="19" text-anchor="end" fill="#dfebf5">SQLite　·　命令回执　·　事件与版本　·　本地内容文件</text>
+  </g>
+</svg>

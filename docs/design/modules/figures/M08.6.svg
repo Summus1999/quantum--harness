@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 0 960 400" role="img" aria-label="实验案例经过复核后进入本地索引，查询先检查权限及适用范围，再提供参照与反例">
+<rect width="960" height="400" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" text-anchor="middle" fill="#152f47">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#006e60"/>
+<text x="42" y="54" text-anchor="start" fill="#fff" font-size="23" font-weight="600">M08.6　实验记忆怎样进入下一次调查</text>
+<text x="916" y="54" text-anchor="end" fill="#e3f5ef">P2 · 复核后入库</text>
+<g fill="#e3f5ef">
+<rect x="20" y="100" width="243" height="94" rx="12"/>
+<rect x="357" y="100" width="246" height="94" rx="12"/>
+<rect x="696" y="100" width="244" height="94" rx="12"/>
+</g>
+<text x="141" y="136" font-weight="600">实验人员确认</text><text x="141" y="171">现象与关键对照</text>
+<text x="480" y="136" font-weight="600">案例修订</text><text x="480" y="171">适用条件与反例</text>
+<text x="818" y="136" font-weight="600">本地索引</text><text x="818" y="171">来源版本与可见范围</text>
+<path d="M263 147H344 M603 147H683 M818 194V235" fill="none" stroke="#00796c" stroke-width="2.5"/>
+<path d="M354 147l-12 -6v12z M693 147l-12 -6v12z M818 245l-6 -12h12z" fill="#00796c"/>
+<g fill="#eef4fd">
+<rect x="696" y="248" width="244" height="90" rx="12"/><rect x="357" y="248" width="246" height="90" rx="12"/><rect x="20" y="248" width="243" height="90" rx="12"/>
+</g>
+<text x="818" y="283" font-weight="600">按权限筛选</text><text x="818" y="315">排除撤回与过期版本</text>
+<text x="480" y="283" font-weight="600">比较适用条件</text><text x="480" y="315">列出相同点和差异</text>
+<text x="141" y="283" font-weight="600">交给 M04</text><text x="141" y="315">建议核实的假设</text>
+<path d="M696 293H616 M357 293H276" fill="none" stroke="#32669f" stroke-width="2.5"/>
+<path d="M606 293l12 -6v12z M266 293l12 -6v12z" fill="#32669f"/>
+<text x="480" y="381" fill="#875409">案例可以启发检查　·　当前批次的结论仍须通过 M08.7 的证据审查</text>
+</g></svg>

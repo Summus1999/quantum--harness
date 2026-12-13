@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1272" viewBox="0 0 1040 636" role="img" aria-labelledby="title desc">
+  <title id="title">M01 至 M03，桌面命令与报告恢复</title>
+  <desc id="desc">用户提交补录请求，主进程校验来源，通信协议转交引擎。重载后重新订阅已有记录，先恢复快照再补齐增量，回执丢失按原命令查询。</desc>
+  <rect width="1040" height="636" fill="#ffffff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#132c43">
+    <rect x="32" y="29" width="7" height="34" rx="3" fill="#008575"/>
+    <text x="54" y="56" font-size="32" font-weight="600">桌面如何发送命令、恢复报告</text>
+    <text x="1006" y="52" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" text-anchor="end" fill="#536b81">QUANTUM HARNESS　02 / 06</text>
+    <g fill="#eef4fd">
+      <rect x="32" y="90" width="224" height="90" rx="13"/>
+      <rect x="282" y="90" width="224" height="90" rx="13"/>
+    </g>
+    <rect x="532" y="90" width="224" height="90" fill="#f0f3f7" rx="13"/>
+    <rect x="782" y="90" width="226" height="90" fill="#e1f5ef" rx="13"/>
+    <g text-anchor="middle">
+      <g font-size="22" font-weight="600">
+        <text x="144" y="126" fill="#235492">M01　桌面交互</text>
+        <text x="394" y="126" fill="#235492">M02　主进程</text>
+        <text x="644" y="126">M03　通信协议</text>
+        <text x="895" y="126" fill="#006e60">M04　/　M10</text>
+      </g>
+      <g font-size="18" fill="#50667b">
+        <text x="144" y="157">选批次 · 看曲线</text>
+        <text x="394" y="157">验证窗口 · 管理进程</text>
+        <text x="644" y="157">协商版本 · 补齐消息</text>
+        <text x="895" y="157">调度任务 · 生成视图</text>
+      </g>
+    </g>
+    <rect x="32" y="193" width="976" height="156" rx="14" fill="#f6f9fe"/>
+    <rect x="32" y="360" width="976" height="184" rx="14" fill="#f2faf8"/>
+    <path d="M144 180V544 M394 180V544 M644 180V544 M895 180V544" stroke="#b4c4d1" stroke-width="1.7" stroke-dasharray="5 5" fill="none"/>
+    <g font-weight="600" font-size="19">
+      <text x="52" y="229" fill="#235492">提交</text>
+      <text x="52" y="254" fill="#235492">补录</text>
+      <text x="52" y="399" fill="#00796c">窗口</text>
+      <text x="52" y="424" fill="#00796c">重载</text>
+    </g>
+    <g fill="none" stroke-width="2.5">
+      <path d="M144 239H383 M394 258H633 M644 277H884 M895 323H155" stroke="#3065a6"/>
+      <path d="M144 406H383 M394 425H633 M644 444H884 M895 484H155 M895 526H155" stroke="#00796c"/>
+    </g>
+    <path d="M394 239l-13 -6v12z M644 258l-13 -6v12z M895 277l-13 -6v12z M144 323l13 -6v12z" fill="#3065a6"/>
+    <path d="M394 406l-13 -6v12z M644 425l-13 -6v12z M895 444l-13 -6v12z M144 484l13 -6v12z M144 526l13 -6v12z" fill="#00796c"/>
+    <g font-size="19" text-anchor="middle">
+      <text x="269" y="228">选定 B 的本振记录</text>
+      <text x="519" y="247">核验来源与访问范围</text>
+      <text x="769" y="266">携带原命令标识</text>
+      <text x="519" y="312" fill="#235492" font-weight="600">已受理 · 等待分析结果</text>
+      <text x="269" y="395">重新打开任务</text>
+      <text x="519" y="414">连接原引擎</text>
+      <text x="769" y="433">请求快照并订阅</text>
+      <text x="519" y="473" fill="#006e60" font-weight="600">先恢复报告快照与事件序号</text>
+      <text x="519" y="515" fill="#006e60" font-weight="600">再补齐事件 · 更新报告</text>
+    </g>
+    <rect x="32" y="560" width="976" height="56" rx="12" fill="#fff4df"/>
+    <g fill="#85510b" text-anchor="middle" font-size="20">
+      <text x="155" y="595" font-weight="600">没有收到回执</text>
+      <text x="507" y="595">按原命令标识查状态</text>
+      <text x="853" y="595">避免重复启动分析</text>
+    </g>
+    <path d="M274 588H352 M662 588H740" stroke="#b27621" stroke-width="2.5"/>
+    <path d="M362 588l-12 -6v12z M750 588l-12 -6v12z" fill="#b27621"/>
+  </g>
+</svg>

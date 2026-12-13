@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="784" viewBox="0 0 960 392" role="img" aria-label="M05 将模型尝试隔离。失败保留诊断，成功完成并校验后才交给下一步">
+<rect width="960" height="392" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47" text-anchor="middle">
+<rect x="20" y="18" width="920" height="56" rx="12" fill="#152f47"/>
+<text x="42" y="54" text-anchor="start" font-size="23" font-weight="600" fill="#fff">M05　同一步骤的两次模型尝试</text>
+<g fill="#eef4fd">
+<rect x="20" y="102" width="238" height="78" rx="11"/><rect x="317" y="102" width="261" height="78" rx="11"/><rect x="639" y="102" width="301" height="78" rx="11"/>
+</g>
+<text x="139" y="133" font-weight="600">M04 固定的输入</text><text x="139" y="163">已授权摘要 · 工具声明</text>
+<text x="447" y="133" font-weight="600">能力检查与请求转换</text><text x="447" y="163">本地模拟 / 真实供应商</text>
+<text x="789" y="133" font-weight="600">按尝试分别组装</text><text x="789" y="163">文本 · 工具参数 · 用量</text>
+<path d="M258 141H304 M578 141H626 M789 180V207H242V225 M716 207V225" fill="none" stroke="#526d89" stroke-width="2.5"/>
+<path d="M315 141l-12 -6v12z M637 141l-12 -6v12z M242 236l-6 -12h12z M716 236l-6 -12h12z" fill="#526d89"/>
+<rect x="20" y="238" width="445" height="128" rx="14" fill="#fff4df"/>
+<rect x="495" y="238" width="445" height="128" rx="14" fill="#e3f5ef"/>
+<text x="242" y="274" fill="#895109" font-weight="600" font-size="22">尝试 1 · 已确认失败</text>
+<text x="242" y="309">保留错误、耗时和已知用量</text><text x="242" y="340">未完成的工具参数不交付</text>
+<text x="717" y="274" fill="#00796c" font-weight="600" font-size="22">尝试 2 · 完整响应</text>
+<text x="717" y="309">校验结束原因与参数结构</text><text x="717" y="340">交 M04 复核候选与证据版本</text>
+</g></svg>

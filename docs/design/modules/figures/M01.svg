@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="800" viewBox="0 0 960 400" role="img" aria-label="M01 桌面工作区结构，器件、曲线和证据绑定同一报告版本">
+<rect width="960" height="400" fill="#fff"/>
+<g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="19" fill="#152f47">
+<rect x="18" y="16" width="924" height="60" rx="12" fill="#152f47"/>
+<text x="40" y="54" fill="#fff" font-size="23" font-weight="600">M01　读出扫频复盘</text>
+<text x="918" y="53" fill="#e1f5ef" text-anchor="end">合成示例　/　报告 V2　/　已同步</text>
+<rect x="18" y="88" width="186" height="230" rx="10" fill="#eef4fd"/>
+<text x="36" y="122" fill="#235492" font-weight="600">器件导航</text>
+<text x="36" y="166">降温 CD-07</text><text x="48" y="203">读出线 A</text>
+<rect x="36" y="222" width="150" height="43" rx="8" fill="#235492"/>
+<text x="61" y="250" fill="#fff">R2　已选</text>
+<rect x="216" y="88" width="404" height="230" rx="10" fill="#f3f6f9"/>
+<text x="235" y="122" font-weight="600">射频谷底位置　·　MHz</text>
+<path d="M275 185H588 M275 241H588" stroke="#b1c1d2" stroke-width="2"/>
+<text x="235" y="192">A</text><text x="235" y="248">B</text>
+<circle cx="344" cy="185" r="7" fill="#235492"/><circle cx="487" cy="241" r="7" fill="#00796c"/>
+<path d="M344 193V280 M487 249V280" stroke="#74869a" stroke-dasharray="4 4" fill="none" stroke-width="2"/>
+<text x="344" y="165" text-anchor="middle" fill="#235492">6500.00</text><text x="487" y="221" text-anchor="middle" fill="#00796c">6500.35</text>
+<path d="M344 275H487" stroke="#00796c" stroke-width="2"/><path d="M487 275l-11 -5v10z" fill="#00796c"/>
+<text x="416" y="303" text-anchor="middle" fill="#00796c">+350 kHz</text>
+<rect x="632" y="88" width="310" height="230" rx="10" fill="#e3f5ef"/>
+<text x="652" y="122" fill="#006e60" font-weight="600">证据检查器</text>
+<text x="652" y="165">比较对象　R2 · B 减 A</text>
+<text x="652" y="202">本振来源　仪器读回</text>
+<text x="652" y="239">频率映射　上边带</text>
+<text x="652" y="285" fill="#88510a">器件漂移原因仍未知</text>
+<rect x="18" y="330" width="924" height="54" rx="10" fill="#eef2f6"/>
+<text x="38" y="365" font-weight="600">任务时间线</text><text x="244" y="365">补交记录　→　复用中频谷底　→　重算射频　→　新报告</text>
+</g></svg>

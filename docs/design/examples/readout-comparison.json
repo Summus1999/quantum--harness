@@ -1,0 +1,91 @@
+{
+  "example_version": 3,
+  "synthetic": true,
+  "task_id": "compare-readout-dips",
+  "question": "两个批次中，哪些读出谐振器的扫频谷底在射频坐标上仍有偏移？",
+  "purpose": "update_current",
+  "analysis_spec": {
+    "batch_order": ["A", "B"],
+    "difference": "B-A",
+    "requested_quantities": [
+      {"quantity":"rf_dip_change","channels":["R1"]},
+      {"quantity":"rf_dip_change","channels":["R2"]},
+      {"quantity":"rf_dip_change","channels":["R3"]},
+      {"quantity":"rf_spacing_change","channels":["R2","R1"]},
+      {"quantity":"rf_spacing_change","channels":["R2","R3"]}
+    ],
+    "window": {"coordinate":"index","start":0,"end_exclusive":161},
+    "algorithm_version": "grid-min-v1",
+    "parameters": {},
+    "numeric_policy_version": "iq-order-v2",
+    "quality_version": "single-dip-v1",
+    "condition_rule_version": "readout-conditions-v1",
+    "evidence_rule_version": "pairwise-v2"
+  },
+  "context": {
+    "chip_id": "chip-demo",
+    "cooldown_id": "cd-07",
+    "readout_line_id": "feedline-A",
+    "resonators": ["R1", "R2", "R3"],
+    "shared_lo_confirmed": true,
+    "sideband": "upper",
+    "axis": "unsigned_if_hz",
+    "lo_constant_within_capture": true
+  },
+  "generator": {
+    "model": "1 - depth / (1 + 2j * (if_hz - center_if_hz) / linewidth_hz)",
+    "depth": 0.7,
+    "linewidth_hz": 1000000,
+    "first_if_hz": {"R1": 26000000, "R2": 46000000, "R3": 66000000},
+    "step_hz": 50000,
+    "points_per_window": 161,
+    "noise": "none"
+  },
+  "captures": {
+    "A": {
+      "lo_readback_hz": 6450000000,
+      "center_if_hz": {"R1": 30000000, "R2": 50000000, "R3": 70000000}
+    },
+    "B": {
+      "lo_readback_hz": 6452000000,
+      "center_if_hz": {"R1": 28000000, "R2": 48350000, "R3": 68000000}
+    }
+  },
+  "expected_if_change_hz": {"R1": -2000000, "R2": -1650000, "R3": -2000000},
+  "cases": [
+    {
+      "id": "full",
+      "omit": [],
+      "expected": {
+        "scope": "rf_and_relative",
+        "rf_change_hz": {"R1": 0, "R2": 350000, "R3": 0},
+        "relative_change_hz": {"R2_minus_R1": 350000, "R2_minus_R3": 350000}
+      }
+    },
+    {
+      "id": "missing_lo_value",
+      "omit": ["captures.B.lo_readback_hz"],
+      "expected": {
+        "scope": "relative_only",
+        "rf_change_hz": null,
+        "relative_change_hz": {"R2_minus_R1": 350000, "R2_minus_R3": 350000}
+      }
+    },
+    {
+      "id": "missing_frequency_mapping",
+      "omit": ["captures.B.lo_readback_hz", "context.shared_lo_confirmed", "context.sideband"],
+      "expected": {
+        "scope": "if_only",
+        "rf_change_hz": null,
+        "relative_change_hz": null
+      }
+    }
+  ],
+  "common_expectations": {
+    "comparability": "unknown",
+    "missing_conditions": ["readout_power", "bias"],
+    "cause": "undetermined",
+    "hardware_writes": 0,
+    "calibration_update_authorized": false
+  }
+}

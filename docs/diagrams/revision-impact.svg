@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1440" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+  <title id="title">一次本振补录如何影响两项调查</title>
+  <desc id="desc">两项调查都使用配置 B1。调查甲申请补录并复算。在一次写事务中，甲的第 13 至 16 条事件提交配置、撤销旧依据并受理新分析，乙的第 42 条记录依据失效。只有甲推进到第 18 代，乙保留旧版并提示复核。</desc>
+  <rect width="1120" height="720" fill="#fff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#152f47">
+    <rect x="28" y="22" width="1064" height="70" rx="14" fill="#152f47"/>
+    <text x="54" y="67" font-size="28" font-weight="600" fill="#fff">一份本振记录，影响两项调查</text>
+    <text x="1065" y="65" text-anchor="end" font-size="18" fill="#d6e9f8">QUANTUM HARNESS　/　v0.5</text>
+    <text x="34" y="131" font-size="19" fill="#38566f">两项调查都引用 B1。甲补入 B 批的 LO 读回值 6452 MHz，并申请复算。乙没有发出新命令。</text>
+    <rect x="344" y="157" width="432" height="397" rx="17" fill="#f1f5fa" stroke="#8ba8c4" stroke-dasharray="6 5" stroke-width="1.5"/>
+    <g font-size="19" font-weight="600" text-anchor="middle">
+      <text x="167" y="193" fill="#38566f">提交前</text>
+      <text x="560" y="193" fill="#1f5180">M09　同一写事务，分别推进任务序号</text>
+      <text x="953" y="193" fill="#38566f">各自恢复后的状态</text>
+    </g>
+    <rect x="28" y="220" width="278" height="138" rx="14" fill="#eef4fd"/>
+    <rect x="28" y="389" width="278" height="138" rx="14" fill="#eef4fd"/>
+    <rect x="364" y="220" width="392" height="138" rx="14" fill="#fff"/>
+    <rect x="364" y="389" width="392" height="138" rx="14" fill="#fff"/>
+    <rect x="814" y="220" width="278" height="138" rx="14" fill="#e4f6f0"/>
+    <rect x="814" y="389" width="278" height="138" rx="14" fill="#fff4df"/>
+    <g stroke="#536f88" stroke-width="2.5" fill="none">
+      <path d="M306 289H351 M756 289H801 M306 458H351 M756 458H801"/>
+    </g>
+    <path d="M361 289l-12 -6v12z M811 289l-12 -6v12z M361 458l-12 -6v12z M811 458l-12 -6v12z" fill="#536f88"/>
+    <g font-size="22" font-weight="600">
+      <text x="50" y="257" fill="#235492">甲　申请复算</text>
+      <text x="50" y="426" fill="#235492">乙　正在查看旧报告</text>
+      <text x="387" y="257">甲　序号 13–16</text>
+      <text x="387" y="426">乙　序号 42</text>
+      <text x="836" y="257" fill="#006d5d">甲　新报告已发布</text>
+      <text x="836" y="426" fill="#845109">乙　旧报告待复核</text>
+    </g>
+    <g font-size="18" fill="#39546a">
+      <text x="50" y="298">序号 12　·　第 17 代</text>
+      <text x="50" y="331">文件已领取，尚未派生</text>
+      <text x="50" y="467">序号 41　·　第 6 代</text>
+      <text x="50" y="500">依赖原配置 B1</text>
+      <text x="387" y="298">写入 B2，标记旧依据失效</text>
+      <text x="387" y="331">受理第 18 代，结束导入工作</text>
+      <text x="387" y="467">追加本任务的依据失效事件</text>
+      <text x="387" y="500">保留原文，不派生新分析</text>
+      <text x="836" y="298">序号 22　·　第 18 代</text>
+      <text x="836" y="331">经独立计算和发布核对</text>
+      <text x="836" y="467">序号 42　·　仍为第 6 代</text>
+      <text x="836" y="500">通知丢失也可按水位补读</text>
+    </g>
+    <rect x="28" y="580" width="1064" height="113" rx="14" fill="#f2f6fa"/>
+    <path d="M558 600V673" stroke="#bdcedc" stroke-width="1.5"/>
+    <g font-size="19" font-weight="600" fill="#214e79">
+      <text x="51" y="619">甲在序号 12 后取消，取消先提交</text>
+      <text x="583" y="619">甲在序号 16 后取消子分析，取消先于发布</text>
+    </g>
+    <g font-size="18">
+      <text x="51" y="660">保留 B1。没有第 18 代，乙的序号仍是 41。</text>
+      <text x="583" y="660">保留 B2。甲、乙旧版均待复核，旧作业不能补位。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "example_version": 2,
+  "synthetic": true,
+  "task_id": "compare-readout-dips",
+  "description": "仅列三项沙箱决策的相关字段。operation 表示工具动作，purpose 仅用于对应的分析用途，完整规格在原清单。第三项假定已进入外部工具准入评审。",
+  "cases": [
+    {
+      "phase": "P0",
+      "request": {
+        "call_id": "fit-01",
+        "tool": "grid-min-v1",
+        "input_refs": ["capture-A/R2", "capture-B/R2"],
+        "operation": "compare_dips",
+        "purpose": "update_current"
+      },
+      "resolved": {
+        "route": "builtin",
+        "policy_revision": 5,
+        "authorized_inputs": ["capture-A/R2", "capture-B/R2"],
+        "output": "candidate_analysis",
+        "network": "none",
+        "device_access": false
+      },
+      "decision": {
+        "status": "allowed",
+        "approval_required": false,
+        "os_sandbox": "not_applicable",
+        "may_export": false,
+        "may_publish_report": false
+      }
+    },
+    {
+      "phase": "P0",
+      "request": {
+        "call_id": "export-02",
+        "tool": "export_report",
+        "input_refs": ["report-V2"],
+        "target_ref": "selected-file-07",
+        "operation": "save_copy"
+      },
+      "resolved": {
+        "route": "brokered_file",
+        "policy_revision": 5,
+        "plan_id": "plan-export-02",
+        "output": "create_new",
+        "network": "none",
+        "device_access": false
+      },
+      "decision": {
+        "status": "pending",
+        "reason": "APPROVAL_REQUIRED",
+        "approval_id": "approval-export-02",
+        "launch_id": null,
+        "file_created": false
+      }
+    },
+    {
+      "phase": "external_tool_review",
+      "request": {
+        "call_id": "fit-03",
+        "tool": "registered-python-fit-v1",
+        "input_refs": ["capture-A/R2", "capture-B/R2"],
+        "operation": "fit_resonator",
+        "purpose": "compare"
+      },
+      "resolved": {
+        "route": "isolated_process",
+        "policy_revision": 5,
+        "required": ["read_selected_only", "write_scratch_only", "network_denied", "devices_denied", "bounded_resources", "process_tree_control"],
+        "capabilities": {
+          "read_selected_only": "satisfied",
+          "write_scratch_only": "satisfied",
+          "network_denied": "unknown",
+          "devices_denied": "satisfied",
+          "bounded_resources": "satisfied",
+          "process_tree_control": "satisfied"
+        }
+      },
+      "decision": {
+        "status": "denied",
+        "reason": "ISOLATION_UNAVAILABLE",
+        "missing_or_unknown": ["network_denied"],
+        "launch_id": null,
+        "external_code_started": false,
+        "allow_unconfined_retry": false
+      }
+    }
+  ]
+}

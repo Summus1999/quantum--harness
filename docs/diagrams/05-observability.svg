@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2080" height="1432" viewBox="0 0 1040 716" role="img" aria-labelledby="title desc">
+  <title id="title">M09 存储与 M10 可观测性</title>
+  <desc id="desc">业务事件与大文件分开保存，按引用关联。采集时间和软件处理顺序分别展示。报告按版本可追溯，重载时恢复快照，按序补齐缺失的事件。</desc>
+  <rect width="1040" height="716" fill="#ffffff"/>
+  <g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#132c43">
+    <rect x="32" y="29" width="7" height="34" rx="3" fill="#008575"/>
+    <text x="54" y="56" font-size="32" font-weight="600">一份报告，两条时间线</text>
+    <text x="1006" y="52" font-family="Arial, sans-serif" font-size="17" letter-spacing="2" text-anchor="end" fill="#536b81">QUANTUM HARNESS　05 / 06</text>
+    <rect x="32" y="90" width="976" height="186" rx="16" fill="#152f47"/>
+    <text x="56" y="129" font-size="24" font-weight="600" fill="#ffffff">M09　数据持久化</text>
+    <text x="981" y="128" text-anchor="end" font-size="18" fill="#d5e4ef">本地单写 · 事务提交后发布</text>
+    <g fill="#ffffff">
+      <rect x="56" y="149" width="373" height="103" rx="12"/>
+      <rect x="611" y="149" width="373" height="103" rx="12"/>
+    </g>
+    <g font-size="21" font-weight="600" text-anchor="middle">
+      <text x="242" y="190">SQLite · 事件与索引</text>
+      <text x="798" y="190">本地内容文件</text>
+    </g>
+    <g font-size="18" fill="#50667b" text-anchor="middle">
+      <text x="242" y="226">命令回执 · 任务事件 · 证据版本</text>
+      <text x="798" y="226">原始 I/Q · 曲线数据 · 分析产物</text>
+    </g>
+    <path d="M429 210H597" stroke="#9fc8e4" stroke-width="2.5"/>
+    <path d="M608 210l-12 -6v12z" fill="#9fc8e4"/>
+    <text x="520" y="195" font-size="18" text-anchor="middle" fill="#ffffff">按摘要引用</text>
+    <path d="M242 276V314 M798 276V314" stroke="#00796c" stroke-width="2.5"/>
+    <path d="M242 324l-6 -12h12z M798 324l-6 -12h12z" fill="#00796c"/>
+    <g font-size="18" fill="#006e60">
+      <text x="259" y="308">已提交的记录</text>
+      <text x="815" y="308">按需取片段</text>
+    </g>
+    <rect x="32" y="327" width="976" height="252" rx="16" fill="#f1f6fa"/>
+    <text x="56" y="365" font-size="23" font-weight="600">M10　可观测性与视图</text>
+    <text x="981" y="364" text-anchor="end" font-size="18" fill="#50667b">示例 · A 先采集，B 先导入</text>
+    <path d="M56 382H983 M56 476H983" stroke="#d5e0e9" stroke-width="1.5"/>
+    <text x="56" y="421" font-size="21" font-weight="600" fill="#00796c">实验时间</text>
+    <text x="56" y="450" font-size="17" fill="#50667b">按采集时间</text>
+    <text x="56" y="516" font-size="21" font-weight="600" fill="#235492">执行顺序</text>
+    <text x="56" y="545" font-size="17" fill="#50667b">按任务事件序号</text>
+    <path d="M256 441H960" stroke="#60a99c" stroke-width="2.5"/>
+    <path d="M971 441l-12 -6v12z" fill="#60a99c"/>
+    <path d="M256 536H960" stroke="#7fa5d0" stroke-width="2.5"/>
+    <path d="M971 536l-12 -6v12z" fill="#7fa5d0"/>
+    <g fill="#00796c">
+      <circle cx="357" cy="441" r="7"/><circle cx="742" cy="441" r="7"/>
+    </g>
+    <g fill="#2962a5">
+      <circle cx="300" cy="536" r="7"/><circle cx="490" cy="536" r="7"/>
+      <circle cx="680" cy="536" r="7"/><circle cx="870" cy="536" r="7"/>
+    </g>
+    <g text-anchor="middle" font-size="19">
+      <text x="357" y="422">采集 A · 配置 A</text>
+      <text x="742" y="422">采集 B · 配置 B</text>
+      <text x="300" y="517">导入 B</text>
+      <text x="490" y="517">导入 A</text>
+      <text x="680" y="517">补录 B 本振</text>
+      <text x="870" y="517">生成新报告</text>
+    </g>
+    <rect x="32" y="600" width="474" height="95" rx="14" fill="#e6f6f1"/>
+    <rect x="523" y="600" width="485" height="95" rx="14" fill="#eef4fd"/>
+    <g font-size="20" font-weight="600">
+      <text x="54" y="633" fill="#006e60">恢复视图</text>
+      <text x="545" y="633" fill="#235492">性能诊断</text>
+    </g>
+    <g font-size="18">
+      <text x="54" y="670">读取快照　→　补齐事件　→　显示报告</text>
+      <text x="545" y="670">排队耗时　·　分析耗时　·　绘制延迟　·　内存</text>
+    </g>
+  </g>
+</svg>
