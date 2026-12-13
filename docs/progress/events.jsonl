@@ -1,3 +1,4 @@
 {"at":"2026-12-13T09:36:53.857Z","id":"QH-101","op":"start","by":"Codex","requires":[]}
 {"at":"2026-12-13T10:19:52.485Z","id":"QH-101","op":"note","by":"Codex","note":"项目内 rustc 和 cargo 均为 1.100.1。已完成两组样例加载和答案隔离，10 项集成测试通过，准备从干净检出复跑。"}
 {"at":"2026-12-13T10:21:28.267Z","id":"QH-101","op":"submit","by":"Codex","requires":[],"commit":"cfbaf085b79f493cd5e0a07abc2d6476901e0fda","digest":"a479806a0c5df22387aaf928ce229859683a60a05df436a48de894e1ce5ad8eb"}
+{"at":"2026-12-13T11:21:00.247Z","id":"QH-101","op":"accept","by":"Codex","requires":[],"note":"自验通过 3/3。干净检出重跑 10/10，8 个场景删除答案后输入一致。逐点核对 210 对整数 I/Q 和 2898 个合成样本。复核材料见 docs/progress/reviews/QH-101-01。","digest":"a479806a0c5df22387aaf928ce229859683a60a05df436a48de894e1ce5ad8eb"}
