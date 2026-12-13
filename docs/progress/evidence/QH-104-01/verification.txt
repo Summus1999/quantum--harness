@@ -1,0 +1,385 @@
+independent clone, clean Git checkout, no target or .tools, CARGO_NET_OFFLINE=true
+
+$ git rev-parse HEAD
+fa641620a70fadaf8b49e353604c6e01aca09ef6
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B7131
+
+$ uname -m
+arm64
+
+$ node -v
+v24.22.3
+
+$ rustc -Vv
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+
+$ cargo -V
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+$ cargo fmt --version
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+
+$ cargo clippy --version
+clippy 0.1.100 (20ddd01716 2026-11-25)
+
+$ shasum -a 256 Cargo.lock docs/design/examples/mixed-evidence.json docs/design/examples/readout-comparison.json
+fc13b390b2189d161f415a12d212b06fd91784bf278893c2b2bec4e3fab66994  Cargo.lock
+2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7  docs/design/examples/mixed-evidence.json
+36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055  docs/design/examples/readout-comparison.json
+$ cat src/science/method.rs src/science/grid_min.rs src/science/grid_min/numeric.rs | shasum -a 256
+b416e09fad2b93b07cfeb838dcd6b552494a59f12a45c2d3d80660d0744f41ea  -
+
+$ cargo fmt --all -- --check
+
+$ cargo tree --locked --edges normal
+quantum-engine v0.1.0 (<checkout>)
+├── sha2 v0.11.3
+│   ├── cfg-if v1.0.5
+│   ├── cpufeatures v0.3.2
+│   │   └── libc v0.2.191
+│   └── digest v0.11.3
+│       ├── block-buffer v0.12.2
+│       │   └── hybrid-array v0.4.16
+│       │       └── typenum v1.20.1
+│       └── crypto-common v0.2.2
+│           └── hybrid-array v0.4.16 (*)
+└── time v0.3.55
+    ├── deranged v0.5.9
+    ├── num-conv v0.2.2
+    ├── powerfmt v0.2.1
+    └── time-core v0.1.9
+
+$ cargo test --locked
+   Compiling typenum v1.20.1
+   Compiling proc-macro2 v1.0.107
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling cpufeatures v0.3.2
+   Compiling zmij v1.0.23
+   Compiling powerfmt v0.2.1
+   Compiling num-conv v0.2.2
+   Compiling serde v1.0.230
+   Compiling time-core v0.1.9
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.157
+   Compiling deranged v0.5.9
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling time v0.3.55
+   Compiling block-buffer v0.12.2
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling syn v3.0.10
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<checkout>)
+   Compiling serde_derive v1.0.230
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.38s
+     Running unittests src/lib.rs (target/debug/build/quantum-engine/4104326430d1e1b9/out/quantum_engine-4104326430d1e1b9)
+
+running 1 test
+test science::canonical::tests::every_rule_version_participates_in_the_spec_digest ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/7f55bc1f983086b6/out/analysis_spec-7f55bc1f983086b6)
+
+running 18 tests
+test both_directions_can_coexist_and_permutation_is_significant ... ok
+test grants_are_per_capture_and_also_cover_materialized_traces ... ok
+test five_ordered_questions_and_ambiguous_evidence_survive_freezing ... ok
+test malformed_traces_and_ambiguous_channel_keys_are_rejected ... ok
+test batches_must_be_distinct_and_rebound_before_swapping ... ok
+test half_open_windows_use_only_the_exact_override_even_without_lo ... ok
+test authorized_but_missing_observations_do_not_shift_subsequent_requests ... ok
+test frozen_input_owns_its_data_and_binds_float_bits ... ok
+test invalid_coordinates_ranges_and_effective_index_bounds ... ok
+test empty_unknown_wrong_arity_and_duplicate_quantities_name_the_bad_slot ... ok
+test duplicate_out_of_scope_and_untyped_overrides_are_rejected ... ok
+test missing_is_distinct_from_zero_for_bias_lo_and_shared_reference ... ok
+test missing_lo_stability_is_distinct_from_confirmed_true_and_false ... ok
+test method_parameter_and_all_rule_versions_fail_closed ... ok
+test reversed_pair_changes_only_the_requested_direction_and_digests ... ok
+test missing_power_or_plane_keeps_the_other_conditions_and_all_five_requests ... ok
+test rereading_and_changing_work_ids_or_answers_does_not_change_science ... ok
+test changing_one_input_or_revision_affects_only_manifest_identity ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/capture_references.rs (target/debug/build/quantum-engine/4b4b8cf37d6c73d6/out/capture_references-4b4b8cf37d6c73d6)
+
+running 17 tests
+test decimal_to_hz_is_exact_at_i64_boundaries ... ok
+test absent_acquisition_time_cannot_be_replaced_with_readback_time ... ok
+test conflicting_ids_gaps_and_port_overlap_do_not_contaminate_other_traces ... ok
+test direct_rf_is_not_mixed_again_and_unverified_rf_is_not_promoted ... ok
+test changing_fixture_answers_cannot_change_bindings_or_references ... ok
+test missing_port_and_identical_device_aliases_block_only_dependent_questions ... ok
+test reverse_import_preserves_revisions_candidates_and_original_observations ... ok
+test physical_identity_is_scoped_to_lab_and_chip_but_survives_remounting ... ok
+test both_fixtures_agree_at_the_recorded_r2_coordinate ... ok
+test history_and_axis_provenance_are_bound_even_for_identical_ticks ... ok
+test rf_override_excludes_shared_lo_cancellation_for_that_channel_only ... ok
+test missing_scope_source_or_invalid_clock_never_infers_device_from_channel_name ... ok
+test shared_lo_requires_positive_evidence_and_the_upper_sideband_contract ... ok
+test time_zone_boundaries_and_history_order_are_resolved_per_capture ... ok
+test readback_at_end_or_without_evidence_cannot_fall_back_to_shared_lo ... ok
+test sharing_must_cover_both_members_of_the_ordered_pair_in_this_capture ... ok
+test three_reference_cases_keep_966_samples_and_all_ordered_slots ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/grid_min.rs (target/debug/build/quantum-engine/3a891bee773939ab/out/grid_min-3a891bee773939ab)
+
+running 19 tests
+test integer_tie_retains_both_codes_and_does_not_disqualify_other_channels ... ok
+test bounds_participate_in_the_input_digest_and_can_change_the_decision ... ok
+test answers_do_not_affect_the_dip_but_an_observed_sample_does ... ok
+test integer_fixture_selects_the_unique_interior_sample_before_scaling ... ok
+test decimal_scales_do_not_use_binary_equality_or_drop_q ... ok
+test decoder_or_provenance_cannot_silently_assert_exact_floats ... ok
+test a_late_lower_upper_bound_eliminates_noncompeting_points ... ok
+test frequency_windows_wait_for_location_without_falling_back_to_all_samples ... ok
+test an_exact_tie_is_distinct_from_a_rounded_equality ... ok
+test generated_responses_find_grid_indices_without_centers_even_when_lo_is_missing ... ok
+test effective_half_open_window_controls_edges_and_preserves_original_indices ... ok
+test mask_and_invalid_axis_are_not_skipped_to_manufacture_a_minimum ... ok
+test squaring_negative_and_zero_crossing_intervals_uses_extrema ... ok
+test signed_int16_extremes_are_widened_and_repeated_highs_do_not_tie_the_dip ... ok
+test truncated_bounded_samples_are_rejected_before_indexing ... ok
+test raw_axis_type_and_access_scope_are_not_inferred ... ok
+test invalid_or_missing_numeric_evidence_is_bound_to_the_failing_position ... ok
+test strict_separation_is_required_even_when_intervals_only_touch ... ok
+test malformed_or_unrepresentable_scales_block_output ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/sweep_inputs.rs (target/debug/build/quantum-engine/f7c8ff00d10a9f38/out/sweep_inputs-f7c8ff00d10a9f38)
+
+running 10 tests
+test mixed_42_points_keep_integer_codes_and_ambiguous_identity ... ok
+test invalid_replacement_cannot_invent_an_input_field - should panic ... ok
+test readout_966_points_follow_the_axis_and_complex_response_on_both_sides ... ok
+test empty_captures_and_short_complex_data_identify_the_failing_trace ... ok
+test readout_missing_metadata_does_not_change_samples_or_other_cases ... ok
+test all_four_replacements_are_independent_from_the_original_and_each_other ... ok
+test changing_mixed_answers_has_no_effect_but_changing_a_sample_does ... ok
+test inconsistent_iq_axis_or_mask_is_rejected_without_truncation ... ok
+test changing_all_readout_answers_leaves_each_analysis_input_identical ... ok
+test generator_centers_affect_only_generated_samples ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests quantum_engine
+
+running 2 tests
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 76) - compile fail ... ok
+test src/science/manifest.rs - science::manifest::AnalysisManifest (line 82) - compile fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+$ cargo test --locked --test grid_min -- --show-output --test-threads=1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/grid_min.rs (target/debug/build/quantum-engine/3a891bee773939ab/out/grid_min-3a891bee773939ab)
+
+running 19 tests
+test a_late_lower_upper_bound_eliminates_noncompeting_points ... ok
+test an_exact_tie_is_distinct_from_a_rounded_equality ... ok
+test answers_do_not_affect_the_dip_but_an_observed_sample_does ... ok
+test bounds_participate_in_the_input_digest_and_can_change_the_decision ... ok
+test decimal_scales_do_not_use_binary_equality_or_drop_q ... ok
+test decoder_or_provenance_cannot_silently_assert_exact_floats ... ok
+test effective_half_open_window_controls_edges_and_preserves_original_indices ... ok
+test frequency_windows_wait_for_location_without_falling_back_to_all_samples ... ok
+test generated_responses_find_grid_indices_without_centers_even_when_lo_is_missing ... ok
+test integer_fixture_selects_the_unique_interior_sample_before_scaling ... ok
+test integer_tie_retains_both_codes_and_does_not_disqualify_other_channels ... ok
+test invalid_or_missing_numeric_evidence_is_bound_to_the_failing_position ... ok
+test malformed_or_unrepresentable_scales_block_output ... ok
+test mask_and_invalid_axis_are_not_skipped_to_manufacture_a_minimum ... ok
+test raw_axis_type_and_access_scope_are_not_inferred ... ok
+test signed_int16_extremes_are_widened_and_repeated_highs_do_not_tie_the_dip ... ok
+test squaring_negative_and_zero_crossing_intervals_uses_extrema ... ok
+test strict_separation_is_required_even_when_intervals_only_touch ... ok
+test truncated_bounded_samples_are_rejected_before_indexing ... ok
+
+successes:
+
+---- a_late_lower_upper_bound_eliminates_noncompeting_points stdout ----
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 9.0 }, runner_up: Interval { lower: 4.0, upper: 25.0 } }, candidates: [Candidate { index: 1, power: Interval { lower: 1.0, upper: 81.0 } }, Candidate { index: 4, power: Interval { lower: 4.0, upper: 9.0 } }], tie_count: None })
+
+---- an_exact_tie_is_distinct_from_a_rounded_equality stdout ----
+tied_minimum at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 50.0, upper: 50.0 }, runner_up: Interval { lower: 50.0, upper: 50.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 50.0, upper: 50.0 } }, Candidate { index: 3, power: Interval { lower: 50.0, upper: 50.0 } }], tie_count: Some(2) })
+tied_minimum at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.049999999999999996, upper: 0.05000000000000001 }, runner_up: Interval { lower: 0.049999999999999996, upper: 0.05000000000000001 } }, candidates: [Candidate { index: 2, power: Interval { lower: 0.049999999999999996, upper: 0.05000000000000001 } }, Candidate { index: 3, power: Interval { lower: 0.049999999999999996, upper: 0.05000000000000001 } }], tie_count: Some(2) })
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 1.0 }, runner_up: Interval { lower: 1.0, upper: 1.0000000000000002 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 1.0 } }, Candidate { index: 3, power: Interval { lower: 1.0, upper: 1.0000000000000002 } }], tie_count: None })
+
+---- bounds_participate_in_the_input_digest_and_can_change_the_decision stdout ----
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 4.0 }, runner_up: Interval { lower: 4.0, upper: 4.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 4.0 } }, Candidate { index: 3, power: Interval { lower: 4.0, upper: 4.0 } }], tie_count: None })
+
+---- decoder_or_provenance_cannot_silently_assert_exact_floats stdout ----
+missing_bounds at Some(47), valid=0 stats=None
+missing_bounds at Some(0), valid=0 stats=None
+
+---- effective_half_open_window_controls_edges_and_preserves_original_indices stdout ----
+edge_minimum at Some(2), valid=5 stats=Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) })
+edge_minimum at Some(2), valid=3 stats=Some(Statistics { comparison: Integer { minimum: 5, runner_up: 50 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) })
+too_few_points at None, valid=2 stats=None
+too_few_points at None, valid=1 stats=None
+
+---- generated_responses_find_grid_indices_without_centers_even_when_lo_is_missing stdout ----
+case full manifest=221de1b14765417f3485e7fe974dda97e530833089cf11c42b16abddee53a697
+A/R1 0..161 valid=161 Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 }, runner_up: Interval { lower: 0.09900990099009903, upper: 0.09900990099009906 } }, candidates: [Candidate { index: 80, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }], tie_count: Some(1) }) dip=Some(Dip { index: 80, coordinate: IfHz, hz: 30000000, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }) quality=[]
+A/R2 0..161 valid=161 Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 }, runner_up: Interval { lower: 0.09900990099009903, upper: 0.09900990099009906 } }, candidates: [Candidate { index: 80, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }], tie_count: Some(1) }) dip=Some(Dip { index: 80, coordinate: IfHz, hz: 50000000, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }) quality=[]
+A/R3 0..161 valid=161 Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 }, runner_up: Interval { lower: 0.09900990099009903, upper: 0.09900990099009906 } }, candidates: [Candidate { index: 80, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }], tie_count: Some(1) }) dip=Some(Dip { index: 80, coordinate: IfHz, hz: 70000000, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }) quality=[]
+B/R1 0..161 valid=161 Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 }, runner_up: Interval { lower: 0.09900990099009903, upper: 0.09900990099009906 } }, candidates: [Candidate { index: 40, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }], tie_count: Some(1) }) dip=Some(Dip { index: 40, coordinate: IfHz, hz: 28000000, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }) quality=[]
+B/R2 0..161 valid=161 Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 }, runner_up: Interval { lower: 0.09900990099009903, upper: 0.09900990099009906 } }, candidates: [Candidate { index: 47, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }], tie_count: Some(1) }) dip=Some(Dip { index: 47, coordinate: IfHz, hz: 48350000, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }) quality=[]
+B/R3 0..161 valid=161 Some(Statistics { comparison: Bounded { minimum: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 }, runner_up: Interval { lower: 0.09900990099009903, upper: 0.09900990099009906 } }, candidates: [Candidate { index: 40, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }], tie_count: Some(1) }) dip=Some(Dip { index: 40, coordinate: IfHz, hz: 68000000, power: Interval { lower: 0.09000000000000002, upper: 0.09000000000000004 } }) quality=[]
+
+---- integer_fixture_selects_the_unique_interior_sample_before_scaling stdout ----
+case mixed manifest=2cf0f4d33a23c0bc22aa3aeb9cc556a009821ec540e67c40309cdbc941fb4d3f
+A/R1 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 4, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 4, coordinate: IfHz, hz: 30000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+A/R2 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 4, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 4, coordinate: IfHz, hz: 50000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+A/R3 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 4, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 4, coordinate: IfHz, hz: 70000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+B/R1 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 2, coordinate: IfHz, hz: 28000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+B/R2 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 2, coordinate: IfHz, hz: 48350000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+B/R3 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 2, coordinate: IfHz, hz: 68000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+
+---- integer_tie_retains_both_codes_and_does_not_disqualify_other_channels stdout ----
+case integer_tie manifest=41311de4332b492b337e9d90bb84c78e4d64177ef9b77f296d776ec482a9fd6a
+A/R1 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 4, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 4, coordinate: IfHz, hz: 30000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+A/R2 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 4, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 4, coordinate: IfHz, hz: 50000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+A/R3 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 4, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 4, coordinate: IfHz, hz: 70000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+B/R1 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 2, coordinate: IfHz, hz: 28000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+B/R2 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 50, runner_up: 50 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.49999999999999983, upper: 0.5000000000000003 } }, Candidate { index: 3, power: Interval { lower: 0.49999999999999983, upper: 0.5000000000000003 } }], tie_count: Some(2) }) dip=None quality=["tied_minimum"]
+B/R3 0..7 valid=7 Some(Statistics { comparison: Integer { minimum: 5, runner_up: 37 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }], tie_count: Some(1) }) dip=Some(Dip { index: 2, coordinate: IfHz, hz: 68000000, power: Interval { lower: 0.04999999999999998, upper: 0.05000000000000003 } }) quality=[]
+tied_minimum at None, valid=7 stats=Some(Statistics { comparison: Integer { minimum: 50, runner_up: 50 }, candidates: [Candidate { index: 2, power: Interval { lower: 0.49999999999999983, upper: 0.5000000000000003 } }, Candidate { index: 3, power: Interval { lower: 0.49999999999999983, upper: 0.5000000000000003 } }], tie_count: Some(2) })
+
+---- invalid_or_missing_numeric_evidence_is_bound_to_the_failing_position stdout ----
+missing_bounds at Some(3), valid=6 stats=None
+non_finite at Some(3), valid=6 stats=None
+non_finite at Some(3), valid=6 stats=None
+numeric_range at Some(3), valid=6 stats=None
+numeric_range at Some(3), valid=6 stats=None
+numeric_range at Some(3), valid=6 stats=None
+invalid_bounds at Some(3), valid=6 stats=None
+invalid_bounds at Some(3), valid=6 stats=None
+invalid_bounds at Some(3), valid=6 stats=None
+invalid_bounds at Some(3), valid=6 stats=None
+
+---- malformed_or_unrepresentable_scales_block_output stdout ----
+invalid_scale at None, valid=0 stats=None
+invalid_scale at None, valid=0 stats=None
+invalid_scale at None, valid=0 stats=None
+invalid_scale at None, valid=0 stats=None
+invalid_scale at None, valid=0 stats=None
+invalid_scale at None, valid=0 stats=None
+numeric_range at None, valid=0 stats=None
+numeric_range at None, valid=0 stats=None
+
+---- mask_and_invalid_axis_are_not_skipped_to_manufacture_a_minimum stdout ----
+negative_frequency at Some(0), valid=3 stats=None
+non_increasing_axis at Some(3), valid=3 stats=None
+non_increasing_axis at Some(4), valid=3 stats=None
+invalid_point at Some(5), valid=3 stats=None
+invalid_point at Some(2), valid=6 stats=None
+
+---- signed_int16_extremes_are_widened_and_repeated_highs_do_not_tie_the_dip stdout ----
+widened extrema Some(Statistics { comparison: Integer { minimum: 2147418113, runner_up: 2147483648 }, candidates: [Candidate { index: 3, power: Interval { lower: 2147418113.0, upper: 2147418113.0 } }], tie_count: Some(1) })
+tied_minimum at None, valid=7 stats=Some(Statistics { comparison: Integer { minimum: 2147483648, runner_up: 2147483648 }, candidates: [Candidate { index: 0, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }, Candidate { index: 1, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }, Candidate { index: 2, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }, Candidate { index: 3, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }, Candidate { index: 4, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }, Candidate { index: 5, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }, Candidate { index: 6, power: Interval { lower: 2147483648.0, upper: 2147483648.0 } }], tie_count: Some(7) })
+
+---- strict_separation_is_required_even_when_intervals_only_touch stdout ----
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 4.0 }, runner_up: Interval { lower: 4.0, upper: 9.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 4.0 } }, Candidate { index: 3, power: Interval { lower: 4.0, upper: 9.0 } }], tie_count: None })
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 4.410000000000001 }, runner_up: Interval { lower: 4.0, upper: 9.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 4.410000000000001 } }, Candidate { index: 3, power: Interval { lower: 4.0, upper: 9.0 } }], tie_count: None })
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 4.0 }, runner_up: Interval { lower: 1.0, upper: 4.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 4.0 } }, Candidate { index: 3, power: Interval { lower: 1.0, upper: 4.0 } }], tie_count: None })
+precision_unresolved at None, valid=7 stats=Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 4.0 }, runner_up: Interval { lower: 4.0, upper: 16.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 16.0 } }, Candidate { index: 3, power: Interval { lower: 4.0, upper: 4.0 } }], tie_count: None })
+strict separation Some(Statistics { comparison: Bounded { minimum: Interval { lower: 1.0, upper: 4.0 }, runner_up: Interval { lower: 4.000000000000002, upper: 9.0 } }, candidates: [Candidate { index: 2, power: Interval { lower: 1.0, upper: 4.0 } }], tie_count: Some(1) })
+
+
+successes:
+    a_late_lower_upper_bound_eliminates_noncompeting_points
+    an_exact_tie_is_distinct_from_a_rounded_equality
+    answers_do_not_affect_the_dip_but_an_observed_sample_does
+    bounds_participate_in_the_input_digest_and_can_change_the_decision
+    decimal_scales_do_not_use_binary_equality_or_drop_q
+    decoder_or_provenance_cannot_silently_assert_exact_floats
+    effective_half_open_window_controls_edges_and_preserves_original_indices
+    frequency_windows_wait_for_location_without_falling_back_to_all_samples
+    generated_responses_find_grid_indices_without_centers_even_when_lo_is_missing
+    integer_fixture_selects_the_unique_interior_sample_before_scaling
+    integer_tie_retains_both_codes_and_does_not_disqualify_other_channels
+    invalid_or_missing_numeric_evidence_is_bound_to_the_failing_position
+    malformed_or_unrepresentable_scales_block_output
+    mask_and_invalid_axis_are_not_skipped_to_manufacture_a_minimum
+    raw_axis_type_and_access_scope_are_not_inferred
+    signed_int16_extremes_are_widened_and_repeated_highs_do_not_tie_the_dip
+    squaring_negative_and_zero_crossing_intervals_uses_extrema
+    strict_separation_is_required_even_when_intervals_only_touch
+    truncated_bounded_samples_are_rejected_before_indexing
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+$ cargo clippy --all-targets --locked -- -D warnings
+    Checking typenum v1.20.1
+    Checking cfg-if v1.0.5
+    Checking time-core v0.1.9
+    Checking powerfmt v0.2.1
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking libc v0.2.191
+    Checking serde_core v1.0.230
+    Checking zmij v1.0.23
+    Checking memchr v2.8.4
+    Checking itoa v1.0.19
+    Checking cpufeatures v0.3.2
+    Checking hybrid-array v0.4.16
+    Checking time v0.3.55
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.2
+    Checking serde_json v1.0.157
+    Checking serde v1.0.230
+    Checking digest v0.11.3
+    Checking sha2 v0.11.3
+    Checking quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.21s
+
+$ cargo doc --locked --no-deps
+ Documenting quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+   Generated <checkout>/target/doc/quantum_engine/index.html
+
+$ node --test scripts/progress.test.mjs
+✔ 验收计数、前置阶段、阻塞与流水只追加 (554.553459ms)
+✔ 缺证、伪造条件、失败退回、重验与证据被改动 (636.125459ms)
+✔ 设计和样例变更后，已验收与待验收的卡都需复验 (672.483833ms)
+✔ 禁止环、缺失的联审和手改的看板 (160.191833ms)
+✔ 新增的前置条件不改写历史，卡片暂停计入进度 (682.989667ms)
+✔ 依序走完五阶段，混用构建无法放行，重开会撤回下游通过状态 (5481.348125ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8218.445625
+
+$ node scripts/progress.mjs check
+管理数据校验通过 · 30 张卡 · 78 项条件 · 20 条流水。产品验收请另查 gate。
+
+$ node scripts/progress.mjs check 7320c41
+管理数据校验通过 · 30 张卡 · 78 项条件 · 20 条流水。产品验收请另查 gate。
+clean checkout after verification, all steps exited 0

@@ -1,0 +1,33 @@
+{
+  "task": "QH-104",
+  "attempt": 1,
+  "basis": "61f1b7d10cf99f601b1d4b14113dbbc343d4f6ddf1f5f283a617856926c27705",
+  "commit": "fa641620a70fadaf8b49e353604c6e01aca09ef6",
+  "build": "quantum-engine 0.1.0 · Cargo test profile · aarch64-apple-darwin。Cargo.lock SHA-256 fc13b390b2189d161f415a12d212b06fd91784bf278893c2b2bec4e3fab66994。grid-min-v1 登记、提取和区间运算源码合计 SHA-256 b416e09fad2b93b07cfeb838dcd6b552494a59f12a45c2d3d80660d0744f41ea。",
+  "environment": "macOS 27.2.1 (26B7131) arm64，rustc 与 cargo 1.100.1，rustfmt 1.11.0，Clippy 0.1.100，Node.js 24.22.3。sha2 0.11.3，time 0.3.55。数值环境 iq-order-v2/binary64。",
+  "inputs": "mixed-evidence.json SHA-256 2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7。readout-comparison.json SHA-256 36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055。科学清单 SHA-256 分别为 full 221de1b14765417f3485e7fe974dda97e530833089cf11c42b16abddee53a697，mixed 2cf0f4d33a23c0bc22aa3aeb9cc556a009821ec540e67c40309cdbc941fb4d3f，integer_tie 41311de4332b492b337e9d90bb84c78e4d64177ef9b77f296d776ec482a9fd6a。",
+  "load": "两批三路，每路 7 个 int16 I/Q 点或 161 个合成复响应。原例、integer_tie、三种频率参照、极值、非等比缩放、显式误差界和异常输入。常规测试默认并发，取证单线程。",
+  "cache": "本地独立克隆，初始无 target 和 .tools。CARGO_NET_OFFLINE=true，在空构建目录用检出外的项目工具链和锁定依赖重建。取证复用编译产物，无科学缓存。",
+  "steps": "在仓库根目录按 README 设置环境，git clone --local --no-hardlinks --no-checkout 后检出本记录 commit。记录版本和输入 SHA-256，执行 cargo fmt --all -- --check、cargo tree --locked --edges normal、cargo test --locked、cargo test --locked --test grid_min -- --show-output --test-threads=1、cargo clippy --all-targets --locked -- -D warnings、RUSTDOCFLAGS=\"-D warnings\" cargo doc --locked --no-deps、node --test scripts/progress.test.mjs、node scripts/progress.mjs check、node scripts/progress.mjs check 7320c41。前后 git status --porcelain --untracked-files=all 为空。",
+  "deviations": "无验收偏差。Rust 共 67 项通过，含 QH-104 的 19 项，管理测试 6/6。仿真按冻结的二进制采样值比较。未定位的频率窗明确返回 WindowUnresolved，实际选点和缓存由 QH-105 验收。",
+  "checks": [
+    {
+      "expected": "原例 A、B 各路最小点为索引 4、2，原始平方和均为 5。int16 极值先扩宽再平方，无溢出。",
+      "actual": "integer_fixture 验证 A 三路索引均为 4，B 三路均为 2，原始最小平方和 5，次小 37，物理幅度平方区间包含 0.05。signed_int16_extremes 核对 2147418113 与 2147483648 的次序，极值全相等时保留七个候选。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "integer_tie 的 (1,7) 与 (5,5) 平方和均为 50。保留索引 2、3，标记 tied_minimum，唯一索引为空。",
+      "actual": "integer_tie 验证 B/R2 的 (1,7) 与 (5,5) 最低平方和同为 50，对应索引 2、3，并列数 2，tied_minimum，dip=None。B/R1 仍为索引 2。物理区间覆盖 0.50。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "浮点下仅在一个候选上界严格小于其余下界时判唯一。不能证明并列且区间接触或重叠时标记 precision_unresolved。缺可靠界、非有限值、无效点或边缘最小均不出正式谷底。",
+      "actual": "strict_separation 验证 [1,4] 和 [4,9] 接触、重叠和相同非退化界均为 precision_unresolved。仅第二个下界提高到 4.000000000000002 时首点胜出。invalid_or_missing、mask_and_invalid、effective_half_open 等确认缺界、无效点、非有限值、非递增轴、数值越界和边缘最小均无谷底。966 点三种参照下 A 为 80/80/80，B 为 40/47/40，R2 的 IF 变化为 −1650000 Hz。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    }
+  ]
+}
