@@ -1,0 +1,77 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "description": "补录 B 的本振并复算。按事务展示事件中影响视图的字段。组头的 task_id 和 commit_end_seq 适用于组内每项。省略时间、事件唯一标识、摘要原文和工具运行细节。不是 IPC 帧。",
+  "history_epoch": "history-demo",
+  "before": [
+    {"task_id":"T-A","seq":"10","target_id":"main","generation":"17","report_revision":"A-V1","config_revision":"B1"},
+    {"task_id":"T-B","seq":"41","target_id":"main","generation":"6","report_revision":"B-V6","config_revision":"B1"}
+  ],
+  "request": {
+    "task_id":"T-A","command_id":"C1","op":"import_correction",
+    "args":{"capture_id":"B","file_ref":"selected-7","source_id":"source-7","target_id":"main"},
+    "expected":{"config_revision":"B1","generation":"17"}
+  },
+  "commits": [
+    {
+      "transaction":"accept-import",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"11","events":[
+          {"seq":"11","type":"import.accepted","command_id":"C1","work_id":"W-import"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"claim-import",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"12","events":[
+          {"seq":"12","type":"work.started","work_id":"W-import"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"revise-and-derive",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"16","events":[
+          {"seq":"13","type":"config.revised","command_id":"C1","capture_id":"B","parent_revision":"B1","config_revision":"B2","lo_readback_hz":6452000000},
+          {"seq":"14","type":"dependency.invalidated","target_id":"main","report_revision":"A-V1","reason":"config_changed"},
+          {"seq":"15","type":"analysis.accepted","work_id":"W-analysis","parent_work_id":"W-import","target_id":"main","generation":"18","analysis_id":"analysis-18","compute_attempt_id":"compute-1","config_revision":"B2"},
+          {"seq":"16","type":"work.finished","work_id":"W-import","state":"derived","child_work_id":"W-analysis"}
+        ]},
+        {"task_id":"T-B","commit_end_seq":"42","events":[
+          {"seq":"42","type":"dependency.invalidated","target_id":"main","report_revision":"B-V6","reason":"config_changed"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"claim-analysis",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"17","events":[
+          {"seq":"17","type":"work.started","work_id":"W-analysis","compute_attempt_id":"compute-1"}
+        ]}
+      ]
+    },
+    {
+      "transaction":"publish",
+      "groups":[
+        {"task_id":"T-A","commit_end_seq":"21","events":[
+          {"seq":"18","type":"analysis.finished","analysis_id":"analysis-18","compute_attempt_id":"compute-1","result_ref":"result-18"},
+          {"seq":"19","type":"claim.recorded","claim_id":"c-rf-r2","analysis_id":"analysis-18","quantity":"rf_dip_change","channels":["R2"],"status":"supported","order":["A","B"],"value_hz":350000,"evidence_refs":["A1/R2","B2/R2"]},
+          {"seq":"20","type":"report.published","target_id":"main","generation":"18","report_revision":"A-V2","analysis_id":"analysis-18","compute_attempt_id":"compute-1","claim_ids":["c-rf-r2"]},
+          {"seq":"21","type":"work.finished","work_id":"W-analysis","state":"published"}
+        ]}
+      ]
+    }
+  ],
+  "expected": {
+    "T-A":{"ack_boundaries":["11","12","16","17","21"],"report_revision":"A-V2","generation":"18","new_analyses":1},
+    "T-B":{"ack_boundaries":["42"],"report_revision":"B-V6","generation":"6","needs_review":true,"new_analyses":0},
+    "repeat_C1":{"receipt_work_id":"W-import","state":"derived","child_work_id":"W-analysis","extra_events":0},
+    "dropped_T_B_42":{"probe":"42","resume_after":"41","new_tool_calls":0}
+  },
+  "alternative_paths": [
+    {"point":"after-12","winner":"cancel-import","parent":"cancelled","config_revision":"B1","new_analyses":0,"T-B_watermark":"41"},
+    {"point":"after-16","winner":"cancel-child-before-publication","config_revision":"B2","generation":"18","child":"cancelled","previous_report":"A-V1","needs_review":true},
+    {"point":"after-21","winner":"different-result-for-compute-1","last_published":"A-V2","disputed":true,"can_export_as_current":false}
+  ]
+}

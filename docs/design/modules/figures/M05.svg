@@ -13,8 +13,8 @@
 <path d="M315 141l-12 -6v12z M637 141l-12 -6v12z M242 236l-6 -12h12z M716 236l-6 -12h12z" fill="#526d89"/>
 <rect x="20" y="238" width="445" height="128" rx="14" fill="#fff4df"/>
 <rect x="495" y="238" width="445" height="128" rx="14" fill="#e3f5ef"/>
-<text x="242" y="274" fill="#895109" font-weight="600" font-size="22">尝试 1 · 响应中断</text>
+<text x="242" y="274" fill="#895109" font-weight="600" font-size="22">尝试 1 · 已确认失败</text>
 <text x="242" y="309">保留错误、耗时和已知用量</text><text x="242" y="340">未完成的工具参数不交付</text>
 <text x="717" y="274" fill="#00796c" font-weight="600" font-size="22">尝试 2 · 完整响应</text>
-<text x="717" y="309">校验结束原因与参数结构</text><text x="717" y="340">仅交给 M04 一份有效结果</text>
+<text x="717" y="309">校验结束原因与参数结构</text><text x="717" y="340">交 M04 复核候选与证据版本</text>
 </g></svg>

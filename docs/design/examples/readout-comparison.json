@@ -1,5 +1,5 @@
 {
-  "example_version": 1,
+  "example_version": 2,
   "synthetic": true,
   "task_id": "compare-readout-dips",
   "question": "两个批次中，哪些读出谐振器的扫频谷底在射频坐标上仍有偏移？",
@@ -12,7 +12,7 @@
     "sideband": "upper",
     "axis": "unsigned_if_hz",
     "lo_constant_within_capture": true,
-    "analysis_id": "grid-min-v1"
+    "algorithm_version": "grid-min-v1"
   },
   "generator": {
     "model": "1 - depth / (1 + 2j * (if_hz - center_if_hz) / linewidth_hz)",

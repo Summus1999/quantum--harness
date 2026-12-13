@@ -1,0 +1,120 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "description": "三个独立的模型决策片段，省略无关事件和敏感正文。用量是模拟供应商返回值，序号只标明观察位置。",
+  "cases": [
+    {
+      "id": "retry_confirmed_failure",
+      "input": {
+        "task_id": "investigation-01",
+        "run_id": "run-1",
+        "turn_id": "turn-1",
+        "step_id": "step-1",
+        "context_ref": "context-1",
+        "toolset_ref": "tools-1",
+        "attempt_limit": 2,
+        "remaining_ms": 90000,
+        "authorization_current": true,
+        "attempts": [
+          {
+            "attempt_id": "model-1",
+            "outcome": "transient_failure",
+            "remote_status": "confirmed_failed",
+            "partial_tool_arguments": true,
+            "usage": { "input_tokens": 800, "output_tokens": 8 }
+          },
+          {
+            "attempt_id": "model-2",
+            "outcome": "completed",
+            "remote_status": "confirmed_completed",
+            "output_ref": "answer-2",
+            "tool_proposals": [],
+            "usage": { "input_tokens": 800, "output_tokens": 90 }
+          }
+        ]
+      },
+      "expected": {
+        "attempt_count": 2,
+        "adopted_attempt_id": "model-2",
+        "next_context_additions": ["answer-2"],
+        "tool_dispatches": 0,
+        "known_usage": { "input_tokens": 1600, "output_tokens": 98 },
+        "usage_complete": true
+      }
+    },
+    {
+      "id": "same_value_different_claim",
+      "input": {
+        "task_id": "compare-readout-dips",
+        "target_id": "readout",
+        "step_id": "step-explain-v1",
+        "attempt_id": "model-v1",
+        "request_binding": {
+          "generation": "17",
+          "report_revision": "V1",
+          "analysis_id": "analysis-17",
+          "manifest_digest": "demo-digest-17",
+          "claims": [
+            {
+              "claim_id": "relative-r2-r1",
+              "evidence_refs": ["v1-A-R2", "v1-A-R1", "v1-B-R2", "v1-B-R1"],
+              "quantity": "rf_spacing_change",
+              "channels": ["R2", "R1"],
+              "status": "supported",
+              "value_hz": 350000
+            }
+          ]
+        },
+        "current_at_delivery": {
+          "event": "report.published",
+          "seq": "42",
+          "generation": "18",
+          "report_revision": "V2",
+          "analysis_id": "analysis-18",
+          "manifest_digest": "demo-digest-18",
+          "added_claim": {
+            "claim_id": "single-r2",
+            "evidence_refs": ["v2-A-R2", "v2-B-R2"],
+            "quantity": "rf_dip_change",
+            "channels": ["R2"],
+            "status": "supported",
+            "value_hz": 350000
+          }
+        },
+        "late_candidate_ref": "answer-about-v1",
+        "notification_received": false,
+        "may_read_history": true
+      },
+      "expected": {
+        "reason": "report_binding_changed",
+        "current_report_revision": "V2",
+        "adopt_as_current": false,
+        "next_context_additions": [],
+        "tool_dispatches": 0,
+        "automatic_model_requests": 0
+      }
+    },
+    {
+      "id": "restart_after_model_request",
+      "input": {
+        "task_id": "investigation-03",
+        "run_id": "run-3",
+        "step_id": "step-3",
+        "attempt_id": "model-3",
+        "last_event": "attempt.started",
+        "engine_restarted": true,
+        "remote_status": "unknown",
+        "usage": null,
+        "attempt_limit": 2
+      },
+      "expected": {
+        "automatic_model_requests": 0,
+        "tool_dispatches": 0,
+        "usage_complete": false,
+        "known_usage": null,
+        "can_read_local_report": true,
+        "resume_requires_new_command": true
+      }
+    }
+  ]
+}

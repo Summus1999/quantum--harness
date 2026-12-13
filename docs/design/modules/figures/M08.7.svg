@@ -16,8 +16,8 @@
 <rect x="458" y="131" width="482" height="67" rx="10" fill="#e3f5ef"/>
 <rect x="458" y="213" width="482" height="67" rx="10" fill="#eef4fd"/>
 <rect x="458" y="295" width="482" height="67" rx="10" fill="#fff4df"/>
-<text x="478" y="172" font-weight="600" fill="#006e60">单路与相对量　·　R2 射频谷底 +350 kHz</text>
+<text x="478" y="172" font-weight="600" fill="#006e60">单路与相对量　·　R2 射频变化 +350 kHz</text>
 <text x="478" y="254" font-weight="600" fill="#235492">仅相对量　·　R2−R1 频差增加 350 kHz</text>
-<text x="478" y="336" font-weight="600" fill="#895109">仅中频观测　·　R2 中频谷底 −1.65 MHz</text>
+<text x="478" y="336" font-weight="600" fill="#895109">仅中频观测　·　R2 中频变化 −1.65 MHz</text>
 <text x="480" y="410" text-anchor="middle" fill="#526d89">两份证据都出现 350 kHz，比较对象不同。三种情况均不能确认器件漂移原因。</text>
 </g></svg>

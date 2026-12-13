@@ -1,0 +1,100 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "description": "沿 correction-events.json 读取三段协议。T-A 在提交组 17 后查命令，在 21 后查曲线。T-B 单独处理 42。每个 request 和 response 单独占一帧。省略握手和建立订阅的先行步骤。短标识用于说明。",
+  "cases": [
+    {
+      "id": "lost_receipt",
+      "given": "补录命令已提交，回执丢失，文件已固定，选择引用已过期。窗口重载后由主进程查询原命令。",
+      "original_request": {
+        "jsonrpc": "2.0", "id": "req-1", "method": "command.submit",
+        "params": {
+          "engine_epoch": "8", "history_epoch": "history-demo",
+          "task_id": "T-A", "command_id": "C1", "op": "import_correction",
+          "args": { "capture_id": "B", "file_ref": "selected-7", "source_id": "source-7", "target_id": "main" },
+          "expected": { "config_revision": "B1", "generation": "17" }
+        }
+      },
+      "request": {
+        "jsonrpc": "2.0", "id": "req-2", "method": "command.get",
+        "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-A", "command_id": "C1" }
+      },
+      "response": {
+        "jsonrpc": "2.0", "id": "req-2",
+        "result": {
+          "receipt": { "command_id": "C1", "accepted_seq": "11", "work_id": "W-import" },
+          "work": { "work_id": "W-import", "state": "derived", "child_work_id": "W-analysis" },
+          "child": { "work_id": "W-analysis", "state": "running", "target_id": "main", "generation": "18" }
+        }
+      },
+      "expected": { "new_imports": 0, "new_authorizations": 0, "show": "复算中" }
+    },
+    {
+      "id": "shared_dependency_tail_loss",
+      "given": "T-B 的 B-V6 是最后发布版本，已应用至 41。第 42 条为更正共享配置引发的本地失效事件，通知丢失，此后无业务事件。",
+      "exchange": [
+        {
+          "request": {
+            "jsonrpc": "2.0", "id": "req-3", "method": "task.probe",
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "probe_id": "7" }
+          },
+          "response": { "jsonrpc": "2.0", "id": "req-3", "result": { "probe_id": "7", "committed_seq": "42" } },
+          "expected": { "applied_seq": "41", "show": "同步中" }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0", "id": "req-4", "method": "task.read",
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "after_seq": "41" }
+          },
+          "response": {
+            "jsonrpc": "2.0", "id": "req-4",
+            "result": {
+              "from_seq": "42", "through_seq": "42",
+              "changes": [
+                { "seq": "42", "commit_end_seq": "42", "source_type": "dependency.invalidated", "target_id": "main", "report_revision": "B-V6", "applicability": "needs_review", "reason": "config_changed" }
+              ]
+            }
+          },
+          "expected_after_apply": { "applied_seq": "42", "show": "同步中", "report_revision": "B-V6", "applicability": "needs_review" }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0", "id": "req-5", "method": "task.ack",
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "applied_seq": "42" }
+          },
+          "response": { "jsonrpc": "2.0", "id": "req-5", "result": { "applied_seq": "42" } }
+        },
+        {
+          "request": {
+            "jsonrpc": "2.0", "id": "req-6", "method": "task.probe",
+            "params": { "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-B", "subscription_id": "sub-9", "probe_id": "8" }
+          },
+          "response": { "jsonrpc": "2.0", "id": "req-6", "result": { "probe_id": "8", "committed_seq": "42" } },
+          "expected": { "applied_seq": "42", "show": "已同步", "report_revision": "B-V6", "applicability": "needs_review", "automatic_reanalysis": false }
+        }
+      ]
+    },
+    {
+      "id": "same_channel_different_evidence",
+      "given": "同一报告 A-V2 的 R2 有两条证据引用。A 绑定 A1/R2，B 绑定 B2/R2。请求读取 B 的一个采样区间，纵轴值为示意。",
+      "request": {
+        "jsonrpc": "2.0", "id": "req-7", "method": "curve.read",
+        "params": {
+          "engine_epoch": "8", "history_epoch": "history-demo", "task_id": "T-A", "subscription_id": "sub-10",
+          "report_revision": "A-V2", "evidence_ref": "B2/R2", "selection_generation": "12",
+          "axis": "rf", "unit": "Hz", "interval": [6500350000, 6500400000], "max_points": 64
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0", "id": "req-7",
+        "result": {
+          "report_revision": "A-V2", "evidence_ref": "B2/R2", "selection_generation": "12",
+          "axis": "rf", "unit": "Hz", "interval": [6500350000, 6500400000],
+          "quantity": "magnitude_squared", "value_unit": "1",
+          "points": [{ "x": 6500350000, "y": 0.09, "raw_range": [47, 48] }], "next": null
+        }
+      },
+      "expected": { "series": "B2/R2", "reject_other_evidence_ref": true, "reject_selection_generation": "11" }
+    }
+  ]
+}

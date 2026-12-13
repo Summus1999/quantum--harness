@@ -1,0 +1,37 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "description": "同一另存请求的独立分支，各行按业务事实顺序列出。示例不包含真实路径或任何可消费的权限凭据。",
+  "plan": {
+    "task_id": "T-A", "target_id": "main", "generation": "18", "report_revision": "A-V2",
+    "selection": "current", "call_id": "export-02", "plan_id": "plan-02", "route": "brokered_file",
+    "target_ref": "selected-file-07", "expected_target": "absent", "approval_id": "approval-02"
+  },
+  "shared_prefix": ["approval.requested","approval.decided"],
+  "cases": [
+    {
+      "cause": "cancel_before_launch",
+      "suffix": ["tool.intent_recorded"],
+      "launch_id": null,
+      "expected": {"started":false,"effect":"none","approval_reusable":false,"can_retry_automatically":false}
+    },
+    {
+      "cause": "normal_completion",
+      "suffix": ["tool.intent_recorded","tool.start_authorized","tool.started","tool.finished"],
+      "launch_id": "launch-02",
+      "expected": {"started":true,"stop_requested":false,"effect":"confirmed","report_revision":"A-V2","external_writes":1}
+    },
+    {
+      "cause": "crash_after_authorization",
+      "suffix": ["tool.intent_recorded","tool.start_authorized"],
+      "launch_id": "launch-02",
+      "expected": {"started":"unknown","effect":"unknown","resource_restricted":true,"can_retry_automatically":false},
+      "resolution": {"stopped_confirmed":true,"effect":"unknown","decision":"accept_current_baseline","additional_conflicts":1,"resource_restricted":true}
+    },
+    {
+      "cause": "restore_backup_after_approval",
+      "restore_point": "approval.decided",
+      "expected": {"change_history_epoch":true,"approval_reusable":false,"new_external_writes":0,"outside_effect_requires_review":true}
+    }
+  ]
+}

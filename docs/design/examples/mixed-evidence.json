@@ -1,0 +1,101 @@
+{
+  "example_version": 1,
+  "synthetic": true,
+  "description": "两批三路各 7 点，B 的通道 R3 存在两个器件候选。input 为比较器输入，expected 仅供独立核对。",
+  "input": {
+    "task_id": "investigation-mixed",
+    "target_id": "readout",
+    "generation": "2",
+    "analysis_id": "analysis-02",
+    "compute_attempt_id": "calc-02-a",
+    "algorithm_version": "grid-min-v1",
+    "quality_version": "single-dip-v1",
+    "evidence_rule_version": "pairwise-v1",
+    "batch_order": ["A", "B"],
+    "difference": "B-A",
+    "window": {"coordinate": "index", "start": 0, "end_exclusive": 7},
+    "shared_context": {
+      "lab_id": "lab-demo",
+      "chip_id": "chip-01",
+      "mount_id": "mount-01",
+      "cooldown_id": "cd-07",
+      "namespace": "feedline-A",
+      "condition_id": "matched-readout-settings",
+      "clock_id": "utc-demo",
+      "axis": "unsigned_if",
+      "unit": "Hz",
+      "sideband": "upper",
+      "mixing_stages": 1,
+      "lo_constant_within_capture": true,
+      "shared_lo_group": "lo-1",
+      "decoder_version": "integer-iq-v1",
+      "measurement": "complex_response",
+      "value_unit": "1",
+      "dtype": "int16",
+      "scale": {"I": "0.1", "Q": "0.1"},
+      "offset": 0,
+      "preprocessing": "none",
+      "valid_mask": [true, true, true, true, true, true, true],
+      "axes_hz": {
+        "R1": [27000000, 27500000, 28000000, 29000000, 30000000, 30500000, 31000000],
+        "R2": [47000000, 48000000, 48350000, 49000000, 50000000, 50500000, 51000000],
+        "R3": [67000000, 67500000, 68000000, 69000000, 70000000, 70500000, 71000000]
+      }
+    },
+    "captures": [
+      {
+        "capture_id": "A",
+        "dataset_id": "sweep-A",
+        "config_revision": "1",
+        "binding_revision": "1",
+        "path_revision": "1",
+        "source_ref": "demo-A",
+        "interval_utc": ["2026-12-01T01:00:00Z", "2026-12-01T01:01:00Z"],
+        "lo": {"readback_hz": 6450000000, "at": "2026-12-01T01:00:00Z", "source_ref": "instrument-A"},
+        "channels": [
+          {"channel_id":"R1","port":"p1","device_candidates":["d1"],"I":[9,8,7,6,2,7,9],"Q":[1,1,1,1,1,1,1]},
+          {"channel_id":"R2","port":"p2","device_candidates":["d2"],"I":[9,8,7,6,2,7,9],"Q":[1,1,1,1,1,1,1]},
+          {"channel_id":"R3","port":"p3","device_candidates":["d3"],"I":[9,8,7,6,2,7,9],"Q":[1,1,1,1,1,1,1]}
+        ]
+      },
+      {
+        "capture_id": "B",
+        "dataset_id": "sweep-B",
+        "config_revision": "2",
+        "binding_revision": "2",
+        "path_revision": "2",
+        "source_ref": "demo-B",
+        "interval_utc": ["2026-12-02T01:00:00Z", "2026-12-02T01:01:00Z"],
+        "lo": {"readback_hz": 6452000000, "at": "2026-12-02T01:00:00Z", "source_ref": "instrument-B"},
+        "channels": [
+          {"channel_id":"R1","port":"p1","device_candidates":["d1"],"I":[9,7,2,6,7,8,9],"Q":[1,1,1,1,1,1,1]},
+          {"channel_id":"R2","port":"p2","device_candidates":["d2"],"I":[9,7,2,6,7,8,9],"Q":[1,1,1,1,1,1,1]},
+          {"channel_id":"R3","port":"p3","device_candidates":["d3","d4"],"I":[9,7,2,6,7,8,9],"Q":[1,1,1,1,1,1,1]}
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "analysis_id": "analysis-02",
+    "report_revision": "2",
+    "unit": "Hz",
+    "uncertainty": "not_estimated",
+    "cause": "undetermined",
+    "evidence": [
+      {"evidence_ref":"a1","capture_id":"A","channel_id":"R1","index":4,"if_hz":30000000},
+      {"evidence_ref":"a2","capture_id":"A","channel_id":"R2","index":4,"if_hz":50000000},
+      {"evidence_ref":"a3","capture_id":"A","channel_id":"R3","index":4,"if_hz":70000000},
+      {"evidence_ref":"b1","capture_id":"B","channel_id":"R1","index":2,"if_hz":28000000},
+      {"evidence_ref":"b2","capture_id":"B","channel_id":"R2","index":2,"if_hz":48350000},
+      {"evidence_ref":"b3","capture_id":"B","channel_id":"R3","index":2,"if_hz":68000000}
+    ],
+    "claims": [
+      {"claim_id":"c1","quantity":"rf_dip_change","channels":["R1"],"status":"supported","value_hz":0,"evidence_refs":["a1","b1"]},
+      {"claim_id":"c2","quantity":"rf_dip_change","channels":["R2"],"status":"supported","value_hz":350000,"evidence_refs":["a2","b2"]},
+      {"claim_id":"c3","quantity":"rf_dip_change","channels":["R3"],"status":"unknown","value_hz":null,"reason":"identity_ambiguous","evidence_refs":["a3","b3"]},
+      {"claim_id":"c4","quantity":"rf_spacing_change","channels":["R2","R1"],"status":"supported","value_hz":350000,"evidence_refs":["a2","a1","b2","b1"]},
+      {"claim_id":"c5","quantity":"rf_spacing_change","channels":["R2","R3"],"status":"unknown","value_hz":null,"reason":"identity_ambiguous","evidence_refs":["a2","a3","b2","b3"]}
+    ],
+    "device_calls": 0
+  }
+}

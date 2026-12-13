@@ -2,7 +2,13 @@
 
 [架构总纲](architecture.md) · [模块职责](system-modules.md) · [超导量子实验室场景](design/00-superconducting-lab.md)
 
-设计稿 v0.3 · 首版只读复盘历史实验。点击任一图可单独放大，或进入[16 篇模块详细设计](design/modules/README.md)和[四项联审](design/v0.3-review.md)。
+设计稿 v0.4 · 首版只读复盘历史实验。可进入[16 篇模块详细设计](design/modules/README.md)和[跨模块联审](design/v0.4-review.md)。
+
+## 本轮联审 · 共享更正
+
+同一配置更正影响两项调查，只有发起复算的一方得到新代次。对照[双任务事件](design/examples/correction-events.json)与[协议样例](design/examples/communication.json)阅读。
+
+[![一份本振记录，影响两项调查](diagrams/revision-impact.svg)](diagrams/revision-impact.svg)
 
 ## 01　系统全景
 
