@@ -1,0 +1,33 @@
+{
+  "task": "QH-101",
+  "attempt": 1,
+  "basis": "12631e53e749f2b372bc08676633c258937f08bbbb625325ad785e91a2a7c867",
+  "commit": "cfbaf085b79f493cd5e0a07abc2d6476901e0fda",
+  "build": "quantum-engine 0.1.0 · Cargo test profile · aarch64-apple-darwin · Cargo.lock SHA-256 f7dae9c54e3d47f191615e95bc84af5a0d863ff9e68fec2475f36955696bf69e",
+  "environment": "macOS 27.2.1 (26B7131) arm64，rustc 1.100.1 (20ddd0171)，cargo 1.100.1 (3acc79c0c)，rustfmt 1.11.0，Clippy 0.1.100。",
+  "inputs": "mixed-evidence.json SHA-256 2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7。readout-comparison.json SHA-256 36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055",
+  "load": "两批各三路。每路 7 个整数 I/Q 点，原例与 reverse_pair、bias_missing、bias_changed、integer_tie 分别加载。每路 161 个合成复响应，分别验证 full、missing_lo_value、missing_frequency_mapping。另测错误维度、未定义替换路径和答案隔离。",
+  "cache": "独立本地克隆，初始无 target 和 .tools，使用检出目录外已缓存的工具链与依赖源。CARGO_NET_OFFLINE=true，在新 target 中编译，无科学计算缓存。",
+  "steps": "检出本记录 commit 对应的干净版本。按 README 配置 Rust 环境，记录 rustc -V、cargo -V 和输入摘要。依次执行 cargo fmt --all -- --check、cargo tree --locked --edges normal、cargo test --locked -- --show-output、cargo clippy --locked --all-targets -- -D warnings、RUSTDOCFLAGS=\"-D warnings\" cargo doc --locked --no-deps。前后检查 git status --porcelain --untracked-files=all。",
+  "deviations": "无验收偏差。invalid_replacement_cannot_invent_an_input_field 故意访问不存在的第三批，日志含预期的 should_panic 输出，该用例成功。只验证输入加载与隔离，未验证谷底提取和科学结论。",
+  "checks": [
+    {
+      "expected": "在开发机记录 rustc -V 和 cargo -V，按仓库说明从干净检出执行 cargo test。样例测试实际运行，科学模块不依赖 SQLite、Electron 或模型。",
+      "actual": "rustc 与 cargo 均为 1.100.1。干净检出前后无工作区变更，tests/sweep_inputs.rs 实际执行 10 项，10 通过、0 失败、0 忽略。常规依赖树仅 quantum-engine，格式、Clippy 和文档检查通过。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "只把 mixed-evidence 的 input 交给分析边界。两批 × 三路 × 七点共 42 个复数点，四个变体各从原始 input 独立派生，输入互不污染。",
+      "actual": "mixed_42_points 和 all_four_replacements 验证原例及四个变体均为 2 × 3 × 7 = 42 点。逐个比较完整输入，仅指定字段不同，重读原例不变。更换答案与变体预期不影响输入，改动一个真实 I 码值则输入改变。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "由 readout-comparison 的生成参数在测试端生成 966 点。篡改 expected 不影响两组输入，分析边界拿不到答案或生成器中心。",
+      "actual": "readout_966_points 验证 2 × 3 × 161 = 966 点，核对六路中心和两侧半线宽处复响应。修改三个场景的答案、预期 IF 变化和共同预期，输入均不变。generator_centers_affect_only_generated_samples 验证仅修改 B/R2 中心时只影响该路复响应，零深度下两个不同中心的完整分析输入相同。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    }
+  ]
+}

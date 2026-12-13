@@ -1,10 +1,40 @@
 # Quantum Harness
 
-**[v0.5 七项联审](docs/design/v0.5-review.md)** · [工程依赖与规则索引](docs/design/engineering-boundaries.md) · [16 个模块](docs/design/modules/README.md) · [八个技术专题](docs/design/README.md) · [下一步](NEXT.md)
+**[开发看板](NEXT.md)** · [领取任务与验收](docs/progress/README.md) · [架构追溯表](docs/progress/trace.md) · [v0.5 七项联审](docs/design/v0.5-review.md) · [工程依赖与规则索引](docs/design/engineering-boundaries.md)
 
-面向**超导量子器件与微波测控实验室**的本地优先 AI 桌面工作台，采用 Rust 和 Electron，当前处于方案设计阶段。
+面向**超导量子器件与微波测控实验室**的本地优先 AI 桌面工作台，采用 Rust 和 Electron。当前正在开发 P0 科学核心，桌面应用尚未交付。
 
 首个建议场景是复盘两批读出扫频数据。实验人员可以从一条异常结论回查器件、链路、原始采集和分析版本，判断哪些变化值得复测。
+
+## 开始开发
+
+运行 `node scripts/progress.mjs` 查看当前可领取、待复核和阻塞的任务。从 [QH-101](docs/progress/P0.1.md#qh-101) 的 Rust 测试入口开始，先验证 42 点原始样本和 966 点合成样本不会把答案交给分析器。任务卡列出前置依赖、交付物、样例、通过条件和应保留的证据。
+
+按[五个里程碑](NEXT.md)依次开发。运行 `node scripts/progress.mjs check` 校验管理记录，运行 `node scripts/progress.mjs gate P0.1` 查看第一阶段是否通过验收。
+
+### 复跑 QH-101
+
+使用支持 Rust 2024 的稳定工具链和本机链接器。在干净检出的仓库根目录运行以下命令。首次运行需下载 `Cargo.lock` 锁定的测试依赖，已有缓存可用 `cargo test --locked --offline`。
+
+```sh
+rustc -V
+cargo -V
+cargo test --locked
+cargo tree --locked --edges normal
+```
+
+本机若使用项目内的独立工具链，先在仓库根目录执行以下两行。已安装系统工具链的开发者可以跳过。工具链和编译产物均不随 Git 分发。
+
+```sh
+export RUSTUP_HOME="$PWD/.tools/rust/rustup" CARGO_HOME="$PWD/.tools/rust/cargo"
+export PATH="$CARGO_HOME/bin:$PATH"
+```
+
+[测试适配器](tests/support/mod.rs)直接读取设计样例。[42 点样例](docs/design/examples/mixed-evidence.json)保留整数 I/Q，四个变体从同一份原始输入独立派生。[966 点样例](docs/design/examples/readout-comparison.json)在测试端生成复响应，支持三种频率参照条件。
+
+[集成测试](tests/sweep_inputs.rs)核对采样维度、变体和答案隔离。[领域类型](src/domain.rs)与[科学输入](src/science.rs)只接收观测与请求，常规依赖树只有 `quantum-engine`。本任务不计算谷底或出具物理结论。
+
+## 设计资料
 
 - **[更新、复现与对照](docs/diagrams/analysis-purpose.svg)** · 复现旧条件时，如何保留当前报告的发布与审阅状态？[三种用途样例](docs/design/examples/analysis-purpose.json)
 - **[逐项科学判断](docs/design/modules/M08.7.md)** · 分别展示可计算的值、工况差异及物理解释边界。[反向频差、偏置与并列谷底样例](docs/design/examples/mixed-evidence.json)

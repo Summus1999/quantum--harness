@@ -1,0 +1,146 @@
+QH-101 | independent git clone --local --no-hardlinks | new target directory
+CARGO_NET_OFFLINE=true | dependency sources cached outside checkout | RUSTDOCFLAGS=-D warnings
+
+$ date -u
+Sun Dec 13 10:20:43 UTC 2026
+
+$ git rev-parse HEAD
+cfbaf085b79f493cd5e0a07abc2d6476901e0fda
+
+$ git status --porcelain --untracked-files=all
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B7131
+
+$ uname -sm
+Darwin arm64
+
+$ rustc -V
+rustc 1.100.1 (20ddd0171 2026-11-25)
+
+$ cargo -V
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+
+$ rustfmt -V
+rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+
+$ cargo clippy -V
+clippy 0.1.100 (20ddd01716 2026-11-25)
+
+$ shasum -a 256 Cargo.lock docs/design/examples/mixed-evidence.json docs/design/examples/readout-comparison.json
+f7dae9c54e3d47f191615e95bc84af5a0d863ff9e68fec2475f36955696bf69e  Cargo.lock
+2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7  docs/design/examples/mixed-evidence.json
+36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055  docs/design/examples/readout-comparison.json
+
+$ cargo fmt --all -- --check
+
+$ cargo tree --locked --edges normal
+quantum-engine v0.1.0 (<checkout>)
+
+$ cargo test --locked -- --show-output
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling quantum-engine v0.1.0 (<checkout>)
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.87s
+     Running unittests src/lib.rs (target/debug/build/quantum-engine/545b70ce532730e6/out/quantum_engine-545b70ce532730e6)
+
+running 0 tests
+
+successes:
+
+successes:
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/sweep_inputs.rs (target/debug/build/quantum-engine/053598cae65dd10b/out/sweep_inputs-053598cae65dd10b)
+
+running 10 tests
+test empty_captures_and_short_complex_data_identify_the_failing_trace ... ok
+test mixed_42_points_keep_integer_codes_and_ambiguous_identity ... ok
+test readout_missing_metadata_does_not_change_samples_or_other_cases ... ok
+test all_four_replacements_are_independent_from_the_original_and_each_other ... ok
+test readout_966_points_follow_the_axis_and_complex_response_on_both_sides ... ok
+test invalid_replacement_cannot_invent_an_input_field - should panic ... ok
+test changing_mixed_answers_has_no_effect_but_changing_a_sample_does ... ok
+test generator_centers_affect_only_generated_samples ... ok
+test changing_all_readout_answers_leaves_each_analysis_input_identical ... ok
+test inconsistent_iq_axis_or_mask_is_rejected_without_truncation ... ok
+
+successes:
+
+---- mixed_42_points_keep_integer_codes_and_ambiguous_identity stdout ----
+A/B × R1/R2/R3 × 7 = 42 complex samples
+
+---- all_four_replacements_are_independent_from_the_original_and_each_other stdout ----
+A/B × R1/R2/R3 × 7 = 42 complex samples
+integer_tie: only declared replacements differ from the original
+A/B × R1/R2/R3 × 7 = 42 complex samples
+bias_changed: only declared replacements differ from the original
+A/B × R1/R2/R3 × 7 = 42 complex samples
+bias_missing: only declared replacements differ from the original
+A/B × R1/R2/R3 × 7 = 42 complex samples
+reverse_pair: only declared replacements differ from the original
+
+---- readout_966_points_follow_the_axis_and_complex_response_on_both_sides stdout ----
+A/B × R1/R2/R3 × 161 = 966 complex samples
+
+---- invalid_replacement_cannot_invent_an_input_field stdout ----
+
+thread 'invalid_replacement_cannot_invent_an_input_field' (6047690) panicked at tests/support/mod.rs:97:36:
+invalid replacement: /captures/2/channels
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+successes:
+    all_four_replacements_are_independent_from_the_original_and_each_other
+    changing_all_readout_answers_leaves_each_analysis_input_identical
+    changing_mixed_answers_has_no_effect_but_changing_a_sample_does
+    empty_captures_and_short_complex_data_identify_the_failing_trace
+    generator_centers_affect_only_generated_samples
+    inconsistent_iq_axis_or_mask_is_rejected_without_truncation
+    invalid_replacement_cannot_invent_an_input_field
+    mixed_42_points_keep_integer_codes_and_ambiguous_identity
+    readout_966_points_follow_the_axis_and_complex_response_on_both_sides
+    readout_missing_metadata_does_not_change_samples_or_other_cases
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests quantum_engine
+
+running 0 tests
+
+successes:
+
+successes:
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+$ cargo clippy --locked --all-targets -- -D warnings
+    Checking itoa v1.0.19
+    Checking memchr v2.8.4
+    Checking quantum-engine v0.1.0 (<checkout>)
+    Checking serde_core v1.0.230
+    Checking zmij v1.0.23
+    Checking serde v1.0.230
+    Checking serde_json v1.0.157
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.88s
+
+$ cargo doc --locked --no-deps
+ Documenting quantum-engine v0.1.0 (<checkout>)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+   Generated <checkout>/target/doc/quantum_engine/index.html
+
+$ git status --porcelain --untracked-files=all
+Clean checkout before and after verification. All commands exited 0.

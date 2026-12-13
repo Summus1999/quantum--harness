@@ -1,22 +1,47 @@
-# Quantum Harness · v0.5 设计联审
+# Quantum Harness · 开发看板
 
-2026-12-13 · [总纲](docs/architecture.md) · [规则归属](docs/design/engineering-boundaries.md) · [七项联审](docs/design/v0.5-review.md) · [阶段范围](docs/design/08-deployment-and-release.md)
+[开发与验收说明](docs/progress/README.md) · [按规则、模块和样例查任务](docs/progress/trace.md) · [实施范围](docs/design/08-deployment-and-release.md) · [变更流水](docs/progress/events.jsonl)
 
-当前为架构评审稿，尚无运行或平台验收结果。下方是下一轮要核对的决定。优先从 P0.1 开始，未勾选表示仍需验证。
+**P0 已验收 1/30**　开发中 0　待验收 0　阻塞 0　待复验 0
 
-## P0.1 · 同一输入只能有一种判定
+进度只计当前有效、已复核的任务卡。卡片大小不一，比例不代表剩余工时。设计样例只提供预期。
 
-- [ ] 按[有序请求](docs/design/examples/mixed-evidence.json)核对五条输出及 R1−R2 反向量。共同缩放下原始平方和均为 50 时，保留两个候选点，不能给出唯一谷底。
-- [ ] 确认偏置缺失、偏置不同、并列谷底三种变体中，数值、工况和归因分别显示。核对 [M08.4 数值边界](docs/design/modules/M08.4.md)与 [M08.7 证据判据](docs/design/modules/M08.7.md)。
+## 下一步
 
-## P0.2–P0.3 · 持久事实与桌面
+| 操作 | 任务 | 负责人 | 目标日 | 最近记录 |
+| --- | --- | --- | --- | --- |
+| 领取 | [QH-102](docs/progress/P0.1.md#qh-102) 冻结有序分析请求与输入清单 | — | — | — |
+| 领取 | [QH-103](docs/progress/P0.1.md#qh-103) 按采集时刻核对器件、端口和频率参照 | — | — | — |
 
-- [ ] [选择基线](docs/design/examples/analysis-purpose.json)后分别更新、复现、对照。确认第 18 代被取消后继承第 17 代的条件，不自动复活旧窗口。
-- [ ] 对照[更正记录](docs/design/examples/correction-events.json)，甲 18–22 整组提交。乙空闲时停在 42，乙有在途更新时须直接应用到 44。重启后不能继续等待一个已被取代的旧结果。
-- [ ] 从[空窗口](docs/design/examples/communication.json)开始，创建、查回、只读关联历史采集。再推演普通快照超限、撤权通知丢失、曲线迟到。不能依赖已知核查单号才能发现未决操作。
+**QH-102 交付物**　analysis_spec 校验器、版本化方法登记和稳定的清单摘要。
 
-## P0.4–P0.5 · 运行与恢复
+**验收证据**　规范化清单、正反向摘要对照与各拒绝分支的测试输出。
 
-- [ ] [停止一次解释](docs/design/examples/agent-runtime.json)不影响手动分析。核对运行和工作各自的修订，过期停止请求不能作用于其他对象。
-- [ ] [放行后退出](docs/design/examples/export-recovery.json)不重复写入。仍有其他可能写者时，不接受现状为稳定新基线。
-- [ ] 对照[工程依赖](docs/design/engineering-boundaries.md)及 [08 阶段验收](docs/design/08-deployment-and-release.md)记录实测结果。外部脚本、真实模型和设备控制不进入 P0。
+运行 `node scripts/progress.mjs show QH-102` 查看条件与历史。领取时运行 `node scripts/progress.mjs start QH-102 你的名字`。
+
+## 五个里程碑
+
+按序推进。每一行都可打开任务、依赖和逐项验收记录。
+
+| 阶段 | 已验收 | 状态 | 通过条件 |
+| --- | --- | --- | --- |
+| [P0.1 科学核心](docs/progress/P0.1.md) | 1/6 | 当前 | 只给原始样本和规格，就能重算两类有序比较量，逐项说清数值、工况与归因。 |
+| [P0.2 本地事实](docs/progress/P0.2.md) | 0/7 | 待前置 | 同一调查在每个提交点重启，都能找回唯一回执、正确的报告与待办，历史复现不影响当前版。 |
+| [P0.3 桌面与协议](docs/progress/P0.3.md) | 0/6 | 待前置 | 研究人员从空窗口建调查、定位两批证据，断线或权限变更后只看到仍有权访问的完整版本。 |
+| [P0.4 受控执行](docs/progress/P0.4.md) | 0/6 | 待前置 | 固定响应 Agent 与手动复算各自受控，报告经一次批准后才可另存，异常退出后可独立核查。 |
+| [P0.5 联合验收](docs/progress/P0.5.md) | 0/5 | 待前置 | 以同一候选构建跑通七项反例、跨任务故障、资源饱和与无缓存对照，形成 P0 到 P1 的放行决定。 |
+
+## 最近变更
+
+| 时间 | 任务 | 操作人 | 动作 | 说明 |
+| --- | --- | --- | --- | --- |
+| 2026-12-13 11:21 UTC | [QH-101](docs/progress/P0.1.md#qh-101) | Codex | 验收通过 | 自验通过 3/3。干净检出重跑 10/10，8 个场景删除答案后输入一致。逐点核对 210 对整数 I/Q 和 2898 个合成样本。复核材料见 docs/progress/reviews/QH-101-01。 |
+| 2026-12-13 10:21 UTC | [QH-101](docs/progress/P0.1.md#qh-101) | Codex | 提验 | — |
+| 2026-12-13 10:19 UTC | [QH-101](docs/progress/P0.1.md#qh-101) | Codex | 进展 | 项目内 rustc 和 cargo 均为 1.100.1。已完成两组样例加载和答案隔离，10 项集成测试通过，准备从干净检出复跑。 |
+| 2026-12-13 09:36 UTC | [QH-101](docs/progress/P0.1.md#qh-101) | Codex | 开工 | — |
+
+## 放行底线
+
+旧代覆盖、跨缺口确认、未经授权外写、访问设备、无证据的正式数值，任一出现都要退回。真实模型、外部脚本和设备控制不进入 P0。后续范围见[路线与待决项](docs/progress/README.md#后续阶段)。
+
+<!-- 由 node scripts/progress.mjs render 生成。任务改 plan.json，状态用命令更新。 -->
