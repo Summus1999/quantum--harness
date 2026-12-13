@@ -19,3 +19,4 @@
 {"at":"2026-12-13T16:06:59.099Z","id":"QH-104","op":"note","by":"Codex","note":"已接入冻结索引窗。等比整数先用 i64 比较，浮点及非等比缩放按保守界比较，记录候选和质量原因。下一步复核 D-02 并列、误差界相接及无效窗。"}
 {"at":"2026-12-13T16:11:20.800Z","id":"QH-104","op":"note","by":"Codex","note":"Rust 67/67，含新增 19 项，管理测试 6/6。原例三路 A、B 取 4、2，原始平方和均为 5。并列保留 2、3 且无唯一索引，接触区间为 precision_unresolved。准备固定提交并干净检出。"}
 {"at":"2026-12-13T16:12:57.276Z","id":"QH-104","op":"submit","by":"Codex","requires":["QH-102"],"commit":"fa641620a70fadaf8b49e353604c6e01aca09ef6","digest":"a9ae3a900e0cecfa02f81fd79346b2f1321aa70eac18181cfba4366ed48ede2e"}
+{"at":"2026-12-13T16:16:55.167Z","id":"QH-104","op":"accept","by":"Codex","requires":["QH-102"],"note":"独立自验 3/3。干净检出 Rust 67/67、管理 6/6。优化构建 19/19，精确有理数核对 2798 个七点窗和 6 条仿真曲线，含 21 种并列位置，均吻合。复核见 docs/progress/reviews/QH-104-01。","digest":"a9ae3a900e0cecfa02f81fd79346b2f1321aa70eac18181cfba4366ed48ede2e"}
