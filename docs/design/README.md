@@ -74,3 +74,5 @@
 ## 如何从设计进入实现
 
 范围、交付和阶段验收统一以 [08 的五个 P0 里程碑](08-deployment-and-release.md)为准。遇到涉及多个模块的变更，按[规则索引](engineering-boundaries.md)先修改权威定义，再对照[七项反例](v0.5-review.md)更新例子。
+
+从[开发看板](../../NEXT.md)按阶段领取任务。调整规则或样例前可用[架构追溯表](../progress/trace.md)找到受影响的任务和联合验收项。按[工作方法](../progress/README.md)保留每次提交、实测结果和复核决定。
