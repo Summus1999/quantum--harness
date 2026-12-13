@@ -122,15 +122,16 @@ impl Encoder {
                 });
             }
             self.length(b'n', channel.axis.raw_hz().len());
-            if let Samples::Int16 {
-                scale_i, scale_q, ..
-            } = &channel.samples
-            {
-                self.text("int16-iq");
-                self.text(scale_i);
-                self.text(scale_q);
-            } else {
-                self.text("complex-f64");
+            match &channel.samples {
+                Samples::Int16 {
+                    scale_i, scale_q, ..
+                } => {
+                    self.text("int16-iq");
+                    self.text(scale_i);
+                    self.text(scale_q);
+                }
+                Samples::Complex64(_) => self.text("complex-f64"),
+                Samples::BoundedComplex64(_) => self.text("bounded-complex-f64-v1"),
             }
             self.hash(&content_digest(channel));
         }
@@ -163,6 +164,21 @@ fn content_digest(channel: &Channel) -> [u8; 32] {
             h.update(b"f64");
             for component in points.iter().flatten() {
                 h.update(component.to_be_bytes());
+            }
+        }
+        Samples::BoundedComplex64(points) => {
+            h.update(b"bounded-f64/v1");
+            for point in points {
+                for value in point.value {
+                    h.update(value.to_be_bytes());
+                }
+                h.update([u8::from(point.bounds.is_some())]);
+                if let Some(bounds) = point.bounds {
+                    for component in bounds {
+                        h.update(component.lower.to_be_bytes());
+                        h.update(component.upper.to_be_bytes());
+                    }
+                }
             }
         }
     }

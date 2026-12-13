@@ -101,6 +101,22 @@ pub enum Samples {
         scale_i: String,
         scale_q: String,
     },
-    /// 已生成的复响应，按 [实部, 虚部] 排列。
+    /// 已生成的复响应，按 [实部, 虚部] 排列。仿真在存储的二进制刻度上比较。
     Complex64(Vec<[f64; 2]>),
+    /// 其他已解码的复响应。每点另附包含表示、解码和预处理误差的分量界。
+    BoundedComplex64(Vec<BoundedIq>),
+}
+
+/// 闭区间。端点随输入冻结，科学模块在使用前核对有限性和次序。
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Interval {
+    pub lower: f64,
+    pub upper: f64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BoundedIq {
+    pub value: [f64; 2],
+    /// 缺失表示没有可靠界，不能解释为零误差。
+    pub bounds: Option<[Interval; 2]>,
 }

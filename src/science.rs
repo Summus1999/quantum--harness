@@ -1,8 +1,9 @@
-//! M08 的扫频输入与受理边界。不裁决谷底、证据或发布资格。
+//! M08 的扫频输入、采集参照及采样特征。不裁决科学结论或发布资格。
 
 mod binding;
 mod canonical;
 mod frequency;
+pub mod grid_min;
 mod manifest;
 mod method;
 mod references;
@@ -67,6 +68,7 @@ impl SweepInput {
                 let aligned = match &trace.samples {
                     Samples::Int16 { i, q, .. } => i.len() == n && q.len() == n,
                     Samples::Complex64(points) => points.len() == n,
+                    Samples::BoundedComplex64(points) => points.len() == n,
                 };
                 if n == 0 || trace.valid_mask.len() != n || !aligned {
                     return Err(ShapeError::InconsistentSamples { capture, channel });
