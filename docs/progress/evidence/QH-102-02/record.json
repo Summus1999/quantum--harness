@@ -1,0 +1,27 @@
+{
+  "task": "QH-102",
+  "attempt": 2,
+  "basis": "8e4a2bd4cde1d5539c6dc84a57fc1c56e0905bac16c03fb8f2b7a4643f065671",
+  "commit": "4c9b3b09cc8cdb92109908b96d3eff180bc867ef",
+  "build": "quantum-engine 0.1.0 · aarch64-apple-darwin · Cargo test profile · sha2 0.11.3。Cargo.lock SHA-256 0f65ca0a6f9eeec4afac388144c86ce36585574740d56dc838882dc71ad37096。本次内置登记源码 SHA-256 d466bfa5ccf2dde0613380bcff3b34dd41f9bfd4ed620b2c3de73af2b607c49d，数值环境标签 synthetic-iq-v1。",
+  "environment": "macOS 27.2.1 (26B7131) arm64，rustc 和 cargo 1.100.1，rustfmt 1.11.0，Clippy 0.1.100，Node.js 24.22.3。工具链与已锁定依赖源来自检出目录外。",
+  "inputs": "mixed-evidence.json 文件 SHA-256 2c5eb08d68bb077d3d4ee9294fa15fdb60b0a132f45c4968115c7ae85d88b7b7。只取 input，原例科学清单 SHA-256 7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db，reverse_pair 清单 47d9290ed3a70a6db71f5520781c887c5e38e0e6d68af436bfc7450b02d09fb3。QH-101 回归 readout-comparison.json SHA-256 36d9043993cbf97cc9b5187f0303da7469d3222f1ed436cc356f66b0c876b055。",
+  "load": "2 批 × 3 路 × 7 点，五项有序请求，反向、缺偏置、零偏置、缺 LO、版本与权限单项变更及非法结构。另含两批共 966 点合成回归。常规测试默认并发，输出取证单线程。",
+  "cache": "独立 git clone --local --no-hardlinks --no-checkout，检出被测提交时无 target、.tools 或工作区变更，CARGO_NET_OFFLINE=true。初次编译全新，取证重跑使用相同构建。未接入科学缓存。",
+  "steps": "按 README 配置工具链，在独立克隆 git checkout --detach 被测提交。记录版本与 SHA-256，执行 cargo fmt --all -- --check、cargo tree --locked --edges normal、cargo test --locked、cargo test --locked --test analysis_spec -- --show-output --test-threads=1、cargo clippy --all-targets --locked -- -D warnings、RUSTDOCFLAGS=\"-D warnings\" cargo doc --locked --no-deps、node --test scripts/progress.test.mjs、node scripts/progress.mjs check、node scripts/progress.mjs check fbfc9a4。前后 git status --porcelain --untracked-files=all 为空。",
+  "deviations": "首轮三项缺失反例退回后改用逐字段 Option。清单升级为 v2，规格仍为 v1。本轮无验收偏差。Rust 31 项通过（编码 1、规格 18、QH-101 回归 10、只读接口编译失败用例 2），进度测试 6/6。重复输出未重复计数。grid-min-v1 参数域只有空集，本次不定位跨轴样本或判断谷底与结论。",
+  "checks": [
+    {
+      "expected": "保留 B−A、两种量、五项请求的顺序、半开窗及各规则版本。仅反转通道对时规格摘要改变，同一规格重复读取时摘要不变。",
+      "actual": "five_ordered_questions 和 reversed_pair 核实 B−A、R1、R2、R3、R2−R1、R2−R3、[0,7) 及四规则版本。rereading 重读四次字节不变，仅反转第四项时规格 SHA-256 由 e4e002ca45b2c1d802953712573724ff54c20e0860fd66513f73c10da4abe66b 变为 79712fd16370d7c487e39a274521a622e9a68827184462cf5d1d583dbe1f3884。规范化原清单共 2088 字节，原始十六进制见 manifest-v2-hex。half_open_windows 验证缺 LO 时保留 RF 覆盖窗。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    },
+    {
+      "expected": "拒绝同向重复、同通道配对、越权通道、未知参数及重复覆盖窗。结构合法但证据不足的项仍保留位置。",
+      "actual": "记录 36 次预期拒绝。empty_unknown、grants_are、method_parameter、duplicate_out_of_scope 分别核对同向重复及首项位置、同通道、逐批越权、未知键和同目标覆盖冲突。authorized_but_missing 与 five_ordered_questions 验证缺观测和 R3 两候选时仍按五项原序冻结。missing_is_distinct 验证缺偏置、LO、共用确认与 0 或 false 分开。missing_power_or_plane 和 missing_lo_stability 验证部分缺项仍保留其余事实、五项顺序与相同规格摘要。",
+      "result": "pass",
+      "evidence": "verification.txt"
+    }
+  ]
+}
