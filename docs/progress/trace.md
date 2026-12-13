@@ -25,14 +25,14 @@
 | [LIFE-01](../design/01-lifecycle-and-events.md) | [QH-201](P0.2.md#qh-201)、[QH-203](P0.2.md#qh-203)、[QH-204](P0.2.md#qh-204)、[QH-207](P0.2.md#qh-207)、[QH-302](P0.3.md#qh-302)、[QH-401](P0.4.md#qh-401)、[QH-403](P0.4.md#qh-403)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502) | 0/9 |
 | [IPC-01](../design/02-communication-protocol.md) | [QH-203](P0.2.md#qh-203)、[QH-301](P0.3.md#qh-301)、[QH-302](P0.3.md#qh-302)、[QH-303](P0.3.md#qh-303)、[QH-304](P0.3.md#qh-304)、[QH-306](P0.3.md#qh-306)、[QH-403](P0.4.md#qh-403)、[QH-406](P0.4.md#qh-406)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-503](P0.5.md#qh-503)、[QH-505](P0.5.md#qh-505) | 0/12 |
 | [TX-01](../design/03-storage-and-recovery.md) | [QH-201](P0.2.md#qh-201)、[QH-202](P0.2.md#qh-202)、[QH-203](P0.2.md#qh-203)、[QH-204](P0.2.md#qh-204)、[QH-205](P0.2.md#qh-205)、[QH-206](P0.2.md#qh-206)、[QH-207](P0.2.md#qh-207)、[QH-303](P0.3.md#qh-303)、[QH-405](P0.4.md#qh-405)、[QH-406](P0.4.md#qh-406)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-505](P0.5.md#qh-505) | 0/13 |
-| [SPEC-01](../design/04-scientific-data-model.md) | [QH-101](P0.1.md#qh-101)、[QH-102](P0.1.md#qh-102)、[QH-103](P0.1.md#qh-103)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-204](P0.2.md#qh-204)、[QH-206](P0.2.md#qh-206)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504) | 2/9 |
+| [SPEC-01](../design/04-scientific-data-model.md) | [QH-101](P0.1.md#qh-101)、[QH-102](P0.1.md#qh-102)、[QH-103](P0.1.md#qh-103)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-204](P0.2.md#qh-204)、[QH-206](P0.2.md#qh-206)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504) | 3/9 |
 | [AUTH-01](../design/05-tools-approvals-and-sandbox.md) | [QH-202](P0.2.md#qh-202)、[QH-404](P0.4.md#qh-404)、[QH-405](P0.4.md#qh-405)、[QH-406](P0.4.md#qh-406)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-505](P0.5.md#qh-505) | 0/7 |
 | [EXEC-01](../design/06-agent-runtime.md) | [QH-401](P0.4.md#qh-401)、[QH-402](P0.4.md#qh-402)、[QH-403](P0.4.md#qh-403)、[QH-404](P0.4.md#qh-404)、[QH-503](P0.5.md#qh-503) | 0/5 |
 | [VIEW-01](../design/07-observability-and-desktop.md) | [QH-303](P0.3.md#qh-303)、[QH-304](P0.3.md#qh-304)、[QH-305](P0.3.md#qh-305)、[QH-306](P0.3.md#qh-306)、[QH-402](P0.4.md#qh-402)、[QH-405](P0.4.md#qh-405)、[QH-502](P0.5.md#qh-502)、[QH-503](P0.5.md#qh-503)、[QH-504](P0.5.md#qh-504) | 0/9 |
 | [REL-01](../design/08-deployment-and-release.md) | [QH-301](P0.3.md#qh-301)、[QH-501](P0.5.md#qh-501)、[QH-503](P0.5.md#qh-503)、[QH-505](P0.5.md#qh-505) | 0/4 |
 | [PUB-01](../design/modules/M08.3.md) | [QH-204](P0.2.md#qh-204)、[QH-205](P0.2.md#qh-205)、[QH-206](P0.2.md#qh-206)、[QH-207](P0.2.md#qh-207)、[QH-305](P0.3.md#qh-305)、[QH-501](P0.5.md#qh-501)、[QH-505](P0.5.md#qh-505) | 0/7 |
 | [NUM-01](../design/modules/M08.4.md) | [QH-104](P0.1.md#qh-104)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504) | 0/5 |
-| [SCI-01](../design/modules/M08.7.md) | [QH-103](P0.1.md#qh-103)、[QH-106](P0.1.md#qh-106)、[QH-205](P0.2.md#qh-205)、[QH-304](P0.3.md#qh-304)、[QH-402](P0.4.md#qh-402)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504)、[QH-505](P0.5.md#qh-505) | 0/8 |
+| [SCI-01](../design/modules/M08.7.md) | [QH-103](P0.1.md#qh-103)、[QH-106](P0.1.md#qh-106)、[QH-205](P0.2.md#qh-205)、[QH-304](P0.3.md#qh-304)、[QH-402](P0.4.md#qh-402)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504)、[QH-505](P0.5.md#qh-505) | 1/8 |
 
 ## 模块
 
@@ -46,8 +46,8 @@
 | [M06](../design/modules/M06.md) | [QH-401](P0.4.md#qh-401)、[QH-404](P0.4.md#qh-404)、[QH-405](P0.4.md#qh-405)、[QH-406](P0.4.md#qh-406)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-505](P0.5.md#qh-505) | 0/7 |
 | [M06-sandbox](../design/modules/M06-sandbox.md) | [QH-404](P0.4.md#qh-404) | 0/1 |
 | [M07](../design/modules/M07.md) | [QH-202](P0.2.md#qh-202)、[QH-207](P0.2.md#qh-207)、[QH-404](P0.4.md#qh-404)、[QH-405](P0.4.md#qh-405)、[QH-406](P0.4.md#qh-406)、[QH-502](P0.5.md#qh-502) | 0/6 |
-| [M08.1](../design/modules/M08.1.md) | [QH-103](P0.1.md#qh-103)、[QH-106](P0.1.md#qh-106)、[QH-504](P0.5.md#qh-504) | 0/3 |
-| [M08.2](../design/modules/M08.2.md) | [QH-103](P0.1.md#qh-103)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-504](P0.5.md#qh-504) | 0/4 |
+| [M08.1](../design/modules/M08.1.md) | [QH-103](P0.1.md#qh-103)、[QH-106](P0.1.md#qh-106)、[QH-504](P0.5.md#qh-504) | 1/3 |
+| [M08.2](../design/modules/M08.2.md) | [QH-103](P0.1.md#qh-103)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-504](P0.5.md#qh-504) | 1/4 |
 | [M08.3](../design/modules/M08.3.md) | [QH-101](P0.1.md#qh-101)、[QH-102](P0.1.md#qh-102)、[QH-202](P0.2.md#qh-202)、[QH-203](P0.2.md#qh-203)、[QH-204](P0.2.md#qh-204)、[QH-205](P0.2.md#qh-205)、[QH-206](P0.2.md#qh-206)、[QH-305](P0.3.md#qh-305)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504) | 2/10 |
 | [M08.4](../design/modules/M08.4.md) | [QH-101](P0.1.md#qh-101)、[QH-102](P0.1.md#qh-102)、[QH-104](P0.1.md#qh-104)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-206](P0.2.md#qh-206)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504) | 2/8 |
 | [M08.7](../design/modules/M08.7.md) | [QH-106](P0.1.md#qh-106)、[QH-205](P0.2.md#qh-205)、[QH-304](P0.3.md#qh-304)、[QH-402](P0.4.md#qh-402)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504)、[QH-505](P0.5.md#qh-505) | 0/7 |
@@ -65,8 +65,8 @@
 | [communication](../design/examples/communication.json) | [QH-203](P0.2.md#qh-203)、[QH-301](P0.3.md#qh-301)、[QH-302](P0.3.md#qh-302)、[QH-303](P0.3.md#qh-303)、[QH-304](P0.3.md#qh-304)、[QH-306](P0.3.md#qh-306)、[QH-403](P0.4.md#qh-403)、[QH-406](P0.4.md#qh-406)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-503](P0.5.md#qh-503) | 0/11 |
 | [correction-events](../design/examples/correction-events.json) | [QH-201](P0.2.md#qh-201)、[QH-202](P0.2.md#qh-202)、[QH-204](P0.2.md#qh-204)、[QH-205](P0.2.md#qh-205)、[QH-207](P0.2.md#qh-207)、[QH-303](P0.3.md#qh-303)、[QH-304](P0.3.md#qh-304)、[QH-305](P0.3.md#qh-305)、[QH-401](P0.4.md#qh-401)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-505](P0.5.md#qh-505) | 0/12 |
 | [export-recovery](../design/examples/export-recovery.json) | [QH-405](P0.4.md#qh-405)、[QH-406](P0.4.md#qh-406)、[QH-501](P0.5.md#qh-501)、[QH-502](P0.5.md#qh-502)、[QH-505](P0.5.md#qh-505) | 0/5 |
-| [mixed-evidence](../design/examples/mixed-evidence.json) | [QH-101](P0.1.md#qh-101)、[QH-102](P0.1.md#qh-102)、[QH-103](P0.1.md#qh-103)、[QH-104](P0.1.md#qh-104)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-304](P0.3.md#qh-304)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504)、[QH-505](P0.5.md#qh-505) | 2/10 |
-| [readout-comparison](../design/examples/readout-comparison.json) | [QH-101](P0.1.md#qh-101)、[QH-103](P0.1.md#qh-103)、[QH-104](P0.1.md#qh-104)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-202](P0.2.md#qh-202)、[QH-504](P0.5.md#qh-504) | 1/7 |
+| [mixed-evidence](../design/examples/mixed-evidence.json) | [QH-101](P0.1.md#qh-101)、[QH-102](P0.1.md#qh-102)、[QH-103](P0.1.md#qh-103)、[QH-104](P0.1.md#qh-104)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-304](P0.3.md#qh-304)、[QH-501](P0.5.md#qh-501)、[QH-504](P0.5.md#qh-504)、[QH-505](P0.5.md#qh-505) | 3/10 |
+| [readout-comparison](../design/examples/readout-comparison.json) | [QH-101](P0.1.md#qh-101)、[QH-103](P0.1.md#qh-103)、[QH-104](P0.1.md#qh-104)、[QH-105](P0.1.md#qh-105)、[QH-106](P0.1.md#qh-106)、[QH-202](P0.2.md#qh-202)、[QH-504](P0.5.md#qh-504) | 2/7 |
 | [sandbox](../design/examples/sandbox.json) | [QH-404](P0.4.md#qh-404)、[QH-405](P0.4.md#qh-405) | 0/2 |
 
 <!-- 由 node scripts/progress.mjs render 生成。任务改 plan.json，状态用命令更新。 -->

@@ -1,6 +1,8 @@
 //! 集成测试的两种输入适配器。JSON 文档、答案、变体和生成参数均留在这里。
 use quantum_engine::domain::spec::{AnalysisSpec, Window, WindowOverride};
-use quantum_engine::domain::{Capture, CaptureSource, Channel, Conditions, Samples};
+use quantum_engine::domain::{
+    Acquisition, Capture, CaptureScope, CaptureSource, Channel, Conditions, FrequencyAxis, Samples,
+};
 use quantum_engine::science::{AnalysisError, Quantity, SweepInput};
 use serde::Deserialize;
 use serde_json::Value;
@@ -122,6 +124,19 @@ struct Context {
     mixing_stages: Option<u32>,
 }
 
+impl Context {
+    fn scope(&self) -> CaptureScope {
+        CaptureScope {
+            lab_id: self.lab_id.clone(),
+            chip_id: self.chip_id.clone(),
+            mount_id: self.mount_id.clone(),
+            cooldown_id: self.cooldown_id.clone(),
+            namespace: self.namespace.clone(),
+            clock_id: self.clock_id.clone(),
+        }
+    }
+}
+
 fn assemble(
     spec: AnalysisSpec,
     context: Context,
@@ -131,12 +146,6 @@ fn assemble(
 ) -> SweepInput {
     SweepInput {
         spec,
-        lab_id: context.lab_id,
-        chip_id: context.chip_id,
-        mount_id: context.mount_id,
-        cooldown_id: context.cooldown_id,
-        namespace: context.namespace,
-        clock_id: context.clock_id,
         condition_scope: context.condition_scope,
         shared_lo_group: context.shared_lo_group,
         shared_lo_confirmed: shared_lo,
@@ -199,7 +208,7 @@ struct RawBatch {
     config_revision: String,
     binding_revision: String,
     path_revision: String,
-    interval_utc: [String; 2],
+    interval_utc: Option<[String; 2]>,
     lo: Option<Readback>,
     conditions: Option<Settings>,
     channels: Vec<RawChannel>,
@@ -247,13 +256,16 @@ pub fn decode_mixed(input: Value) -> Result<SweepInput, AnalysisError> {
 
     let batches = captures.map(|batch| Capture {
         id: batch.capture_id,
+        scope: raw.context.scope(),
         source: Some(CaptureSource {
             dataset_id: batch.dataset_id,
             source_ref: batch.source_ref,
             config_revision: batch.config_revision,
             binding_revision: batch.binding_revision,
             path_revision: batch.path_revision,
-            interval_utc: batch.interval_utc,
+            acquisition: batch
+                .interval_utc
+                .map_or(Acquisition::Missing, Acquisition::Recorded),
             lo_at: batch.lo.as_ref().and_then(|lo| lo.at.clone()),
             lo_source_ref: batch.lo.as_ref().and_then(|lo| lo.source_ref.clone()),
             conditions_source_ref: batch.conditions.as_ref().and_then(|c| c.source_ref.clone()),
@@ -268,9 +280,12 @@ pub fn decode_mixed(input: Value) -> Result<SweepInput, AnalysisError> {
             .channels
             .into_iter()
             .map(|trace| Channel {
-                if_hz: raw.axes_hz[&trace.channel_id].clone(),
+                axis: FrequencyAxis::UnsignedIf(raw.axes_hz[&trace.channel_id].clone()),
+                device_history: vec![],
+                port_history: vec![],
                 id: trace.channel_id,
                 port: trace.port,
+                lo_group: raw.context.shared_lo_group.clone(),
                 device_candidates: trace.device_candidates,
                 valid_mask: raw.valid_mask.clone(),
                 samples: Samples::Int16 {
@@ -319,7 +334,7 @@ struct ReadoutContext {
 }
 
 impl Generator {
-    fn channel(&self, id: &str, center: i64) -> Channel {
+    fn channel(&self, context: &Context, id: &str, center: i64) -> Channel {
         let if_hz: Vec<_> = (0..self.points_per_window)
             .map(|n| self.first_if_hz[id] + i64::try_from(n).unwrap() * self.step_hz)
             .collect();
@@ -334,9 +349,12 @@ impl Generator {
             .collect();
         Channel {
             id: id.to_owned(),
-            port: None,
-            device_candidates: Vec::new(),
-            if_hz,
+            port: Some(context.namespace.clone()),
+            lo_group: context.shared_lo_group.clone(),
+            device_candidates: vec![id.into()],
+            device_history: vec![],
+            port_history: vec![],
+            axis: FrequencyAxis::UnsignedIf(if_hz),
             valid_mask: vec![true; self.points_per_window],
             samples: Samples::Complex64(response),
         }
@@ -363,7 +381,7 @@ pub fn readout(doc: &Value, case_id: &str) -> SweepInput {
             .expect("missing omission target");
     }
     let spec: Spec = serde_json::from_value(doc["analysis_spec"].clone()).unwrap();
-    let context: ReadoutContext = serde_json::from_value(source["context"].take()).unwrap();
+    let mut context: ReadoutContext = serde_json::from_value(source["context"].take()).unwrap();
     let batches: BTreeMap<String, GeneratedBatch> =
         serde_json::from_value(source["captures"].take()).unwrap();
     let generator: Generator = serde_json::from_value(doc["generator"].clone()).unwrap();
@@ -375,17 +393,35 @@ pub fn readout(doc: &Value, case_id: &str) -> SweepInput {
     assert_eq!(generator.noise, "none");
     assert!(generator.linewidth_hz > 0.0);
 
+    // 专题 00 第 2 节规定单级上边带模型。边带和共用关系仍取各变体的实际声明。
+    // resonators 明确列出仿真对象，readout_line_id 是模型的读出线。
+    context.context.mixing_stages.get_or_insert(1);
+    if context.shared_lo_confirmed == Some(true) {
+        context.context.shared_lo_group = Some(context.context.namespace.clone());
+    }
+    let revision = format!("simulation-v{}", doc["example_version"].as_u64().unwrap());
     let captures = spec.batch_order.each_ref().map(|id| {
         let batch = &batches[id];
         Capture {
             id: id.clone(),
-            source: None,
+            scope: context.context.scope(),
+            source: Some(CaptureSource {
+                dataset_id: format!("generated-{id}"),
+                source_ref: format!("{revision}/{id}"),
+                config_revision: revision.clone(),
+                binding_revision: revision.clone(),
+                path_revision: revision.clone(),
+                acquisition: Acquisition::Simulation,
+                lo_at: None,
+                lo_source_ref: None,
+                conditions_source_ref: None,
+            }),
             lo_readback_hz: batch.lo_readback_hz,
             conditions: None,
             channels: context
                 .resonators
                 .iter()
-                .map(|name| generator.channel(name, batch.center_if_hz[name]))
+                .map(|name| generator.channel(&context.context, name, batch.center_if_hz[name]))
                 .collect(),
         }
     });
