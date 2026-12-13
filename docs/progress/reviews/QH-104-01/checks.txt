@@ -1,0 +1,189 @@
+Independent clean checkout (summary, full application output in verification.txt)
+$ git rev-parse HEAD
+fa641620a70fadaf8b49e353604c6e01aca09ef6
+$ sw_vers
+$ uname -m
+$ node -v
+$ rustc -Vv
+$ cargo -V
+$ cargo fmt --version
+$ cargo clippy --version
+$ shasum -a 256 Cargo.lock docs/design/examples/mixed-evidence.json docs/design/examples/readout-comparison.json
+$ cat src/science/method.rs src/science/grid_min.rs src/science/grid_min/numeric.rs | shasum -a 256
+$ cargo fmt --all -- --check
+$ cargo tree --locked --edges normal
+$ cargo test --locked
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+$ cargo test --locked --test grid_min -- --show-output --test-threads=1
+case full manifest=221de1b14765417f3485e7fe974dda97e530833089cf11c42b16abddee53a697
+case mixed manifest=2cf0f4d33a23c0bc22aa3aeb9cc556a009821ec540e67c40309cdbc941fb4d3f
+case integer_tie manifest=41311de4332b492b337e9d90bb84c78e4d64177ef9b77f296d776ec482a9fd6a
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+$ cargo clippy --all-targets --locked -- -D warnings
+$ cargo doc --locked --no-deps
+$ node --test scripts/progress.test.mjs
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7739.215792
+$ node scripts/progress.mjs check
+管理数据校验通过 · 30 张卡 · 78 项条件 · 20 条流水。产品验收请另查 gate。
+$ node scripts/progress.mjs check 7320c41
+管理数据校验通过 · 30 张卡 · 78 项条件 · 20 条流水。产品验收请另查 gate。
+clean checkout after verification, all steps exited 0
+Additional verification
+Independent rational checks using the frozen public interface
+Python 3.9.6
+   Compiling proc-macro2 v1.0.107
+   Compiling typenum v1.20.1
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling cpufeatures v0.3.2
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.1
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling time v0.3.55
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling digest v0.11.3
+   Compiling syn v3.0.10
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<scratch>/probe01)
+   Compiling serde_derive v1.0.230
+    Finished `release` profile [optimized] target(s) in 3.78s
+     Running tests/probe.rs (target/release/build/quantum-engine/df7a4825fd584846/out/probe-df7a4825fd584846)
+
+running 1 test
+test export_results ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+exact rational agreement: 2798 seven-point windows and 6 generated traces (966 samples)
+21 tie placements, 1024 integer windows, 729 interval triples, 1024 wide-exponent cases
+quality counts: {'tied_minimum': 566, 'unique': 890, 'edge_minimum': 338, 'precision_unresolved': 1010}
+generated A/B indices: [80, 80, 80, 40, 47, 40]
+   Compiling quantum-engine v0.1.0 (<scratch>/probe01)
+    Finished `release` profile [optimized] target(s) in 1.05s
+     Running tests/grid_min.rs (target/release/build/quantum-engine/220cf56a82b23c48/out/grid_min-220cf56a82b23c48)
+
+running 19 tests
+test a_late_lower_upper_bound_eliminates_noncompeting_points ... ok
+test an_exact_tie_is_distinct_from_a_rounded_equality ... ok
+test answers_do_not_affect_the_dip_but_an_observed_sample_does ... ok
+test bounds_participate_in_the_input_digest_and_can_change_the_decision ... ok
+test decimal_scales_do_not_use_binary_equality_or_drop_q ... ok
+test decoder_or_provenance_cannot_silently_assert_exact_floats ... ok
+test effective_half_open_window_controls_edges_and_preserves_original_indices ... ok
+test frequency_windows_wait_for_location_without_falling_back_to_all_samples ... ok
+test generated_responses_find_grid_indices_without_centers_even_when_lo_is_missing ... ok
+test integer_fixture_selects_the_unique_interior_sample_before_scaling ... ok
+test integer_tie_retains_both_codes_and_does_not_disqualify_other_channels ... ok
+test invalid_or_missing_numeric_evidence_is_bound_to_the_failing_position ... ok
+test malformed_or_unrepresentable_scales_block_output ... ok
+test mask_and_invalid_axis_are_not_skipped_to_manufacture_a_minimum ... ok
+test raw_axis_type_and_access_scope_are_not_inferred ... ok
+test signed_int16_extremes_are_widened_and_repeated_highs_do_not_tie_the_dip ... ok
+test squaring_negative_and_zero_crossing_intervals_uses_extrema ... ok
+test strict_separation_is_required_even_when_intervals_only_touch ... ok
+test truncated_bounded_samples_are_rejected_before_indexing ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling proc-macro2 v1.0.107
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling cpufeatures v0.3.2
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling time-core v0.1.9
+   Compiling powerfmt v0.2.1
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling serde_json v1.0.157
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling hybrid-array v0.4.16
+   Compiling time v0.3.55
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.2
+   Compiling syn v3.0.10
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.3
+   Compiling quantum-engine v0.1.0 (<scratch>/probe01)
+   Compiling serde_derive v1.0.230
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.71s
+     Running tests/analysis_spec.rs (target/debug/build/quantum-engine/7f55bc1f983086b6/out/analysis_spec-7f55bc1f983086b6)
+byte match: 471 spec bytes, 2088 manifest bytes, 6 channel hashes
+R2-R1 spec=e4e002ca45b2c1d802953712573724ff54c20e0860fd66513f73c10da4abe66b manifest=7e4f2846aca49b31b25b5fd9675c2f6bc6287c9debb811e1c94a386712a309db
+R1-R2 spec=79712fd16370d7c487e39a274521a622e9a68827184462cf5d1d583dbe1f3884 manifest=47d9290ed3a70a6db71f5520781c887c5e38e0e6d68af436bfc7450b02d09fb3
+missing and zero bias: two distinct hashes, both matched
+All independent checks exited 0
+   Compiling quantum-engine v0.1.0 (<scratch>/probe01)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
+     Running tests/self_review.rs (target/debug/build/quantum-engine/8c86a2f886ce83f3/out/self_review-8c86a2f886ce83f3)
+
+running 1 test
+test review_inputs_without_any_answers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+Independent input comparison on Python 3.9.6
+base: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+reverse_pair: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+bias_missing: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+bias_changed: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+integer_tie: 42/42 integer I/Q pairs, axes, masks, scale, bias and request order match
+full: 966/966 complex samples, axes and metadata match. Max complex absolute error = 1.24127e-16 (limit 1e-14)
+missing_lo_value: 966/966 complex samples, axes and metadata match. Max complex absolute error = 1.24127e-16 (limit 1e-14)
+missing_frequency_mapping: 966/966 complex samples, axes and metadata match. Max complex absolute error = 1.24127e-16 (limit 1e-14)
+5 x 42 integer pairs and 3 x 966 generated samples passed. No expected results used.
+   Compiling quantum-engine v0.1.0 (<scratch>/probe01)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running tests/references_review.rs (target/debug/build/quantum-engine/a0a6e6dc8c15778f/out/references_review-a0a6e6dc8c15778f)
+
+running 3 tests
+test every_second_around_capture_is_half_open ... ok
+test exact_decimal_vectors ... ok
+test export_coordinates_without_answers_or_index_windows ... ok
+
+successes:
+
+---- every_second_around_capture_is_half_open stdout ----
+62 timestamps, 59 adjacent and 59 overlapping histories
+
+
+successes:
+    every_second_around_capture_is_half_open
+    exact_decimal_vectors
+    export_coordinates_without_answers_or_index_windows
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+Decimal agreement: 2056 cases in four units
+full IF=966 RF=966 withheld=0 available=[True, True, True, True, True]
+missing_frequency_mapping IF=966 RF=0 withheld=966 available=[False, False, False, False, False]
+missing_lo_value IF=966 RF=483 withheld=483 available=[False, False, False, True, True]
+mixed IF=42 RF=42 withheld=0 available=[True, True, False, True, False]

@@ -15,3 +15,8 @@
 {"at":"2026-12-13T13:49:48.158Z","id":"QH-103","op":"note","by":"Codex","note":"17 项绑定与参照测试和既有 31 项 Rust 测试全部通过，管理测试 6/6。混合样例清单摘要沿用 7e4f2846，三种 966 点输入依次允许 5、2、0 项。下一步固定实现提交并在干净检出取证。"}
 {"at":"2026-12-13T13:51:12.891Z","id":"QH-103","op":"submit","by":"Codex","requires":["QH-101"],"commit":"cc0c167320f303045ca0ee961c34ebbe8556a98a","digest":"4b6b65e83df927d7b1c85e5d45f467c4cff4f2b5aa022cd6fa7bae88f15429e9"}
 {"at":"2026-12-13T13:53:36.141Z","id":"QH-103","op":"accept","by":"Codex","requires":["QH-101"],"note":"独立自验 3/3。干净检出 Rust 48/48、管理 6/6。复核 2940 个刻度、2056 项十进制换算和 62 个读回时刻。显式 IF 窗分别保留 5、2、0 项依据，原混合样例清单字节一致。见 docs/progress/reviews/QH-103-01。","digest":"4b6b65e83df927d7b1c85e5d45f467c4cff4f2b5aa022cd6fa7bae88f15429e9"}
+{"at":"2026-12-13T16:00:59.969Z","id":"QH-104","op":"start","by":"Codex","requires":["QH-102"]}
+{"at":"2026-12-13T16:06:59.099Z","id":"QH-104","op":"note","by":"Codex","note":"已接入冻结索引窗。等比整数先用 i64 比较，浮点及非等比缩放按保守界比较，记录候选和质量原因。下一步复核 D-02 并列、误差界相接及无效窗。"}
+{"at":"2026-12-13T16:11:20.800Z","id":"QH-104","op":"note","by":"Codex","note":"Rust 67/67，含新增 19 项，管理测试 6/6。原例三路 A、B 取 4、2，原始平方和均为 5。并列保留 2、3 且无唯一索引，接触区间为 precision_unresolved。准备固定提交并干净检出。"}
+{"at":"2026-12-13T16:12:57.276Z","id":"QH-104","op":"submit","by":"Codex","requires":["QH-102"],"commit":"fa641620a70fadaf8b49e353604c6e01aca09ef6","digest":"a9ae3a900e0cecfa02f81fd79346b2f1321aa70eac18181cfba4366ed48ede2e"}
+{"at":"2026-12-13T16:16:55.167Z","id":"QH-104","op":"accept","by":"Codex","requires":["QH-102"],"note":"独立自验 3/3。干净检出 Rust 67/67、管理 6/6。优化构建 19/19，精确有理数核对 2798 个七点窗和 6 条仿真曲线，含 21 种并列位置，均吻合。复核见 docs/progress/reviews/QH-104-01。","digest":"a9ae3a900e0cecfa02f81fd79346b2f1321aa70eac18181cfba4366ed48ede2e"}
