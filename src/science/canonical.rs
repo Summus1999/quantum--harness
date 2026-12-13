@@ -1,4 +1,4 @@
-//! SPEC-01 v1。字段按下列固定顺序编码，集合有长度，整数大端，缺失有独立标签。
+//! SPEC-01 规格 v1、清单 v2。字段按下列固定顺序编码，集合有长度，整数大端，缺失有独立标签。
 //! 大数组在原始顺序上流式摘要，不把整份 I/Q 复制到清单。更改格式时须升级域标识。
 
 use super::{Environment, SweepInput};
@@ -84,8 +84,8 @@ impl Encoder {
         });
         self.optional(batch.lo_readback_hz, Self::integer);
         self.optional(batch.conditions.as_ref(), |e, c| {
-            e.integer(c.readout_power_dbm.into());
-            e.text(&c.reference_plane);
+            e.optional(c.readout_power_dbm.map(i64::from), Self::integer);
+            e.optional(c.reference_plane.as_deref(), Self::text);
             e.optional(c.bias_mv.map(i64::from), Self::integer);
         });
         self.length(b'a', batch.channels.len());
@@ -170,7 +170,7 @@ pub(super) fn spec(spec: &AnalysisSpec) -> Vec<u8> {
 }
 
 pub(super) fn manifest(spec: &[u8], input: &SweepInput, environment: &Environment) -> Vec<u8> {
-    let mut e = Encoder::new("qh/manifest/v1");
+    let mut e = Encoder::new("qh/manifest/v2");
     e.length(b'b', spec.len());
     e.0.extend(spec);
     e.text(&environment.implementation_version);
@@ -185,7 +185,7 @@ pub(super) fn manifest(spec: &[u8], input: &SweepInput, environment: &Environmen
     e.optional(input.condition_scope.as_deref(), Encoder::text);
     e.optional(input.shared_lo_group.as_deref(), Encoder::text);
     e.optional(input.shared_lo_confirmed, Encoder::boolean);
-    e.boolean(input.lo_constant_within_capture);
+    e.optional(input.lo_constant_within_capture, Encoder::boolean);
     e.optional(input.sideband.as_deref(), Encoder::text);
     e.optional(input.mixing_stages.map(i64::from), Encoder::integer);
     e.text(&input.decoder_version);

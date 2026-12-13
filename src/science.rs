@@ -24,7 +24,7 @@ pub struct SweepInput {
     pub condition_scope: Option<String>,
     pub shared_lo_group: Option<String>,
     pub shared_lo_confirmed: Option<bool>,
-    pub lo_constant_within_capture: bool,
+    pub lo_constant_within_capture: Option<bool>,
     pub sideband: Option<String>,
     pub mixing_stages: Option<u32>,
     pub decoder_version: String,

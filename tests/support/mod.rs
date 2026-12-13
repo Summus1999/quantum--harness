@@ -117,7 +117,7 @@ struct Context {
     clock_id: Option<String>,
     condition_scope: Option<String>,
     shared_lo_group: Option<String>,
-    lo_constant_within_capture: bool,
+    lo_constant_within_capture: Option<bool>,
     sideband: Option<String>,
     mixing_stages: Option<u32>,
 }
@@ -215,8 +215,8 @@ struct Readback {
 #[derive(Deserialize)]
 struct Settings {
     source_ref: Option<String>,
-    readout_power_dbm: i32,
-    reference_plane: String,
+    readout_power_dbm: Option<i32>,
+    reference_plane: Option<String>,
     bias_mv: Option<i32>,
 }
 

@@ -27,8 +27,8 @@ pub struct Capture {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Conditions {
-    pub readout_power_dbm: i32,
-    pub reference_plane: String,
+    pub readout_power_dbm: Option<i32>,
+    pub reference_plane: Option<String>,
     pub bias_mv: Option<i32>,
 }
 

@@ -97,7 +97,7 @@ fn five_ordered_questions_and_ambiguous_evidence_survive_freezing() {
     assert_eq!(spec.evidence_rule_version, "pairwise-v2");
     assert_eq!(frozen.environment(), &environment());
     println!("{spec:?}");
-    println!("manifest-v1-hex {}", hex(frozen.canonical_bytes()));
+    println!("manifest-v2-hex {}", hex(frozen.canonical_bytes()));
 }
 
 #[test]
@@ -559,4 +559,53 @@ fn frozen_input_owns_its_data_and_binds_float_bits() {
     assert_eq!(frozen.input().spec.requested_quantities.len(), 5);
     assert_eq!(frozen.input().point_count(), Ok(966));
     assert_eq!(frozen.input(), &readout(&readout_document(), "full"));
+}
+
+#[test]
+fn missing_power_or_plane_keeps_the_other_conditions_and_all_five_requests() {
+    let mut input = mixed_document()["input"].take();
+    let baseline = freeze(original());
+    input["captures"][1]["conditions"]
+        .as_object_mut()
+        .unwrap()
+        .remove("readout_power_dbm");
+    let missing = freeze(decode_mixed(input.clone()).unwrap());
+    let known = missing.input().captures[1].conditions.as_ref().unwrap();
+    assert_eq!(known.readout_power_dbm, None);
+    assert_eq!(known.reference_plane.as_deref(), Some("source-output"));
+    assert_eq!(known.bias_mv, Some(120));
+    input["captures"][1]["conditions"]["readout_power_dbm"] = json!(0);
+    let zero = freeze(decode_mixed(input.clone()).unwrap());
+    assert_ne!(missing.digest(), zero.digest());
+    input["captures"][1]["conditions"]["reference_plane"] = Value::Null;
+    let no_plane = freeze(decode_mixed(input).unwrap());
+    let remaining = no_plane.input().captures[1].conditions.as_ref().unwrap();
+    assert_eq!(remaining.reference_plane, None);
+    assert_eq!(remaining.readout_power_dbm, Some(0));
+    assert_eq!(remaining.bias_mv, Some(120));
+    assert_ne!(no_plane.digest(), zero.digest());
+    for m in [missing, zero, no_plane] {
+        assert_eq!(m.input().spec, baseline.input().spec);
+        assert_eq!(m.spec_digest(), baseline.spec_digest());
+        assert_ne!(m.digest(), baseline.digest());
+    }
+}
+
+#[test]
+fn missing_lo_stability_is_distinct_from_confirmed_true_and_false() {
+    let mut input = mixed_document()["input"].take();
+    input["shared_context"]
+        .as_object_mut()
+        .unwrap()
+        .remove("lo_constant_within_capture");
+    let missing = freeze(decode_mixed(input.clone()).unwrap());
+    assert_eq!(missing.input().lo_constant_within_capture, None);
+    assert_eq!(missing.input().shared_lo_confirmed, Some(true));
+    for status in [true, false] {
+        input["shared_context"]["lo_constant_within_capture"] = json!(status);
+        let confirmed = freeze(decode_mixed(input.clone()).unwrap());
+        assert_eq!(missing.input().spec, confirmed.input().spec);
+        assert_eq!(confirmed.input().lo_constant_within_capture, Some(status));
+        assert_ne!(missing.digest(), confirmed.digest());
+    }
 }
